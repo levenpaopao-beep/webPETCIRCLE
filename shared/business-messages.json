@@ -50,5 +50,13 @@
   "图片尺寸过大": "The image dimensions are too large.",
   "分类名称或编号重复": "Category names and identifiers must be unique.",
   "分类已更新，请刷新后再保存": "Categories have changed. Refresh before saving.",
-  "请选择有效上架状态": "Choose a valid publication status."
+  "请选择有效上架状态": "Choose a valid publication status.",
+  "账号或密码不正确": "The account or password is incorrect.",
+  "管理员账号未启用或资料不完整": "The administrator account is disabled or incomplete.",
+  "账号已存在，请先核对": "This account already exists. Please check it before proceeding.",
+  "请选择有效系列": "Choose a valid collection.",
+  "请选择有效排序": "Please select a valid sort order.",
+  "验证码不正确或已失效，请检查或重新获取": "The code is incorrect or has expired. Check it or request a new code.",
+  "验证码发送较频繁，请稍后再试": "Too many code requests. Please try again later.",
+  "验证码暂时无法发送，请稍后重试或联系我们": "We could not send the verification code. Please try again later or contact us."
 }

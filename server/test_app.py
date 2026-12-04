@@ -1,9 +1,9 @@
 """隔离数据库的业务与权限回归；不改正式或本机经营资料。"""
-import io,json,secrets,shutil,tempfile,threading,unittest,urllib.request,urllib.error,http.cookiejar,zipfile
+import io,json,time,secrets,shutil,tempfile,threading,unittest,urllib.request,urllib.error,http.cookiejar,zipfile
 from pathlib import Path
 from http.server import ThreadingHTTPServer
 from datetime import datetime,timezone,timedelta
-from server import app
+from server import app, security
 
 class SiteTests(unittest.TestCase):
  @classmethod
@@ -22,6 +22,8 @@ class SiteTests(unittest.TestCase):
   cls.thread=threading.Thread(target=cls.server.serve_forever,daemon=True);cls.thread.start()
   cls.admin=cls.client();password=(app.STATE/'管理员登录.txt').read_text().split('密码：')[1].strip()
   cls.req(cls.admin,'/login',{'email':'admin@petcircle.local','password':password})
+ def setUp(self):
+  with security.connect(app.STATE) as c:c.execute("DELETE FROM counters")
  @classmethod
  def tearDownClass(cls):
   cls.server.shutdown();app.STATE,app.DB=cls.old;cls.tmp.cleanup()
@@ -30,6 +32,8 @@ class SiteTests(unittest.TestCase):
  @classmethod
  def req(cls,client,path,body=None,status=200,raw=False,origin=None):
   headers={'Content-Type':'application/json'}
+  if body is not None:
+   with client.open(cls.base+'/api/security-token') as response:headers['X-CSRF-Token']=json.load(response)['token']
   if origin:headers['Origin']=origin
   r=urllib.request.Request(cls.base+'/api'+path,data=json.dumps(body).encode() if body is not None else None,headers=headers)
   try:res=client.open(r)
@@ -90,8 +94,8 @@ class SiteTests(unittest.TestCase):
    self.assertEqual(self.create(c,[{'sku':'A-M','quantity':2000}])['quantity'],2000)
    for stock in [0,None,-1]:
     with app.connect() as db:db.execute("UPDATE variants SET available=? WHERE sku='A-M'",(stock,))
-    self.assertFalse(self.req(self.client(),'/stock-check',{'lines':[{'sku':'A-M','quantity':2000}]})['results'][0]['ok'])
-    self.req(c,'/quotes',{'lines':[{'sku':'A-M','quantity':2000}],'requestKey':secrets.token_hex(10)},400)
+    self.assertTrue(self.req(self.client(),'/stock-check',{'lines':[{'sku':'A-M','quantity':2000}]})['results'][0]['ok'])
+    self.assertEqual(self.create(c,[{'sku':'A-M','quantity':2000}])['quantity'],2000)
   finally:
    with app.connect() as db:db.execute("UPDATE variants SET available=200 WHERE sku='A-M'")
  def test_tiers_and_duplicate_aggregation(self):
@@ -117,11 +121,11 @@ class SiteTests(unittest.TestCase):
    self.req(c,'/products/A',status=404);history=self.req(c,'/quotes/'+str(q['id']))['quote'];self.assertEqual(history['total'],q['total']);self.assertTrue(self.req(c,'/quotes/'+str(q['id'])+'/image/A',raw=True).startswith(b'\xff\xd8'))
    self.req(c,'/quotes',{'lines':[{'sku':'A-S','quantity':2000}],'requestKey':secrets.token_hex(10)},400)
   finally:self.req(self.admin,'/admin/products',{'codes':['A'],'changes':{'published':True}})
- def test_stale_data_blocked(self):
+ def test_stock_timestamp_does_not_block_inquiry(self):
   c,u=self.customer()
   try:
    with app.connect() as db:db.execute("UPDATE metadata SET value=? WHERE key='source_time'",((datetime.now(timezone.utc)-timedelta(days=3)).isoformat(),))
-   self.req(c,'/quotes',{'lines':[{'sku':'A-S','quantity':2000}],'requestKey':secrets.token_hex(10)},400)
+   self.assertEqual(self.create(c)['quantity'],2000)
   finally:
    with app.connect() as db:db.execute("UPDATE metadata SET value=? WHERE key='source_time'",(datetime.now(timezone.utc).isoformat(),))
  def test_sync_preserves_lifecycle(self):
@@ -180,10 +184,19 @@ class SiteTests(unittest.TestCase):
    with app.connect() as db:snapshot=json.loads(db.execute('SELECT snapshot FROM quotes WHERE id=?',(q['id'],)).fetchone()[0])
    self.assertEqual(snapshot['language'],expected)
    if language=='zh':
-    data=self.req(c,'/quotes/'+str(q['id'])+'/pdf',raw=True)
+    data=self.req(c,'/quotes/'+str(q['id'])+'/pdf?language=zh',raw=True)
     self.assertIn('客户报价',''.join(p.extract_text() for p in PdfReader(io.BytesIO(data)).pages))
-    data=self.req(c,'/quotes/'+str(q['id'])+'/xlsx',raw=True)
-    self.assertEqual(openpyxl.load_workbook(io.BytesIO(data),data_only=True).active['C5'].value,'产品名称')
+    data=self.req(c,'/quotes/'+str(q['id'])+'/xlsx?language=zh',raw=True)
+    self.assertEqual(openpyxl.load_workbook(io.BytesIO(data),data_only=True).active['D5'].value,'产品名称')
+ def test_download_language_override_does_not_change_snapshot(self):
+  from pypdf import PdfReader
+  c,_=self.customer();q=self.create(c,language='zh')
+  with app.connect() as db:before=db.execute('SELECT snapshot FROM quotes WHERE id=?',(q['id'],)).fetchone()[0]
+  for suffix,word in [('', 'Merchant Code'),('?language=en','Merchant Code'),('?language=zh','商家编码')]:
+   data=self.req(c,f'/quotes/{q["id"]}/pdf'+suffix,raw=True)
+   self.assertIn(word,PdfReader(io.BytesIO(data)).pages[0].extract_text())
+  other,_=self.customer();self.req(other,f'/quotes/{q["id"]}/pdf?language=zh',status=404)
+  with app.connect() as db:self.assertEqual(before,db.execute('SELECT snapshot FROM quotes WHERE id=?',(q['id'],)).fetchone()[0])
  def test_translated_size_and_color_exports(self):
   customer,_=self.customer()
   with app.connect() as db:
@@ -195,7 +208,7 @@ class SiteTests(unittest.TestCase):
     q=self.create(customer,[{'sku':'A-M','quantity':2000}],language=lang)
     self.assertEqual(q['lines'][0]['colorEn'],'Off-white');self.assertEqual(q['lines'][0]['size'],'均码')
     for kind in ['pdf','xlsx']:
-     data=self.req(customer,'/quotes/'+str(q['id'])+'/'+kind,raw=True);(dest/(lang+'.'+kind)).write_bytes(data)
+     data=self.req(customer,'/quotes/'+str(q['id'])+'/'+kind+'?language='+lang,raw=True);(dest/(lang+'.'+kind)).write_bytes(data)
      if kind=='pdf':
       from pypdf import PdfReader
       text=''.join(p.extract_text() for p in PdfReader(io.BytesIO(data)).pages)
@@ -205,8 +218,8 @@ class SiteTests(unittest.TestCase):
      else:
       import openpyxl
       w=openpyxl.load_workbook(io.BytesIO(data),data_only=True)
-      self.assertEqual(w.active['E6'].value,'均码' if lang=='zh' else 'One size')
-      self.assertEqual(w.active['D6'].value,'米白' if lang=='zh' else 'Off-white')
+      self.assertEqual(w.active['F6'].value,'均码' if lang=='zh' else 'One size')
+      self.assertEqual(w.active['E6'].value,'米白' if lang=='zh' else 'Off-white')
   finally:
    with app.connect() as db:db.execute("UPDATE variants SET color=?,size=?,carton_qty=?,carton_size=? WHERE sku='A-M'",original)
  def test_publish_blocks_unreviewed_translation(self):
@@ -234,7 +247,7 @@ class SiteTests(unittest.TestCase):
    else:
     with zipfile.ZipFile(io.BytesIO(data)) as z:self.assertTrue(any(n.startswith('xl/media/') for n in z.namelist()))
     import openpyxl
-    w=openpyxl.load_workbook(io.BytesIO(data),data_only=True);self.assertEqual(w.active['H8'].value,q['total'])
+    w=openpyxl.load_workbook(io.BytesIO(data),data_only=True);self.assertEqual(w.active['J8'].value,q['total'])
 
  # 本次新增：图片编辑与官网分类均在隔离副本验证。
  def test_product_content_gallery_limits_and_permissions(self):
@@ -334,5 +347,100 @@ class SiteTests(unittest.TestCase):
    self.assertEqual(self.req(self.admin,'/products?admin=1&unclassified=1&search=B')['total'],0)
    self.assertIn('B',[p['code'] for p in self.req(self.client(),'/products?unclassified=1&search=B')['products']])
   finally:self.req(self.admin,'/admin/products',{'codes':['B'],'changes':{'categoryIds':original}})
+
+ def test_security_quote_owner_and_download_isolation(self):
+  owner,_=self.customer();other,_=self.customer();quote=self.create(owner)
+  for suffix in ['', '/pdf','/xlsx','/image/A']:
+   self.req(other,'/quotes/'+str(quote['id'])+suffix,status=404)
+  self.req(self.client(),'/quotes/'+str(quote['id']),status=403)
+  self.req(other,'/admin/customers',status=403)
+ def test_security_activity_touch_before_quote_transaction(self):
+  customer,user=self.customer()
+  with app.connect() as c:c.execute('UPDATE sessions SET last_seen=? WHERE user_id=?',(time.time()-61,user['id']))
+  self.assertTrue(self.create(customer)['id'])
+
+ def test_missing_or_invalid_stock_timestamp_allows_quote(self):
+  client,user=self.customer()
+  with app.connect() as c:original=c.execute("SELECT value FROM metadata WHERE key='source_time'").fetchone()[0]
+  try:
+   for value in ['', 'invalid-date', None]:
+    with app.connect() as c:
+     c.execute("DELETE FROM metadata WHERE key='source_time'")
+     if value is not None:c.execute("INSERT INTO metadata VALUES('source_time',?)",(value,))
+    self.assertEqual(self.create(client)['quantity'],2000)
+  finally:
+   with app.connect() as c:c.execute("INSERT OR REPLACE INTO metadata VALUES('source_time',?)",(original,))
+
+ def test_public_rules_and_tier_prices_follow_settings(self):
+  with app.connect() as c:original=c.execute("SELECT value FROM metadata WHERE key='settings'").fetchone()[0]
+  try:
+   settings=json.loads(original);settings['fob'].update(styleMoq=17,overallMoq=43,tier2Qty=23,tier3Qty=37,tier2Rate=.9,tier3Rate=.8)
+   with app.connect() as c:c.execute("UPDATE metadata SET value=? WHERE key='settings'",(json.dumps(settings),))
+   rules=self.req(self.client(),'/quotation-rules')['rules'];self.assertEqual(rules['usd']['styleMoq'],17)
+   self.assertNotIn('exchangeRate',json.dumps(rules));self.assertNotIn('markupRate',json.dumps(rules))
+   product=self.req(self.client(),'/products/A')['product'];self.assertEqual(product['quotationRules'],rules)
+   buyer,user=self.customer();quote=self.create(buyer,[{'sku':'A-S','quantity':43}])
+   variant=next(v for v in product['variants'] if v['sku']=='A-S')
+   self.assertEqual(variant['tiers'][2],quote['lines'][0]['unitPrice'])
+   self.assertEqual(variant['tiers'][1],app.unit_price(14,'USD',23,settings))
+  finally:
+   with app.connect() as c:c.execute("UPDATE metadata SET value=? WHERE key='settings'",(original,))
+
+ def test_home_recommendations_and_series_links(self):
+  from server.categories import category_ids,set_product_categories,save_categories
+  from unittest.mock import patch
+  from server import home_refresh
+  with app.connect() as c:
+   original=category_ids(c,'B');save_categories(c,[{'id':'test-home-christmas','zh':'首页测试圣诞','en':'Home Christmas'}])
+   c.execute("INSERT INTO erp_category_map VALUES('圣诞衣服','test-home-christmas')")
+   set_product_categories(c,'B',['test-home-christmas'])
+  try:
+   with patch.object(home_refresh,'load_snapshot',return_value={'byCode':{'B':123}}):
+    data=self.req(self.client(),'/home');self.assertEqual(len(data['sections']),5)
+    christmas=next(s for s in data['sections'] if s['id']=='christmas');self.assertEqual([p['code'] for p in christmas['products']],['B'])
+    self.assertNotIn('byCode',json.dumps(data));self.assertNotIn('sourceFile',json.dumps(data))
+    products=self.req(self.client(),'/products?series=christmas');self.assertEqual([p['code'] for p in products['products']],['B'])
+    self.req(self.client(),'/products?series=invalid',status=400)
+    self.req(self.admin,'/admin/products',{'codes':['B'],'changes':{'published':False}})
+    self.assertEqual(next(s for s in self.req(self.client(),'/home')['sections'] if s['id']=='christmas')['products'],[])
+  finally:
+   with app.connect() as c:
+    set_product_categories(c,'B',original);c.execute("UPDATE products SET published=1 WHERE code='B'");c.execute("DELETE FROM erp_category_map WHERE source_name='圣诞衣服'")
+
+ def test_catalog_sort_is_global_before_pagination(self):
+  codes=['SORT%02d'%i for i in range(14)]
+  try:
+   with app.connect() as c:
+    for i,code in enumerate(codes):
+     c.execute('INSERT INTO products(code,name_zh,name_en,source_category,category,published) VALUES(?,?,?,?,?,1)',(code,code,'Pet sweater '+code,'毛衣','knitwear'))
+     c.execute('INSERT INTO catalog_metrics VALUES(?,?,?)',(code,i,'2026-10-%02dT00:00:00'%(i+1)))
+    cat=c.execute('SELECT id FROM categories WHERE active=1 LIMIT 1').fetchone()[0]
+    for code in codes:c.execute('INSERT OR IGNORE INTO product_categories(code,category_id) VALUES(?,?)',(code,cat))
+   from unittest.mock import patch
+   snapshot={'byCode':{code:i for i,code in enumerate(codes)}}
+   with patch.object(app.home_refresh,'load_snapshot',return_value=snapshot):
+    for sort in ['popular','newest']:
+     first=self.req(self.client(),'/products?search=SORT&sort='+sort)
+     second=self.req(self.client(),'/products?search=SORT&sort='+sort+'&page=2')
+     self.assertEqual([p['code'] for p in first['products']+second['products']],list(reversed(codes)))
+     self.assertEqual(first['products'][0]['soldCount'],13)
+    category=self.req(self.client(),'/products?search=SORT&category='+cat)
+    category2=self.req(self.client(),'/products?search=SORT&category='+cat+'&page=2')
+    self.assertEqual([p['code'] for p in category['products']+category2['products']],list(reversed(codes)))
+    default=self.req(self.client(),'/products?search=SORT')
+    self.assertEqual(default['products'][0]['code'],codes[-1])
+    self.assertNotIn('inStock',self.req(self.client(),'/products/B')['product'])
+    self.assertNotIn('inStock',self.req(self.client(),'/products/B')['product']['variants'][0])
+    snapshot['byCode']={code:5 for code in codes}
+    same=self.req(self.client(),'/products?search=SORT')
+    self.assertEqual([p['code'] for p in same['products']],codes[:12])
+    snapshot['byCode']={codes[0]:0,codes[1]:None}
+    missing=self.req(self.client(),'/products?search=SORT')
+    self.assertEqual(missing['products'][0]['code'],codes[0])
+   self.req(self.client(),'/products?sort=invalid',status=400)
+  finally:
+   with app.connect() as c:
+    for code in codes:
+     for table in ['product_categories','product_image_candidates','product_content','variants','catalog_metrics','products']:c.execute('DELETE FROM '+table+' WHERE code=?',(code,))
 
 if __name__=='__main__':unittest.main(verbosity=2)
