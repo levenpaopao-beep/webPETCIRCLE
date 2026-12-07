@@ -30,16 +30,19 @@ def aggregate(products,sales,anchor=None):
     for row in sales:
         sku=text(row.get('商家编码'));code=text(row.get('货品编码'))
         if not sku or not code:continue
-        value=(code,count(row.get('近180天净销量')))
+        value=(code,count(row.get('近180天实际发货量')))
         if sku in sold and sold[sku]!=value:bad.update((code,sold[sku][0]))
         sold[sku]=value
         if sku not in details or details[sku][0]!=code:bad.add(code)
     result={}
     for code,skus in groups.items():
-        complete=code not in bad;total=0;dates=[]
+        has_sales=any(sku in sold for sku in skus)
+        complete=code not in bad and bool(sold) and has_sales;total=0;dates=[]
         for sku in skus:
             _,history,created=details[sku];entry=sold.get(sku)
-            if history is None or not entry or entry[0]!=code or entry[1] is None:complete=False
+            if history is None:complete=False
+            elif entry is None:total+=history
+            elif entry[0]!=code or entry[1] is None:complete=False
             else:total+=history+entry[1]
             if created:dates.append(created)
         result[code]={'soldCount':total if complete else None,'erpCreatedAt':min(dates) if len(dates)==len(skus) else None}
@@ -60,11 +63,11 @@ def read_workbench(root):
     products=root/'erp数据源/erp产品基础信息表_接口同步_最新.xlsx'
     if root not in sales.parents or not sales.is_file():raise ValueError('销量来源待确认')
     p=rows(products);s=rows(sales)
-    if not p or not s or '历史销量' not in p[0] or '近180天净销量' not in s[0]:raise ValueError('销量字段待确认')
-    return {'version':1,'metric':'sales180_plus_history','updatedAt':datetime.now().isoformat(),'byCode':aggregate(p,s)}
+    if not p or not s or '历史销量' not in p[0] or '近180天实际发货量' not in s[0]:raise ValueError('销量字段待确认')
+    return {'version':1,'metric':'outbound180_plus_history','updatedAt':datetime.now().isoformat(),'byCode':aggregate(p,s)}
 
 def apply(c,data):
-    if data.get('version')!=1 or data.get('metric')!='sales180_plus_history' or not isinstance(data.get('byCode'),dict):raise ValueError('销量资料待确认')
+    if data.get('version')!=1 or data.get('metric')!='outbound180_plus_history' or not isinstance(data.get('byCode'),dict):raise ValueError('销量资料待确认')
     c.execute('UPDATE catalog_metrics SET sold_count=NULL,erp_created_at=NULL')
     for code,row in data['byCode'].items():
         sold=count(row.get('soldCount'));created=date(row.get('erpCreatedAt'))

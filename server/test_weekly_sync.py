@@ -62,7 +62,7 @@ class SupplyTests(unittest.TestCase):
    rows.append(dict(code=code,sku=code+'-S',spec='红色/S',category='毛衣',price=25,available=0,producing=1 if code=='TRANSIT' else 0,purchasing=0))
    master.append({'货品编码':code,'商家编码（新）':code+'-S','SKU已删除':'0'});stock[code+'-S']={'实际库存':None if code=='UNKNOWN' else 0}
   master.append({'货品编码':'DELETED','商家编码（新）':'DELETED-S','SKU已删除':'1'})
-  inputs=({'rows':rows,'synced_at':'2026-10-18 03:00:00'},master,stock,set(),{'byCode':{'TRANSIT':55}},{'version':1,'metric':'sales180_plus_history','byCode':{}},{'cn':{},'fob':{}},'hash')
+  inputs=({'rows':rows,'synced_at':'2026-10-18 03:00:00'},master,stock,set(),{'byCode':{'TRANSIT':55}},{'version':1,'metric':'outbound180_plus_history','byCode':{}},{'cn':{},'fob':{}},'hash')
   c.commit();c.execute('BEGIN');r=w.apply(app,c,inputs)
   self.assertEqual({p['code'] for p in r['delisted']},{'ZERO','DELETED','MISSING'})
   self.assertEqual(c.execute("SELECT published FROM products WHERE code='TRANSIT'").fetchone()[0],1)
@@ -112,7 +112,7 @@ class SupplyTests(unittest.TestCase):
      {'货品编码':'10100057-3','商家编码（新）':'10100057-3-S','SKU已删除':'0','货品分类名称':'圣诞衣服'},
     ]
     stock={'10100057-1-S':{'实际库存':5},'10100057-3-S':{'实际库存':5}}
-    inputs=({'rows':rows,'synced_at':'2026-12-07 02:57:46'},master,stock,set(),{'byCode':{}},{'version':1,'metric':'sales180_plus_history','byCode':{}},{'cn':{},'fob':{}},'h')
+    inputs=({'rows':rows,'synced_at':'2026-12-07 02:57:46'},master,stock,set(),{'byCode':{}},{'version':1,'metric':'outbound180_plus_history','byCode':{}},{'cn':{},'fob':{}},'h')
     app.STATE=state;app.DB=db_path
     with app.connect() as c:
      c.execute('BEGIN')
