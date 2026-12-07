@@ -17,6 +17,10 @@ def valid_english_name(value):
     return bool(value and re.search('[A-Za-z]',value) and not re.search('[\u3400-\u9fff]',value))
 def product_name_en(code,value):
     return PRODUCT_TEXT['names'].get(code) or (value if valid_english_name(value) else 'PETCIRCLE '+code)
+def color_name_zh(value,sku=''):
+    """图片色只作用于明确批准的规格；原始资料仍保存在数据库。"""
+    return '图片色' if PRODUCT_TEXT['variants'].get(sku)=='As Pictured' else value
+
 def color_name_en(value,sku=''):
     """词组优先；未知规格保留唯一业务编号，绝不伪装为混色。"""
     import re

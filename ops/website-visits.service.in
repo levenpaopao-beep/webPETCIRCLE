@@ -1,0 +1,19 @@
+[Unit]
+Description=PETCIRCLE website visit records collector
+After=nginx.service
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=@RELEASE@
+ExecStart=/usr/bin/python3.11 @RELEASE@/scripts/collect_website_visits.py --state /opt/petcircle-website/shared --logs /var/log/petcircle-security --country-db @RELEASE@/data/ip-country-2026-10.sqlite
+ExecStartPost=/usr/bin/chown root:petcircle-site /opt/petcircle-website/shared/visits.sqlite
+ExecStartPost=/usr/bin/chmod 0640 /opt/petcircle-website/shared/visits.sqlite
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateNetwork=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/petcircle-website/shared
+MemoryMax=256M
+CPUQuota=25%

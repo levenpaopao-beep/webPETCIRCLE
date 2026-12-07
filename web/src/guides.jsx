@@ -1,0 +1,76 @@
+import React from 'react';
+import {ArrowRight} from '@phosphor-icons/react';
+import {GUIDES, guideBySlug} from './guides-data';
+import {ContactBand} from './pages';
+import {routeHref} from './public-routes';
+
+export function GuidePage({slug, t, lang}) {
+  const guide = guideBySlug(slug) || GUIDES[0];
+  const isZh = lang === 'zh';
+  const otherGuides = GUIDES.filter(item => item.slug !== guide.slug);
+
+  return <>
+    <article className="page-shell guide-page">
+      <nav className="page-breadcrumb" aria-label={t('Breadcrumb')}>
+        <a href={routeHref('home')}>{t('Home')}</a>
+        <span aria-hidden="true">/</span>
+        <span>{t('Wholesale guides')}</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{isZh ? guide.h1Zh : guide.h1En}</span>
+      </nav>
+
+      <header className="guide-header">
+        <span className="eyebrow">{isZh ? guide.eyebrowZh : guide.eyebrowEn}</span>
+        <h1>{isZh ? guide.h1Zh : guide.h1En}</h1>
+        <p className="guide-intro">{isZh ? guide.introZh : guide.introEn}</p>
+      </header>
+
+      <div className="guide-sections">
+        {guide.sections.map((section, idx) => (
+          <section className="guide-section" key={idx}>
+            <h2>{isZh ? section.headingZh : section.headingEn}</h2>
+            <p>{isZh ? section.bodyZh : section.bodyEn}</p>
+          </section>
+        ))}
+      </div>
+
+      <section className="guide-faq" aria-labelledby="guide-faq-title">
+        <h2 id="guide-faq-title">{t('Frequently asked questions')}</h2>
+        <div className="guide-faq-list">
+          {guide.faqs.map((faq, idx) => (
+            <div className="guide-faq-item" key={idx}>
+              <h3>{isZh ? faq.qZh : faq.qEn}</h3>
+              <p>{isZh ? faq.aZh : faq.aEn}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <aside className="guide-related">
+        <div>
+          <h2>{t('Related collections')}</h2>
+          <div className="guide-link-list">
+            {guide.relatedLinks.map(link => (
+              <a key={link.href} className="text-link" href={link.href}>
+                {isZh ? link.labelZh : link.labelEn}
+                <ArrowRight size={16}/>
+              </a>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h2>{t('More wholesale guides')}</h2>
+          <div className="guide-link-list">
+            {otherGuides.map(item => (
+              <a key={item.slug} className="text-link" href={`/guides/${item.slug}`}>
+                {isZh ? item.h1Zh : item.h1En}
+                <ArrowRight size={16}/>
+              </a>
+            ))}
+          </div>
+        </div>
+      </aside>
+    </article>
+    <ContactBand t={t}/>
+  </>;
+}

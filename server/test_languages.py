@@ -26,7 +26,7 @@ class TranslationQualityTests(unittest.TestCase):
   self.assertFalse(has_product_name('unknown','零售A01'))
   self.assertTrue(has_product_name('3303177031','零售A01'))
   self.assertEqual(document_messages('zh')['pieces'],'件')
-  self.assertEqual(document_messages('en')['xlsxHeads'][-1],'Carton dimensions (reference)')
+  self.assertEqual(document_messages('en')['xlsxHeads'][-1],'Amount')
  def test_customer_business_errors_have_english(self):
   import ast,re,json
   from pathlib import Path

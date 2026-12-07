@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh PETCIRCLE website visit records
+[Timer]
+OnBootSec=60s
+OnUnitActiveSec=60s
+AccuracySec=5s
+Unit=petcircle-website-visits.service
+[Install]
+WantedBy=timers.target

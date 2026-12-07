@@ -5,14 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prepare-sites-build.mjs",
+    "build": "vite build && node scripts/prerender-public-pages.mjs && node scripts/prepare-sites-build.mjs",
     "preview": "vite preview",
     "test:sites": "node --test tests/sites-worker.test.mjs",
     "check:languages": "node --test tests/i18n.test.mjs tests/language-quality.test.mjs",
     "prebuild": "npm run check:languages && npm run check:visual-system",
     "check:release": "npm run check:languages && python3 ../scripts/check_language_release.py",
     "test:products": "node --test tests/product-components.test.mjs",
-    "check:visual-system": "node --test tests/visual-system.test.mjs"
+    "check:visual-system": "node --test tests/visual-system.test.mjs",
+    "test:security": "node --test tests/security-api.test.mjs",
+    "test:visits": "node --test tests/admin-visits.test.mjs tests/visit-watch.test.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

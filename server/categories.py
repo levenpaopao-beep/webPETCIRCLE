@@ -62,14 +62,17 @@ def set_product_categories(c,code,ids,mode='replace'):
     remaining=category_ids(c,code)
     c.execute('UPDATE products SET category=? WHERE code=?',(remaining[0] if remaining else '',code))
 
-def list_categories(c):
+def list_categories(c,user=None,admin=True):
+    from server import catalog_policy
+    catalog_policy.bind(c)
+    visible=catalog_policy.visibility_sql(user,admin)
     result=[]
     for row in c.execute('SELECT id,zh,en,position,parent_id AS parentId FROM categories WHERE active=1 ORDER BY position,id'):
         d=dict(row);d['sourceNames']=[r[0] for r in c.execute('SELECT source_name FROM erp_category_map WHERE category_id=?',(row['id'],))]
         members='SELECT pc.code FROM product_categories pc JOIN categories t ON t.id=pc.category_id WHERE t.active=1 AND (t.id=? OR t.parent_id=?)'
-        d['publishedCount']=c.execute('SELECT count(*) FROM products WHERE present=1 AND published=1 AND code IN ('+members+')',(row['id'],row['id'])).fetchone()[0]
-        d['productCount']=c.execute('SELECT count(*) FROM products WHERE present=1 AND code IN ('+members+')',(row['id'],row['id'])).fetchone()[0]
-        result.append(d)
+        d['publishedCount']=c.execute('SELECT count(*) FROM products WHERE present=1 AND published=1 AND '+visible+' AND code IN ('+members+')',(row['id'],row['id'])).fetchone()[0]
+        d['productCount']=c.execute('SELECT count(*) FROM products WHERE present=1 AND '+visible+' AND code IN ('+members+')',(row['id'],row['id'])).fetchone()[0]
+        if admin or d['publishedCount']>0:result.append(d)
     return [item for parent in result if not parent['parentId'] for item in [parent]+[child for child in result if child['parentId']==parent['id']]]
 
 def save_categories(c,rows,replace=False):

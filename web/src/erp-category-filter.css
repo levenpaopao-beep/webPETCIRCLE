@@ -1,0 +1,13 @@
+.erp-category-filter{position:relative;min-width:180px}
+.erp-category-trigger{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:40px;border:1px solid var(--line);padding:8px 12px;background:var(--white)}
+.erp-category-popup{position:absolute;top:calc(100% + 4px);left:0;z-index:30;width:300px;max-width:calc(100vw - 40px);max-height:360px;overflow:auto;background:var(--white);border:1px solid var(--line);box-shadow:0 6px 20px var(--line);padding:4px}
+.erp-category-popup ul{list-style:none;margin:0;padding:0}
+.erp-category-popup ul ul{padding-left:20px}
+.erp-category-row{display:flex;align-items:stretch}
+.erp-category-toggle,.erp-category-spacer{flex:0 0 32px;width:32px}
+.erp-category-toggle,.erp-category-name,.erp-category-all{min-height:40px;text-align:left}
+.erp-category-toggle{text-align:center}
+.erp-category-name{flex:1;min-width:0;padding:8px 6px;white-space:normal}
+.erp-category-all{width:100%;padding:8px 12px}
+.erp-category-popup button:hover,.erp-category-popup button:focus-visible,.erp-category-name[aria-current=true]{background:var(--selected-bg)}
+@media(max-width:700px){.erp-category-trigger,.erp-category-popup button{min-height:44px}}

@@ -1,6 +1,8 @@
 import businessMessages from '../../shared/business-messages.json' with {type:'json'};
 import {productName} from './i18n';
-export const api=async(path,body)=>{const r=await fetch('/api'+path,{credentials:'same-origin',...(body!==undefined?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok)throw Error(d.error||'操作未完成，请稍后重试');return d};
+let csrfPending;
+const csrfToken=()=>csrfPending||(csrfPending=fetch('/api/security-token',{credentials:'same-origin',cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('操作未完成，请稍后重试');return (await r.json()).token}).catch(()=>{csrfPending=null;throw Error('操作未完成，请稍后重试')}));
+export const api=async(path,body)=>{const token=body!==undefined?await csrfToken():null;const r=await fetch('/api'+path,{credentials:'same-origin',...(body!==undefined?{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':token},body:JSON.stringify(body)}:{})}).catch(()=>{throw Error('操作未完成，请稍后重试')});let d;try{d=await r.json()}catch{throw Error(r.status===429?'尝试次数过多，请稍后再试':'操作未完成，请稍后重试')}if(!r.ok){if(r.status===403)csrfPending=null;throw Error(d.error||'操作未完成，请稍后重试')}return d};
 export const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 export const money=(n,c='USD')=>new Intl.NumberFormat(c==='CNY'?'zh-CN':'en-US',{style:'currency',currency:c}).format(n);
 export const pname=productName;

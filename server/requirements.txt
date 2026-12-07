@@ -1,0 +1,2 @@
+cryptography==46.0.7
+qrcode==8.2
