@@ -1,10 +1,13 @@
 """官网候选范围与VIP私密款统一权限。"""
 import re
-CUSTOM={'客人定制款','客户定制款'}
-FINISHED={'2026年秋冬','婚纱礼服','成衣刺绣','圣诞衣服','牛仔','圆领衫&卫衣&带帽衫','外套马甲','变身装','毛衣','光板','情人节衣服','打底衫&睡衣&居家服','万圣节衣服','四脚&背带裤','2026春夏','棉衣厚款','帽子','春夏裙子','生理裤','春夏薄款','新年款','三角巾&围嘴','秋冬裙子','宝宝家居','雨衣','圣诞饰品','浴巾','万圣节饰品','门廊鹅','毛绒玩具','头纱','15元','情人节饰品','情人节款','饰品','库存玩具','加加宠物'}
-EXCLUDED={'12元','8元','5元','外购玩具','布料','杂','甜心','清仓产品','牵引绳','项圈&项链','项圈及项链','辅料','赠品','杂款混发','加加成品','头饰&发夹','头饰及发夹','烫画片','绣花','眼镜&墨镜','眼镜及墨镜','加加定做款','加加定制款'}
+CUSTOM={'客人定制款','客户定制款','加加宠物','加加定制款','加加定做款'}
+CLEARANCE={'清仓产品','15元','12元','8元','5元'}
+FINISHED={'2026年秋冬','婚纱礼服','成衣刺绣','圣诞衣服','牛仔','圆领衫&卫衣&带帽衫','外套马甲','变身装','毛衣','光板','情人节衣服','打底衫&睡衣&居家服','万圣节衣服','四脚&背带裤','2026春夏','2027春夏','棉衣厚款','帽子','春夏裙子','生理裤','春夏薄款','新年款','三角巾&围嘴','秋冬裙子','宝宝家居','雨衣','圣诞饰品','浴巾','万圣节饰品','门廊鹅','头纱','情人节饰品','情人节款','饰品','清仓产品','15元','12元','8元','5元'}
+EXCLUDED={'毛绒玩具','库存玩具','外购玩具','布料','杂','甜心','牵引绳','项圈&项链','项圈及项链','辅料','赠品','杂款混发','加加成品','头饰&发夹','头饰及发夹','烫画片','绣花','眼镜&墨镜','眼镜及墨镜'}
 def parts(category):return {p.strip() for p in str(category or '').split('/') if p.strip()}
 def private(category):return bool(parts(category)&CUSTOM)
+def clearance(category,category_ids=None):return bool(parts(category)&CLEARANCE) or ('clearance' in set(category_ids or ()))
+def price_login_required(category,category_ids=None):return clearance(category,category_ids)
 def eligible(category):
     values=parts(category)
     return bool(values&(FINISHED|CUSTOM)) and not bool(values&EXCLUDED) and not any(re.search('辅料|布料|面料|耗材|包装|烫画片',p) for p in values)

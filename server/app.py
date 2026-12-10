@@ -12,7 +12,7 @@ import urllib.request
 from zoneinfo import ZoneInfo
 from server import security, home_refresh, catalog_metrics, catalog_policy, email_verification, admin_mfa, erp_categories, visit_records, visit_activity
 from server.home_recommendations import SERIES, series_codes, recommendation_codes
-from server.categories import list_categories, save_categories, category_ids, set_product_categories
+from server.categories import list_categories, save_categories, category_ids, set_product_categories, sync_product_categories_from_erp as categories_sync, apply_simplified_erp_mapping
 from server.languages import normalize_language, document_messages, color_name_zh, color_name_en, product_name_en, valid_english_name, has_product_name
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -183,9 +183,7 @@ def sync(snapshot_path=None, settings_path=None):
             assigned_cat=next((r[0] for r in c.execute('SELECT m.category_id FROM erp_category_map m JOIN categories t ON t.id=m.category_id WHERE m.source_name=? AND t.active=1',(cat,))),'')
             if catalog_policy.private(cat):assigned_cat=catalog_policy.ensure_custom_category(c)
             c.execute('INSERT INTO products(code,name_zh,name_en,source_category,category,photo,present) VALUES(?,?,?,?,?,?,1) ON CONFLICT(code) DO UPDATE SET name_zh=excluded.name_zh,name_en=excluded.name_en,source_category=excluded.source_category,photo=CASE WHEN EXISTS(SELECT 1 FROM product_content WHERE code=excluded.code) THEN products.photo ELSE excluded.photo END,published=CASE WHEN products.present=1 THEN products.published ELSE 0 END,present=1',(code,name,str(first.get('name_en') or ''),cat,assigned_cat,photo))
-            if is_new:
-                assigned=c.execute('SELECT category FROM products WHERE code=?',(code,)).fetchone()[0]
-                if assigned:set_product_categories(c,code,[assigned])
+            categories_sync(c,code,cat)
             url=str(first.get('image_url') or '')
             if url.startswith('//'):url='https:'+url
             c.execute('UPDATE products SET image_url=? WHERE code=?',(url,code))
@@ -370,13 +368,15 @@ def public_quotation_rules(c):
 def product_public(p,c,user,admin=False):
     currency=user['currency'] if user else 'USD';s=settings(c);vs=c.execute('SELECT * FROM variants WHERE code=?',(p['code'],)).fetchall()
     vs=sorted(vs,key=lambda v:(SIZES.index(v['size']) if v['size'] in SIZES else 999,v['color'] or '',v['sku']))
+    cat_ids=category_ids(c,p['code'])
+    hide_price=(not admin and not user and catalog_policy.price_login_required(p['source_category'],cat_ids))
     variants=[]
     for v in vs:
         if not v['price'] or v['price']<=0:continue
-        row={'sku':v['sku'],'color':v['color'] if admin else color_name_zh(v['color'],v['sku']),'colorEn':translate_color(v['color'] or '',v['sku']),'size':v['size'],'inStock':v['available'] is not None and v['available']>0,'price':unit_price(v['price'],currency,0,s),'tiers':[unit_price(v['price'],currency,q,s) for q in [0,s['fob']['tier2Qty'],s['fob']['tier3Qty']]]}
+        row={'sku':v['sku'],'color':v['color'] if admin else color_name_zh(v['color'],v['sku']),'colorEn':translate_color(v['color'] or '',v['sku']),'size':v['size'],'inStock':v['available'] is not None and v['available']>0,'price':None if hide_price else unit_price(v['price'],currency,0,s),'tiers':[] if hide_price else [unit_price(v['price'],currency,q,s) for q in [0,s['fob']['tier2Qty'],s['fob']['tier3Qty']]]}
         if admin:row['available']=v['available']
         variants.append(row)
-    result={'code':p['code'],'nameZh':p['name_zh'],'nameEn':product_name_en(p['code'],p['name_en']),'category':p['category'],'categoryIds':category_ids(c,p['code']),'quotationRules':public_quotation_rules(c),'image':'/api/products/'+p['code']+'/image' if p['photo'] or p['image_url'] else None,'variants':variants,'currency':currency,'inStock':any(v['inStock'] for v in variants)}
+    result={'code':p['code'],'nameZh':p['name_zh'],'nameEn':product_name_en(p['code'],p['name_en']),'category':p['category'],'categoryIds':cat_ids,'priceHidden':hide_price,'quotationRules':public_quotation_rules(c),'image':'/api/products/'+p['code']+'/image' if p['photo'] or p['image_url'] else None,'variants':variants,'currency':currency,'inStock':any(v['inStock'] for v in variants)}
     metric=c.execute('SELECT sold_count,erp_created_at FROM catalog_metrics WHERE code=?',(p['code'],)).fetchone()
     result['soldCount']=metric['sold_count'] if metric else None
     if not admin:

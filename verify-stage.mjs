@@ -6,17 +6,17 @@ if (!stageDir) throw new Error('Usage: verify-stage.mjs <stageDir>');
 
 const sitemap = await fs.readFile(path.join(stageDir, 'sitemap.xml'), 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-if (locs.length < 97 || new Set(locs).size !== locs.length) {
+if (locs.length < 70 || new Set(locs).size !== locs.length) {
   throw new Error(`Invalid sitemap URL count: ${locs.length}`);
 }
 
-const forbidden = ['InStock', 'OutOfStock', 'In Stock', 'Out of Stock', '有现货', '暂时缺货', '客人定制款', '客户定制款', '/api/admin'];
+const forbidden = ['InStock', 'OutOfStock', 'In Stock', 'Out of Stock', '有现货', '暂时缺货', '客人定制款', '客户定制款', '加加宠物', '加加定制款', '加加定做款', '/api/admin'];
 
 for (const url of locs) {
   const rel = new URL(url).pathname;
   const htmlPath = path.join(stageDir, rel === '/' ? 'index.html' : path.join(rel.slice(1), 'index.html'));
   const html = await fs.readFile(htmlPath, 'utf8');
-  if (!html.includes('/assets/index-DMu-PmWr.js') || !html.includes('/assets/index-C6FWyRX0.css')) {
+  if (!html.includes('/assets/index-PAhZysmE.js') || !html.includes('/assets/index-Y9sY3K4f.css')) {
     throw new Error(`${rel} missing expected JS/CSS asset links`);
   }
   for (const word of forbidden) {

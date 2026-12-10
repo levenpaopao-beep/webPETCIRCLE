@@ -128,7 +128,8 @@ def apply(app,c,inputs):
         if r.get('code') and r.get('sku'):products[str(r['code'])].append(r)
     for r in master:
         if r.get('货品编码'):archive[str(r['货品编码'])].append(r)
-    report={'sourceTime':snapshot['synced_at'],'sourceHash':digest,'priceChanges':[],'delisted':[],'newDrafts':[],'uncertainSupply':[]}
+    report={'sourceTime':snapshot['synced_at'],'sourceHash':digest,'priceChanges':[],'delisted':[],'newDrafts':[],'uncertainSupply':[],'unmappedCategories':[]}
+    unmapped_categories=set()
     existing={r['code']:r for r in c.execute('SELECT * FROM products')}
     for code,p in existing.items():
         master_rows=archive.get(code,[])
@@ -142,6 +143,8 @@ def apply(app,c,inputs):
         if not source_category:source_category=p['source_category']
         permitted=app.is_finished_category(source_category)
         c.execute('UPDATE products SET source_category=?,present=?,published=CASE WHEN ? AND present=1 THEN published ELSE 0 END WHERE code=?',(source_category,int(permitted),int(permitted),code))
+        if permitted:
+            unmapped_categories.update(app.categories_sync(c,code,source_category))
     for code,rows in products.items():
         if not re.fullmatch(r'[A-Za-z0-9_.-]{1,100}',code):continue
         active=[r for r in archive.get(code,[]) if is_sku_active(r.get('SKU已删除'))]
@@ -158,10 +161,9 @@ def apply(app,c,inputs):
         if not app.is_finished_category(new_source_category):continue
         if code not in existing:
             c.execute('INSERT INTO products(code,name_zh,name_en,source_category,category) VALUES(?,?,?,?,?)',(code,first.get('name_cn') or code,first.get('name_en') or '',new_source_category,''))
-            if app.catalog_policy.private(new_source_category):
-                key=app.catalog_policy.ensure_custom_category(c);c.execute('UPDATE products SET category=? WHERE code=?',(key,code))
+            unmapped_categories.update(app.categories_sync(c,code,new_source_category))
             report['newDrafts'].append(code)
-        # 保留人工分类、图片选择、目录位置、上架选择及已确认商品文案。
+        # 保留图片选择、目录位置、上架选择及已确认商品文案；分类随 ERP 映射自动同步。
         conflicts_detail=[]
         for r in rows:
             sku=str(r['sku']);old=c.execute('SELECT * FROM variants WHERE sku=?',(sku,)).fetchone()
@@ -187,6 +189,7 @@ def apply(app,c,inputs):
             if should_delist(rows,allowed_skus,stock,conflicts):
                 c.execute('UPDATE products SET published=0 WHERE code=?',(code,));report['delisted'].append({'code':code,'reason':'全码实际库存及生产、采购在途均为0'})
             elif not allowed_skus.issubset({r['sku'] for r in rows}) or any(sku not in stock or sku in conflicts or numeric(stock[sku].get('实际库存')) is None for sku in allowed_skus):report['uncertainSupply'].append(code)
+    report['unmappedCategories']=sorted(unmapped_categories)
     apply_metrics(c,metrics)
     for key,value in {'source_time':snapshot['synced_at'],'imported_at':app.now(),'settings':json.dumps({'cn':settings['cn'],'fob':settings['fob']},ensure_ascii=False),'weekly_home_outbound':json.dumps(homes,ensure_ascii=False),'weekly_sync_report':json.dumps(report,ensure_ascii=False)}.items():
         c.execute('INSERT OR REPLACE INTO metadata VALUES(?,?)',(key,value))

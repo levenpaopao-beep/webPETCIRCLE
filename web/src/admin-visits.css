@@ -2,6 +2,9 @@
 .visit-filters{display:flex;align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:24px}
 .visit-filters .field{flex:1 1 160px;margin:0}
 .visit-filters .field>span{display:flex;align-items:center;gap:8px}
+.visit-filter-check{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:var(--font-sm);color:var(--ink);white-space:nowrap}
+.visit-filter-check label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.visit-filter-check input[type="checkbox"]{width:18px;height:18px;margin:0;accent-color:var(--navy)}
 .visit-summary{display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin:24px 0;font-size:var(--font-sm);color:var(--muted)}
 .visit-summary b{font-size:var(--font-body);font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .admin-visits td{white-space:nowrap;font-variant-numeric:tabular-nums}

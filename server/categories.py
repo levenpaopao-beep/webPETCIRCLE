@@ -98,3 +98,56 @@ def save_categories(c,rows,replace=False):
                 for code in codes:
                     ids=category_ids(c,code);c.execute('UPDATE products SET category=? WHERE code=?',(ids[0] if ids else '',code))
     for row in checked:c.execute('INSERT INTO categories(id,zh,en,position,parent_id,active) VALUES(?,?,?,?,?,1) ON CONFLICT(id) DO UPDATE SET zh=excluded.zh,en=excluded.en,position=excluded.position,parent_id=excluded.parent_id,active=1',row)
+
+SIMPLIFIED_CATEGORIES=[
+    ('everyday-apparel','日常服装','Everyday Apparel',['春夏薄款','2026春夏','2027春夏','圆领衫&卫衣&带帽衫','打底衫&睡衣&居家服','光板','成衣刺绣','宝宝家居','四脚&背带裤','牛仔']),
+    ('fall-winter','秋冬外套与毛衣','Fall & Winter',['棉衣厚款','外套马甲','毛衣','2026年秋冬']),
+    ('dresses-formal','裙装与礼服','Dresses & Formal',['春夏裙子','秋冬裙子','婚纱礼服']),
+    ('holiday-costumes','节日与变身装','Holiday & Costumes',['圣诞衣服','圣诞饰品','万圣节衣服','万圣节饰品','情人节衣服','情人节饰品','情人节款','新年款','变身装']),
+    ('porch-goose','门廊鹅服饰','Porch Goose Outfits',['门廊鹅']),
+    ('functional-care','功能与洗护','Functional & Care',['雨衣','生理裤','浴巾']),
+    ('accessories','饰品配件','Accessories',['帽子','头纱','三角巾&围嘴','饰品']),
+    ('clearance','精选特惠','Clearance & Value',['清仓产品','15元','12元','8元','5元']),
+    ('vip-custom','客户定制款','Customer Custom Styles',['客人定制款','客户定制款','加加宠物','加加定制款','加加定做款']),
+]
+
+def resolve_mapped_categories(c,source_category):
+    from server import catalog_policy
+    names=sorted(catalog_policy.parts(source_category))
+    if not names:return [],[]
+    if not c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='erp_category_map'").fetchone():
+        return [],[]
+    mapped=[];unmapped=[]
+    if catalog_policy.private(source_category):
+        mapped.append(catalog_policy.ensure_custom_category(c))
+    for name in names:
+        row=c.execute('SELECT m.category_id FROM erp_category_map m JOIN categories t ON t.id=m.category_id WHERE m.source_name=? AND t.active=1',(name,)).fetchone()
+        if row:mapped.append(row[0])
+        elif name not in catalog_policy.CUSTOM:unmapped.append(name)
+    ordered=[]
+    if mapped:
+        unique=list(dict.fromkeys(mapped))
+        placeholders=','.join('?' for _ in unique)
+        ordered=[r[0] for r in c.execute(f'SELECT id FROM categories WHERE active=1 AND id IN ({placeholders}) ORDER BY position,id',unique)]
+    return ordered,unmapped
+
+def sync_product_categories_from_erp(c,code,source_category):
+    mapped,unmapped=resolve_mapped_categories(c,source_category)
+    if mapped:set_product_categories(c,code,mapped,mode='replace')
+    return unmapped
+
+def apply_simplified_erp_mapping(c):
+    """应用精简直观的官网大类并建立多对一 ERP 映射，同步现有商品归属。"""
+    active_ids={item[0] for item in SIMPLIFIED_CATEGORIES}
+    c.execute('UPDATE categories SET active=0 WHERE id NOT IN ('+','.join('?' for _ in active_ids)+')',tuple(active_ids))
+    c.execute('DELETE FROM erp_category_map')
+    for pos,(cid,zh,en,sources) in enumerate(SIMPLIFIED_CATEGORIES):
+        c.execute("INSERT INTO categories(id,zh,en,position,parent_id,active) VALUES(?,?,?,?,'',1) ON CONFLICT(id) DO UPDATE SET zh=excluded.zh,en=excluded.en,position=excluded.position,parent_id='',active=1",(cid,zh,en,pos))
+        for src in sources:
+            c.execute('INSERT OR REPLACE INTO erp_category_map(source_name,category_id) VALUES(?,?)',(src,cid))
+    synced=0;unmapped=set()
+    for row in c.execute('SELECT code,source_category FROM products').fetchall():
+        missing=sync_product_categories_from_erp(c,row['code'],row['source_category'])
+        if missing:unmapped.update(missing)
+        synced+=1
+    return {'categories':len(SIMPLIFIED_CATEGORIES),'products':synced,'unmappedCategories':sorted(unmapped)}
