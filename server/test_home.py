@@ -14,10 +14,10 @@ class HomeTests(unittest.TestCase):
   self.assertEqual(counts,{'A':12,'Z':0});self.assertEqual(invalid,2)
  def test_classification_union_global_top3_no_stock_filter(self):
   c=sqlite3.connect(':memory:')
-  c.executescript('CREATE TABLE categories(id TEXT,active INT,parent_id TEXT);CREATE TABLE erp_category_map(source_name TEXT,category_id TEXT);CREATE TABLE product_categories(code TEXT,category_id TEXT);CREATE TABLE products(code TEXT,published INT,present INT);')
+  c.executescript('CREATE TABLE categories(id TEXT,active INT,parent_id TEXT);CREATE TABLE erp_category_map(source_name TEXT,category_id TEXT);CREATE TABLE product_categories(code TEXT,category_id TEXT);CREATE TABLE products(code TEXT,published INT,present INT,source_category TEXT DEFAULT "圣诞衣服",position INT DEFAULT 100);')
   c.executemany('INSERT INTO categories VALUES(?,1,?)',[('christmas',''),('child','christmas'),('accessory','')])
   c.executemany('INSERT INTO erp_category_map VALUES(?,?)',[('圣诞衣服','christmas'),('圣诞饰品','accessory')])
-  c.executemany('INSERT INTO products VALUES(?,?,?)',[(code,code!='UNPUBLISHED',code!='GONE') for code in ['A','B','C','D','UNPUBLISHED','GONE','UNKNOWN','ZERO']])
+  c.executemany('INSERT INTO products(code,published,present) VALUES(?,?,?)',[(code,code!='UNPUBLISHED',code!='GONE') for code in ['A','B','C','D','UNPUBLISHED','GONE','UNKNOWN','ZERO']])
   c.executemany('INSERT INTO product_categories VALUES(?,?)',[(code,'child') for code in ['A','B','C','D','UNPUBLISHED','GONE','UNKNOWN','ZERO']]+[('A','christmas'),('D','accessory')])
   snap={'byCode':{'A':10,'B':50,'C':50,'D':40,'UNPUBLISHED':999,'GONE':999,'ZERO':0}}
   self.assertEqual(recommendation_codes(c,snap,'christmas'),['B','C','D'])

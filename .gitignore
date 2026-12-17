@@ -20,3 +20,6 @@ __pycache__/
 *.key
 outputs/
 design/qa/
+web/shell.html
+web/*.cjs
+web/public/sitemap.xml

@@ -1,5 +1,6 @@
 import {existsSync} from 'node:fs';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
@@ -10,11 +11,12 @@ import {pageMetaFor, publicOrigin, publicPages, structuredDataFor} from '../src/
 const root = fileURLToPath(new URL('..', import.meta.url));
 const outDir = path.resolve(process.argv[2] || path.join(root, 'dist/client'));
 const template = await readFile(path.join(outDir, 'index.html'), 'utf8');
+if(!process.argv[2])await writeFile(path.join(root,'shell.html'),template);
 const emptyRoot = '<div id="root"></div>';
 if (!template.includes(emptyRoot)) throw new Error('Expected a fresh client build.');
 
-const apiBase = (process.env.PETCIRCLE_PUBLIC_API || 'https://www.petcirclevip.com').replace(/\/$/, '');
-const cacheFile = path.join(root, 'scripts/.public-catalog-cache.json');
+const apiBase = (process.env.PETCIRCLE_PUBLIC_API || 'http://127.0.0.1:8790').replace(/\/$/, '');
+if(!/^http:\/\/127\.0\.0\.1:\d+$/.test(apiBase))throw Error('Local API required');
 const TOP_PRODUCTS_LIMIT = 60;
 
 function escapeHtml(value) {
@@ -88,14 +90,14 @@ async function loadPublicCatalog() {
       byCategory: Object.fromEntries(categoryEntries),
     };
   } catch (error) {
-    if (existsSync(cacheFile)) {
-      return JSON.parse(await readFile(cacheFile, 'utf8'));
-    }
+
     throw new Error(`Failed to fetch public catalog for prerender: ${error.message}`);
   }
 }
 
 const catalog = await loadPublicCatalog();
+const home = await fetchJson(apiBase+'/api/home');
+const topicIndex=await fetchJson(apiBase+'/api/topic-index');
 const activeCategories = catalog.categories.filter(c => c.publishedCount > 0 && categoryById(c.id));
 
 function relatedForProduct(prod) {
@@ -131,15 +133,20 @@ const targets = [
   })),
 ];
 
-const server = await createServer({
-  root,
-  server: {middlewareMode: true, hmr: false, watch: null, warmup: {clientFiles: []}},
-});
+const bundlePath = path.join(root, 'render-rank30.cjs');
+const server = existsSync(bundlePath)
+  ? null
+  : await createServer({
+      root,
+      server: {middlewareMode: true, hmr: false, watch: null, warmup: {clientFiles: []}},
+    });
 
 const sitemapUrls = [];
 
 try {
-  const {renderPublicPage} = await server.ssrLoadModule('/scripts/render-public-page.jsx');
+  const {renderPublicPage} = server
+    ? await server.ssrLoadModule('/scripts/render-public-page.jsx')
+    : createRequire(import.meta.url)(bundlePath);
   for (const {route, products, product, relatedProducts} of targets) {
     const page = pageMetaFor(route, product);
     const pageUrl = `${publicOrigin}${page.path}`;
@@ -168,7 +175,8 @@ try {
       ...jsonLdScripts,
     ].join('\n    ');
     const rendered = renderPublicPage(route, {
-      categories: catalog.categories,
+      topicIndex,categories: catalog.categories,
+      sections: route === 'home' ? home.sections : undefined,
       products,
       product,
       relatedProducts,
@@ -182,7 +190,7 @@ try {
     sitemapUrls.push(pageUrl);
   }
 } finally {
-  await server.close();
+  if (server) await server.close();
 }
 
 const sitemapXml = [
@@ -194,5 +202,5 @@ const sitemapXml = [
 ].join('\n');
 
 await writeFile(path.join(outDir, 'sitemap.xml'), sitemapXml);
-await writeFile(path.join(root, 'public/sitemap.xml'), sitemapXml);
+if(!process.argv[2])await writeFile(path.join(root, 'public/sitemap.xml'), sitemapXml);
 console.log(`Prerendered ${targets.length} public pages and wrote sitemap.xml (${sitemapUrls.length} URLs)`);

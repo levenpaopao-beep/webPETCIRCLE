@@ -5,7 +5,8 @@ import {App} from '../src/App';
 export function renderPublicPage(route, initialData = {}) {
   return renderToStaticMarkup(
     <App
-      initialPublicRoute={route}
+      topicIndex={initialData.topicIndex} initialPublicRoute={route}
+      initialSections={initialData.sections}
       initialCategories={initialData.categories}
       initialProducts={initialData.products}
       initialProduct={initialData.product || null}

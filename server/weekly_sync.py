@@ -236,4 +236,11 @@ def dispatch(source,state):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--source',required=True);p.add_argument('--state',required=True);p.add_argument('--dispatch',action='store_true');p.add_argument('--weekly',action='store_true');p.add_argument('--dry-run',action='store_true');a=p.parse_args()
-    print(json.dumps(dispatch(a.source,a.state) if a.dispatch else run(a.source,a.state,a.weekly,a.dry_run),ensure_ascii=False))
+    def full():
+        return dispatch(a.source,a.state) if a.dispatch else run(a.source,a.state,a.weekly,a.dry_run)
+    if (a.dispatch or a.weekly) and not a.dry_run:
+        from server.ranking import scheduled
+        report=scheduled(a.source,a.state,full)
+    else:
+        report=full()
+    print(json.dumps(report,ensure_ascii=False))

@@ -464,9 +464,10 @@ class Handler(BaseHTTPRequestHandler):
             security.audit(STATE,'admin_action',actor=self.audit_action[0],route=self.audit_action[1]);self.audit_action=None
         self.send_response(status);self.send_header('Content-Type',content);self.send_header('Content-Length',str(len(data)))
         self.send_header('X-Content-Type-Options','nosniff');self.send_header('Referrer-Policy','same-origin');self.send_header('X-Frame-Options','DENY')
-        self.send_header('Cache-Control','no-store' if self.path.startswith('/api') else 'public, max-age=3600')
+        self.send_header('Cache-Control','no-store')
         for k,v in (headers or {}).items():self.send_header(k,v)
-        self.end_headers();self.wfile.write(data)
+        self.end_headers()
+        if self.command!='HEAD':self.wfile.write(data)
     def reply(self,obj,status=200,headers=None):self.send_bytes(json.dumps(obj,ensure_ascii=False).encode(),status=status,headers=headers)
     def user(self,c,required=False,admin=False):
         cookie=SimpleCookie();cookie.load(self.headers.get('Cookie','')); token=cookie.get(session_cookie_name());u=None
@@ -501,11 +502,15 @@ class Handler(BaseHTTPRequestHandler):
         d=json.loads(self.rfile.read(n))
         if not isinstance(d,dict):raise ValueError('请求资料无效')
         return d
+    def do_HEAD(self):self.handle_api(False)
     def do_GET(self):self.handle_api(False)
     def do_POST(self):self.handle_api(True)
     def handle_api(self,write):
         try:
             parsed=urlparse(self.path);path=unquote(parsed.path);q=parse_qs(parsed.query)
+            if not write and not path.startswith(('/api/','/media/')):
+                from server.documents import serve
+                return serve(self,path)
             if write:
                 if self.headers.get('Sec-Fetch-Site')=='cross-site':raise PermissionError('请从本站页面提交')
                 origin=self.headers.get('Origin');expected=os.environ.get('PETCIRCLE_PUBLIC_ORIGIN')
@@ -521,6 +526,9 @@ class Handler(BaseHTTPRequestHandler):
                     return self.reply({'token':token},headers={'Set-Cookie':f'{name}={token}; Path=/; HttpOnly; SameSite=Strict'+('; Secure' if production else '')})
                 payload=self.read_json() if write else {}
                 if write and path.startswith('/api/admin/') and user and user['role']=='admin':self.audit_action=(user['id'],path)
+                if path in ('/api/admin/topics','/api/topics','/api/topic-event','/api/topic-index'):
+                    from server import topics
+                    return topics.api(self,c,path,q,payload if write else None,user)
                 if path=='/api/visits/page' and write:
                     allowed,retry=security.consume(STATE,[('visit_page',self.client_ip(),180,60,True)])
                     if not allowed:return self.reply({'error':'访问过于频繁，请稍后再试'},429)
@@ -738,6 +746,9 @@ class Handler(BaseHTTPRequestHandler):
                         l['image']=digest
                     first=not c.execute('SELECT 1 FROM quotes WHERE user_id=?',(user['id'],)).fetchone();num='PC'+datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y%m%d')+'-'+secrets.token_hex(4).upper();quote['number']=num
                     c.execute('INSERT INTO quotes(user_id,number,snapshot,total,quantity,currency,first_inquiry,created_at,request_key) VALUES(?,?,?,?,?,?,?,?,?)',(user['id'],num,json.dumps(quote,ensure_ascii=False),quote['total'],quote['quantity'],quote['currency'],first,now(),key))
+                    if any(line.get('topic') for line in payload['lines']):
+                        from server import topics
+                        topics.quote_hits(c,payload['lines'],num)
                     return self.reply({'quote':quote_record(c.execute('SELECT * FROM quotes WHERE number=?',(num,)).fetchone())},201)
                 if path=='/api/quotes' and not write:
                     user=self.user(c,True);rows=c.execute('SELECT * FROM quotes WHERE user_id=? ORDER BY id DESC',(user['id'],)).fetchall()

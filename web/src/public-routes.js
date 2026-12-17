@@ -1,6 +1,7 @@
 import {categoryById, categoryBySlug} from './category-seo.js';
 import {guideBySlug} from './guides-data.js';
 
+export const topicSlugs=["blank-dog-clothes", "dog-hoodies-sweatshirts", "valentines-dog-clothes", "dog-wedding-formal-wear", "dog-knitwear-sweaters", "dog-coats-vests", "dog-overalls-jumpsuits", "christmas-dog-clothes", "halloween-dog-costumes"];
 export const publicOrigin = 'https://www.petcirclevip.com';
 
 export const publicPages = {
@@ -42,6 +43,7 @@ export function routeFor(location = globalThis.location) {
   const path = location?.pathname?.replace(/\/$/, '') || '/';
   if (path.startsWith('/collection/')) {
     const slug = path.slice('/collection/'.length);
+    if(topicSlugs.includes(slug.split('/')[0]))return 'topic/'+slug;
     const cat = categoryBySlug(slug);
     if (cat) {
       const params = new URLSearchParams(location?.search || '');
@@ -65,6 +67,7 @@ export function routeFor(location = globalThis.location) {
 export function routeHref(route) {
   const raw = String(route || '');
   const [name, search = ''] = raw.split('?');
+  if(name.startsWith('topic/'))return '/collection/'+name.slice(6);
   if (name.startsWith('guide/')) {
     const slug = name.slice('guide/'.length);
     if (guideBySlug(slug)) return `/guides/${slug}${search ? '?' + search : ''}`;
@@ -90,7 +93,7 @@ export function isPublicPath(pathname = '/') {
   const path = String(pathname || '/').replace(/\/$/, '') || '/';
   if (Object.values(publicPages).some(page => page.path === path)) return true;
   if (path.startsWith('/collection/')) {
-    return Boolean(categoryBySlug(path.slice('/collection/'.length)));
+    return topicSlugs.includes(path.split('/')[2])||Boolean(categoryBySlug(path.slice('/collection/'.length)));
   }
   if (path.startsWith('/guides/')) {
     return Boolean(guideBySlug(path.slice('/guides/'.length)));

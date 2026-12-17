@@ -36,3 +36,11 @@
 .visit-watch-actions button{min-height:44px}
 .visit-watch-notice{padding:16px 0;border-bottom:1px solid var(--line)}
 .visit-watch-notice .visit-watch-actions{margin-top:12px}
+.admin-visits .visit-products-cell{white-space:normal;min-width:220px;max-width:340px}
+.visit-product-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.visit-product-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:12px;line-height:1.3;cursor:pointer;text-align:left;max-width:100%}
+.visit-product-chip:hover{border-color:var(--navy)}
+.visit-product-chip img{width:24px;height:24px;object-fit:contain;flex:0 0 24px;background:var(--white)}
+.visit-product-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.visit-product-more{border:0;background:transparent;color:var(--navy);font-size:12px;cursor:pointer;padding:4px 2px;white-space:nowrap}
+.visit-page-hint{color:var(--muted);font-size:12px}

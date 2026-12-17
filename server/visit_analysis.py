@@ -5,7 +5,8 @@ from server.visit_records import readonly,query_options,report as legacy_report,
 
 BASE='''WITH identities AS (
  SELECT s.id,s.ip,COALESCE(min(e.stamp),s.started) started,COALESCE(max(e.stamp),s.last_seen) last_seen,s.started session_start,s.last_seen session_end,v.country,COALESCE(e.actor,0) actor,
- COALESCE(e.role,'unknown') role,COALESCE(max(e.label),'') label,CASE WHEN e.role='guest' THEN e.browser ELSE '' END browser,count(e.id) page_count
+ COALESCE(e.role,'unknown') role,COALESCE(max(e.label),'') label,CASE WHEN e.role='guest' THEN e.browser ELSE '' END browser,count(e.id) page_count,
+ sum(CASE WHEN e.page='商品详情' AND e.details LIKE '%"code"%' THEN 1 ELSE 0 END) product_count
  FROM visits s JOIN visitors v ON v.ip=s.ip
  LEFT JOIN page_events e ON e.ip=s.ip AND e.stamp BETWEEN s.started AND s.last_seen
  GROUP BY s.id,COALESCE(e.actor,0),COALESCE(e.role,'unknown'),CASE WHEN e.role='guest' THEN e.browser ELSE '' END
@@ -23,12 +24,13 @@ BASE='''WITH identities AS (
 ) '''
 
 def report(path,q):
- options=query_options(q);category=q.get('category',['customer'])[0];view=q.get('view',['ip'])[0];has_pages=q.get('hasPages',[''])[0]
+ options=query_options(q);category=q.get('category',['customer'])[0];view=q.get('view',['ip'])[0];has_pages=q.get('hasPages',[''])[0];has_products=q.get('hasProducts',[''])[0]
  if category not in ['customer','own','suspect'] or view not in ['ip','customer']:raise ValueError('请选择有效访问分类')
  if has_pages not in ['','0','1']:raise ValueError('请选择有效的页面浏览筛选')
+ if has_products not in ['','0','1']:raise ValueError('请选择有效的商品浏览筛选')
  # Keep compatibility with the existing private history, and report incomplete migration explicitly.
  data=legacy_report(path,{'pageSize':[str(options['pageSize'])]})
- data.update(visitors=[],visits=[],category=category,view=view,hasPages=has_pages=='1')
+ data.update(visitors=[],visits=[],category=category,view=view,hasPages=has_pages=='1',hasProducts=has_products=='1')
  if not data['available']:return data
  with readonly(path) as c:
   if not c.execute("SELECT 1 FROM sqlite_master WHERE name='page_events'").fetchone():
@@ -40,6 +42,7 @@ def report(path,q):
   if options['country']:where.append('country=?');args.append('' if options['country']=='unknown' else options['country'])
   if view=='customer':where.append("role='customer' AND actor>0")
   if has_pages=='1':where.append('page_count>0')
+  if has_products=='1':where.append('product_count>0')
   actor=q.get('actor',[''])[0]
   if actor:
    if not actor.isdigit() or int(actor)<=0:raise ValueError('请选择有效客户')
@@ -87,8 +90,43 @@ def report(path,q):
    rows=[dict(r) for r in c.execute(BASE+'SELECT id,ip,actor,role,label,browser,ordinal,started firstSeen,last_seen lastSeen,country,reason FROM numbered'+clause+' ORDER BY started DESC,id DESC LIMIT ? OFFSET ?',tail)]
    data['visits']=rows
   else:
-   data['visitors']=[dict(r) for r in c.execute(BASE+'SELECT '+group+" recordKey,group_concat(DISTINCT ip) ip,actor,role,label,browser,max(ordinal) lifetimeOrdinal,min(started) firstSeen,max(last_seen) lastSeen,count(*) visitCount,group_concat(DISTINCT country) country,group_concat(DISTINCT reason) reason FROM numbered"+clause+' GROUP BY '+group+' ORDER BY lastSeen DESC,recordKey LIMIT ? OFFSET ?',tail)]
+   visitors=[dict(r) for r in c.execute(BASE+'SELECT '+group+" recordKey,group_concat(DISTINCT ip) ip,actor,role,label,browser,max(ordinal) lifetimeOrdinal,min(started) firstSeen,max(last_seen) lastSeen,count(*) visitCount,group_concat(DISTINCT country) country,group_concat(DISTINCT reason) reason FROM numbered"+clause+' GROUP BY '+group+' ORDER BY lastSeen DESC,recordKey LIMIT ? OFFSET ?',tail)]
+   attach_viewed_summary(c,visitors,view)
+   data['visitors']=visitors
   return data
+
+
+def attach_viewed_summary(c,visitors,view):
+ """Attach per-row viewed product chips and page hints using indexed page_events lookups."""
+ if not visitors:return
+ fields={r[1] for r in c.execute('PRAGMA table_info(page_events)')}
+ detail_field='details' if 'details' in fields else "'{}' AS details"
+ for row in visitors:
+  ip_list=[ip for ip in (row.get('ip') or '').split(',') if ip]
+  if not ip_list or row.get('role')=='unknown':
+   row.update(viewedProducts=[],viewedProductCount=0,viewedPages=[])
+   continue
+  placeholders=','.join('?'*len(ip_list))
+  cond=f'ip IN ({placeholders}) AND actor=? AND role=? AND stamp BETWEEN ? AND ?'
+  qargs=[*ip_list,row['actor'],row['role'],row['firstSeen'],row['lastSeen']]
+  if view!='customer' and row.get('role')=='guest':
+   cond+=' AND browser=?';qargs.append(row.get('browser') or '')
+  events=c.execute(f'SELECT id,page,{detail_field} FROM page_events WHERE {cond} ORDER BY stamp DESC,id DESC LIMIT 120',qargs).fetchall()
+  seen_codes=set();products=[];pages=[];seen_pages=set()
+  for ev in events:
+   pg=ev['page'] or ''
+   if pg and pg not in seen_pages:
+    seen_pages.add(pg);pages.append(pg)
+   product=product_details(ev['details'])
+   if product and product['code'] not in seen_codes:
+    seen_codes.add(product['code'])
+    if len(products)<3:
+     products.append({
+      'code':product['code'],
+      'name':product.get('nameZh') or product.get('nameEn') or product['code'],
+      'image':'/api/admin/visits/event-image?id='+str(ev['id']) if product.get('photo') else None,
+     })
+  row.update(viewedProducts=products,viewedProductCount=len(seen_codes),viewedPages=pages[:4])
 
 
 def product_details(value):

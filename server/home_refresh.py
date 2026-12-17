@@ -11,7 +11,7 @@ STATUS={'running':False,'sourceDate':'','checkedAt':'','error':''}
 def load_snapshot(state):
  try:
   with sqlite3.connect('file:'+str(Path(state)/'website.sqlite')+'?mode=ro',uri=True) as c:
-   row=c.execute("SELECT value FROM metadata WHERE key='weekly_home_outbound'").fetchone()
+   row=c.execute("SELECT value FROM metadata WHERE key IN ('weekly_rank30','weekly_home_outbound') ORDER BY key='weekly_rank30' DESC LIMIT 1").fetchone()
    if row:return json.loads(row[0])
  except (sqlite3.Error,OSError,ValueError):pass
  try:return json.loads((Path(state)/'home-outbound.json').read_text())

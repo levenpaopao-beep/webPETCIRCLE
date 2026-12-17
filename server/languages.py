@@ -33,7 +33,7 @@ def color_name_en(value,sku=''):
     text=re.sub(r'\s*(?:one\s*size|onesize)$','',raw,flags=re.I).strip()
     suffix=''
     match=re.search(r'(?:色)?[-/]?(XXS|XS|S|M|L|XL|XXL|[2-8]L|MD)$',text,re.I)
-    if match:suffix=' / '+match[1].upper();text=text[:match.start()]
+    if match:suffix=' / '+match[1].upper();text=text[:match.start()].rstrip()
     if text in colors:return colors[text]+suffix
     if text.endswith('色') and text[:-1] in colors:return colors[text[:-1]]+suffix
     patterns={'条纹':'stripes','条':'stripes','格':'plaid','波点':'polka dots','点点':'polka dots','点':'polka dots','豹纹':'leopard print','豹':'leopard print','帽子':'hat','帽':'hat','边':'trim','底':'base'}

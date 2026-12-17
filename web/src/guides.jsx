@@ -2,9 +2,10 @@ import React from 'react';
 import {ArrowRight} from '@phosphor-icons/react';
 import {GUIDES, guideBySlug} from './guides-data';
 import {ContactBand} from './pages';
-import {routeHref} from './public-routes';
+import {TopicLinks} from './topics';
+import {topicSlugs,routeHref} from './public-routes';
 
-export function GuidePage({slug, t, lang}) {
+export function GuidePage({slug, t, lang,topicIndex}) {
   const guide = guideBySlug(slug) || GUIDES[0];
   const isZh = lang === 'zh';
   const otherGuides = GUIDES.filter(item => item.slug !== guide.slug);
@@ -50,7 +51,8 @@ export function GuidePage({slug, t, lang}) {
         <div>
           <h2>{t('Related collections')}</h2>
           <div className="guide-link-list">
-            {guide.relatedLinks.map(link => (
+            <TopicLinks lang={lang} guide={slug} initial={topicIndex}/>
+            {guide.relatedLinks.filter(link=>!topicSlugs.includes(link.href.split('/')[2])).map(link => (
               <a key={link.href} className="text-link" href={link.href}>
                 {isZh ? link.labelZh : link.labelEn}
                 <ArrowRight size={16}/>

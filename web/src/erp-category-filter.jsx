@@ -23,7 +23,7 @@ export function AdminErpCategoryFilter({categories,value,onChange}){
   </div>{isExpanded&&nested.length>0?branch(nested):null}</li>
  })}</ul>;
  return <div className="erp-category-filter" ref={root}>
-  <button type="button" ref={trigger} className="erp-category-trigger" aria-label="按 ERP 分类筛选" aria-expanded={open} title={selected?.path} onClick={()=>{setExpanded(new Set());setOpen(!open)}}>{selected?.name||'全部 ERP 分类'}<span aria-hidden="true">▾</span></button>
-  {open&&<div className="erp-category-popup" aria-label="ERP 分类"><button type="button" className="erp-category-all" onClick={()=>choose('')}>全部 ERP 分类</button>{branch(categories.filter(c=>!c.parentId||c.parentId==='0'||!categories.some(p=>p.id===c.parentId)).sort((a,b)=>Number(a.name==='无')-Number(b.name==='无')))}</div>}
+  <button type="button" ref={trigger} className="erp-category-trigger" aria-label={'按 ERP 分类筛选'} aria-expanded={open} title={selected?.path} onClick={()=>{setExpanded(new Set());setOpen(!open)}}>{selected?.name||'全部 ERP 分类'}<span aria-hidden="true">▾</span></button>
+  {open&&<div className="erp-category-popup" aria-label={'ERP 分类'}><button type="button" className="erp-category-all" onClick={()=>choose('')}>{'全部 ERP 分类'}</button>{branch(categories.filter(c=>!c.parentId||c.parentId==='0'||!categories.some(p=>p.id===c.parentId)).sort((a,b)=>Number(a.name==='无')-Number(b.name==='无')))}</div>}
  </div>;
 }

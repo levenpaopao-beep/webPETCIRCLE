@@ -67,15 +67,20 @@ def series_codes(c,slug):
  ids=category_ids_for_series(c,slug)
  if not ids:return []
  marks=','.join('?' for _ in ids)
- return [r[0] for r in c.execute(f'SELECT DISTINCT pc.code FROM product_categories pc JOIN categories t ON t.id=pc.category_id WHERE t.active=1 AND (t.id IN ({marks}) OR t.parent_id IN ({marks}))',ids+ids)]
+ from server.catalog_policy import parts
+ sources=set(next(spec[3] for spec in SERIES if spec[0]==slug))
+ # 共享大类需核准实际系列；专属分类仍保留人工归属。
+ shared={r[0] for r in c.execute(f'SELECT source_name FROM erp_category_map WHERE category_id IN ({marks})',ids)}-sources
+ rows=c.execute(f'SELECT DISTINCT pc.code,p.source_category FROM product_categories pc JOIN categories t ON t.id=pc.category_id JOIN products p ON p.code=pc.code WHERE t.active=1 AND (t.id IN ({marks}) OR t.parent_id IN ({marks}))',ids+ids)
+ return [code for code,category in rows if not shared or parts(category)&sources]
 
 def recommendation_codes(c,snapshot,slug,user=None):
  from server import catalog_policy
  catalog_policy.bind(c)
  values=snapshot.get('byCode',{})
- eligible=set(series_codes(c,slug));published={r[0] for r in c.execute('SELECT code FROM products WHERE published=1 AND present=1 AND '+catalog_policy.visibility_sql(user))}
- codes=[code for code in eligible&published if quantity(values.get(code)) is not None and quantity(values.get(code))>0]
- return sorted(codes,key=lambda code:(-values[code],code))[:3]
+ eligible=set(series_codes(c,slug));published={r[0]:r[1] for r in c.execute('SELECT code,position FROM products WHERE published=1 AND present=1 AND '+catalog_policy.visibility_sql(user))}
+ codes=[code for code in eligible&published.keys() if quantity(values.get(code)) is not None and quantity(values.get(code))>0]
+ return sorted(codes,key=lambda code:(-values[code],published[code],code))[:3]
 
 if __name__=='__main__':
  print(json.dumps(read_workbench(Path(sys.argv[1])),ensure_ascii=False))

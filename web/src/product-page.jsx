@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from 'react';
-import {ArrowLeft} from '@phosphor-icons/react';
+import {ArrowLeft,Envelope,WhatsappLogo} from '@phosphor-icons/react';
+import {whatsappHref,emailHref,directContactAttrs} from './direct-contact';
 import {categoryById} from './category-seo';
 import {QuickSelect} from './customer';
 import {languageInfo,localized} from './i18n';
@@ -97,6 +98,13 @@ export function ProductPage({code,initialProduct=null,initialRelatedProducts=[],
       <a href={guide} target="_blank" rel="noreferrer"><img src={guide} alt={t('General size guide')}/></a>
      </details>
      <QuickSelect p={{...product,quotationRules:rules}} t={t} lang={lang} add={add} notify={notify}/>
+     <div className="detail-direct-contact">
+      <span className="detail-direct-label">{t('Ask about this style')}</span>
+      <div className="detail-direct-actions">
+       <a className="detail-direct-btn is-whatsapp" href={whatsappHref({lang,product})} target="_blank" rel="noopener noreferrer" {...directContactAttrs('whatsapp',product,lang)}><WhatsappLogo size={17}/><span>{t('WhatsApp this style')}</span></a>
+       <a className="detail-direct-btn is-email" href={emailHref({lang,product})} {...directContactAttrs('email',product,lang)}><Envelope size={17}/><span>{t('Email this style')}</span></a>
+      </div>
+     </div>
      <a className="detail-contact" href="#/contact">{t('Need help? Contact us')}</a>
     </div>
    </div>
@@ -107,17 +115,23 @@ export function ProductPage({code,initialProduct=null,initialRelatedProducts=[],
      <a href={primaryCat?`/collection/${primaryCat.slug}`:routeHref('collection')}>{t('View Collection')}</a>
     </div>
     <div className="product-grid product-related-grid">
-     {related.map(item=><article className="product-card" key={item.code}>
-      <a className="product-photo" href={`/product/${encodeURIComponent(item.code)}`} aria-label={pname(item,lang)}>
-       {item.image?<img src={item.image} alt={pname(item,lang)} loading="lazy"/>:<div className="photo-unavailable">{t('Photo pending')}</div>}
-       <span className="product-wordmark" aria-label={"PETCIRCLE®"}>PETCIRCLE<sup aria-hidden="true">®</sup></span>
-      </a>
+     {related.map(item=>{const waLabel=t('WhatsApp inquiry for {code}').replace('{code}',item.code),mailLabel=t('Email inquiry for {code}').replace('{code}',item.code);return <article className="product-card" key={item.code}>
+      <div className="product-photo-wrap">
+       <a className="product-photo" href={`/product/${encodeURIComponent(item.code)}`} aria-label={pname(item,lang)}>
+        {item.image?<img src={item.image} alt={pname(item,lang)} loading="lazy"/>:<div className="photo-unavailable">{t('Photo pending')}</div>}
+        <span className="product-wordmark" aria-label={"PETCIRCLE®"}>PETCIRCLE<sup aria-hidden="true">®</sup></span>
+       </a>
+       <div className="product-card-concierge">
+        <a className="product-concierge-btn is-whatsapp" href={whatsappHref({lang,product:item})} target="_blank" rel="noopener noreferrer" aria-label={waLabel} title={waLabel} {...directContactAttrs('whatsapp',item,lang)}><WhatsappLogo size={16}/></a>
+        <a className="product-concierge-btn is-email" href={emailHref({lang,product:item})} aria-label={mailLabel} title={mailLabel} {...directContactAttrs('email',item,lang)}><Envelope size={16}/></a>
+       </div>
+      </div>
       <div className="product-caption">
        <small>{item.code}</small>
        <h3><a href={`/product/${encodeURIComponent(item.code)}`}>{pname(item,lang)}</a></h3>
        <div className="product-bottom"><span className="wholesale-price">{priceRangeText(item,t)}</span></div>
       </div>
-     </article>)}
+     </article>})}
     </div>
    </section>}
   </div>

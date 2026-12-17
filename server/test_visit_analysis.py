@@ -105,6 +105,42 @@ class VisitAnalysisFilterTest(unittest.TestCase):
         self.assertEqual(suspect['summary'], {'ips': 1, 'visits': 1})
         with self.assertRaises(ValueError):
             visit_analysis.report(self.db, {'hasPages': ['invalid']})
+        with self.assertRaises(ValueError):
+            visit_analysis.report(self.db, {'hasProducts': ['invalid']})
+
+    def test_has_products_and_viewed_products_summary(self):
+        with visit_records.initialize(self.db) as c:
+            # Add a guest who only viewed 首页/产品目录 (no products)
+            c.execute("INSERT INTO visitors VALUES('203.0.113.30','AU',1733425000,1733425050,1)")
+            c.execute("INSERT INTO visits(id,ip,started,last_seen) VALUES(7,'203.0.113.30',1733425000,1733425050)")
+            c.execute(
+                'INSERT INTO page_events(id,stamp,ip,actor,role,label,page,browser,details) VALUES(?,?,?,?,?,?,?,?,?)',
+                (11, 1733425010, '203.0.113.30', 0, 'guest', '', '产品目录', 'b' * 64, '{}'),
+            )
+            # Add 4 more products (including 1 duplicate) to 203.0.113.20
+            for eid, stamp, code, name in [
+                (12, 1733420060, 'PC-001', '测试款'),
+                (13, 1733420070, 'PC-002', '第二款'),
+                (14, 1733420080, 'PC-003', '第三款'),
+                (15, 1733420090, 'PC-004', '第四款'),
+            ]:
+                c.execute(
+                    'INSERT INTO page_events(id,stamp,ip,actor,role,label,page,browser,details) VALUES(?,?,?,?,?,?,?,?,?)',
+                    (eid, stamp, '203.0.113.20', 0, 'guest', '', '商品详情', 'a' * 64, json.dumps({'code': code, 'nameZh': name, 'photo': ''})),
+                )
+
+        prod_only = visit_analysis.report(self.db, {'category': ['customer'], 'hasProducts': ['1']})
+        self.assertTrue(prod_only['hasProducts'])
+        self.assertEqual(prod_only['summary'], {'ips': 1, 'visits': 1})
+        row = prod_only['visitors'][0]
+        self.assertEqual(row['viewedProductCount'], 4)
+        self.assertEqual([p['code'] for p in row['viewedProducts']], ['PC-004', 'PC-003', 'PC-002'])
+
+        pages_only = visit_analysis.report(self.db, {'category': ['customer'], 'hasPages': ['1']})
+        au = [r for r in pages_only['visitors'] if r['ip'] == '203.0.113.30'][0]
+        self.assertEqual(au['viewedProductCount'], 0)
+        self.assertEqual(au['viewedProducts'], [])
+        self.assertEqual(au['viewedPages'], ['产品目录'])
 
 
 if __name__ == '__main__':

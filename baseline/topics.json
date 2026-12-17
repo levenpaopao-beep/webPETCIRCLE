@@ -1,0 +1,91 @@
+{
+  "blank-dog-clothes": {
+    "name": "空白宠物服装",
+    "title": "Wholesale Blank Dog Shirts & Sweatshirts | PETCIRCLE",
+    "desc": "Browse blank dog shirts and sweatshirts by style and size. Tell us how you plan to decorate them so we can discuss suitable options.",
+    "baseline": {},
+    "keywords": [
+      "光板"
+    ]
+  },
+  "dog-hoodies-sweatshirts": {
+    "name": "宠物卫衣",
+    "title": "Wholesale Dog Sweatshirts & Hoodies | PETCIRCLE",
+    "desc": "Compare dog sweatshirts and hoodies for your store. Select sizes and quantities to build a wholesale quote list.",
+    "baseline": {},
+    "keywords": [
+      "卫衣",
+      "帽衫"
+    ]
+  },
+  "valentines-dog-clothes": {
+    "name": "情人节服装",
+    "title": "Wholesale Valentine’s Day Dog Outfits | PETCIRCLE",
+    "desc": "Explore Valentine’s Day dog outfits, from sweatshirts to dresses. Choose styles for your store and share your target selling date with us.",
+    "baseline": {},
+    "keywords": [
+      "情人节"
+    ]
+  },
+  "dog-wedding-formal-wear": {
+    "name": "婚纱礼服",
+    "title": "Wholesale Dog Wedding Dresses & Formal Wear | PETCIRCLE",
+    "desc": "Browse dog wedding dresses, tuxedos and formal outfits for your boutique. Compare sizing by style and add your selections to a quote list.",
+    "baseline": {},
+    "keywords": [
+      "婚礼",
+      "婚纱",
+      "燕尾服",
+      "礼服"
+    ]
+  },
+  "dog-knitwear-sweaters": {
+    "name": "针织毛衣",
+    "title": "Wholesale Dog Sweaters & Knitwear | PETCIRCLE",
+    "desc": "Explore dog sweaters and knitted jumpers for your seasonal collection. Check each style’s size guide before choosing quantities.",
+    "baseline": {},
+    "keywords": [
+      "毛衣"
+    ]
+  },
+  "dog-coats-vests": {
+    "name": "外套马甲",
+    "title": "Wholesale Dog Coats, Jackets & Vests | PETCIRCLE",
+    "desc": "Browse dog coats, jackets and vests for your store. Compare styles and sizing, then select the quantities you would like to quote.",
+    "baseline": {},
+    "keywords": [
+      "外套",
+      "夹克",
+      "风衣",
+      "马甲"
+    ]
+  },
+  "dog-overalls-jumpsuits": {
+    "name": "四脚衣及背带裤",
+    "title": "Wholesale Dog Overalls & Jumpsuits | PETCIRCLE",
+    "desc": "Compare bib overalls with four-leg dog jumpsuits. Review the cut and size guide for each style before adding it to your quote list.",
+    "baseline": {},
+    "keywords": [
+      "四脚",
+      "背带裤"
+    ]
+  },
+  "christmas-dog-clothes": {
+    "name": "圣诞服装",
+    "title": "Wholesale Christmas Dog Clothes & Sweaters | PETCIRCLE",
+    "desc": "Browse Christmas dog sweaters, sweatshirts and festive outfits. Share your preferred styles, quantities and target selling date with us.",
+    "baseline": {},
+    "keywords": [
+      "圣诞"
+    ]
+  },
+  "halloween-dog-costumes": {
+    "name": "万圣节服装",
+    "title": "Wholesale Halloween Dog Outfits & Costumes | PETCIRCLE",
+    "desc": "Browse Halloween dog sweatshirts and dress-up costumes for your store. Compare styles by size and put together a seasonal quote list.",
+    "baseline": {},
+    "keywords": [
+      "万圣"
+    ]
+  }
+}
