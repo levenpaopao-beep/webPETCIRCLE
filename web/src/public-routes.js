@@ -221,6 +221,20 @@ export function structuredDataFor(route = 'home', context = []) {
     description: 'B2B wholesale pet apparel supplier and custom OEM/ODM pet clothing manufacturer based in Kunshan, Jiangsu, China.',
     email: 'levenwong@foxmail.com',
     telephone: '+86-130-0324-6055',
+    areaServed: 'Worldwide',
+    knowsAbout: [
+      'Wholesale Pet Apparel',
+      'Private Label Dog Clothes',
+      'OEM/ODM Pet Clothing Manufacturing',
+      'Blank Dog Clothes Wholesale',
+      'Pet Knitwear Manufacturing',
+      'Embroidery and Custom Pet Apparel',
+      'Porch Goose Outfits Wholesale',
+    ],
+    sameAs: [
+      'https://www.youtube.com/@PETCIRCLE-889',
+      'https://www.pinterest.com/wangleven6005/',
+    ],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Kunshan',
