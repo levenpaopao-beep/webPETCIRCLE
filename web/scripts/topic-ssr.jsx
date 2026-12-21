@@ -32,7 +32,7 @@ function render(data) {
   const meta =
     '<title>' +
     escape(title) +
-    '</title><link rel="canonical" href="' +
+    '</title><meta name="robots" content="index,follow"><link rel="canonical" href="' +
     url +
     '">' +
     Object.entries({

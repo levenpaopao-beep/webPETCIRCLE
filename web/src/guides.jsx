@@ -31,6 +31,35 @@ export function GuidePage({slug, t, lang,topicIndex}) {
           <section className="guide-section" key={idx}>
             <h2>{isZh ? section.headingZh : section.headingEn}</h2>
             <p>{isZh ? section.bodyZh : section.bodyEn}</p>
+            {section.bulletsEn && (
+              <ul className="guide-bullets">
+                {(isZh ? section.bulletsZh : section.bulletsEn).map((item, bIdx) => (
+                  <li key={bIdx}>{item}</li>
+                ))}
+              </ul>
+            )}
+            {section.table && (
+              <div className="guide-table-wrap">
+                <table className="guide-table">
+                  <thead>
+                    <tr>
+                      {(isZh ? section.table.headersZh : section.table.headersEn).map((h, hIdx) => (
+                        <th key={hIdx}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(isZh ? section.table.rowsZh || section.table.rows : section.table.rows).map((row, rIdx) => (
+                      <tr key={rIdx}>
+                        {row.map((cell, cIdx) => (
+                          <td key={cIdx}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </section>
         ))}
       </div>

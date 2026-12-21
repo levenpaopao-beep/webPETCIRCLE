@@ -16,6 +16,57 @@ function priceRangeText(p,t){
  return money(min,p.currency)+(max>min?' – '+money(max,p.currency):'');
 }
 
+function buildB2bSpecs(product,primaryCat,lang){
+ const isZh=lang==='zh';
+ const sizes=[...new Set((product?.variants||[]).map(v=>v.size).filter(Boolean))];
+ const colors=[...new Set((product?.variants||[]).map(v=>isZh?(v.color||v.colorEn):(v.colorEn||v.color)).filter(Boolean))];
+ const slug=primaryCat?.slug||'';
+ const nameLower=(product?.nameEn||'').toLowerCase();
+ let craftEn='Private-label neck labels, woven care tags, hangtags, and custom polybags; embroidery or screen printing on request.';
+ let craftZh='支持品牌领标、洗水唛、吊牌及定制包装袋；按款式支持绣花或丝印加工。';
+ if(slug.includes('blank')||slug.includes('hoodie')||nameLower.includes('blank')||nameLower.includes('diy')){
+  craftEn='Blank base engineered for DTF, HTV heat transfer, screen printing, and multi-head embroidery; clean back panel with private-label tag swap.';
+  craftZh='专为 DTF 烫画、HTV 热转印、丝印及多头刺绣设计的空白坯衣，后背平整留白，支持更换品牌领标。';
+ }else if(slug.includes('knit')||slug.includes('fall-winter')||nameLower.includes('knit')||nameLower.includes('sweater')){
+  craftEn='Computerized flat-knit construction with ribbed stretch cuffs; supports custom yarn colors, jacquard patterns, and woven brand labels.';
+  craftZh='电脑横机针织工艺搭配弹性罗纹袖口；支持定制纱线配色、提花图案及品牌织唛。';
+ }else if(slug.includes('wedding')||slug.includes('formal')||nameLower.includes('wedding')||nameLower.includes('dress')){
+  craftEn='Delicate tulle, lace, and satin finishing with secure D-ring/closure details; supports boutique hangtags and gift-ready packaging.';
+  craftZh='网纱、蕾丝与缎面礼服工艺，兼顾牵引 D 环与穿脱便利性；支持精品吊牌与礼盒包装定制。';
+ }else if(slug.includes('porch-goose')||nameLower.includes('goose')){
+  craftEn='Sized for standard 23-inch concrete or plastic lawn/porch geese; weather-friendly fabric options for seasonal retail rotation.';
+  craftZh='适配欧美标准 23 英寸庭院门廊鹅摆件；支持四季节日主题面料与混批组合。';
+ }
+ return [
+  {label:isZh?'款号 / 类目':'Style Code / Category',value:`${product.code} · ${(isZh?primaryCat?.zh:primaryCat?.en)||(isZh?'宠物服装':'Pet Apparel')}`},
+  {label:isZh?'可选尺码':'Available Sizes',value:sizes.length?sizes.join(', '):(isZh?'按款式常规全码':'Standard pet apparel sizing')},
+  {label:isZh?'可选配色':'Color Options',value:colors.length?colors.join(', '):(isZh?'多色可选':'Assorted wholesale colors')},
+  {label:isZh?'批发与定制起订量':'Wholesale & OEM MOQ',value:isZh?'现货目录每款 100 件起（可混码）；现有款贴牌 500 件起；全新开发 2,000 件起':'Catalog wholesale: 100 pcs/style (mix sizes) · Private label: 500 pcs · Custom OEM: 2,000 pcs'},
+  {label:isZh?'定制与工艺适配':'Customization & Craft',value:isZh?craftZh:craftEn},
+  {label:isZh?'打样与选品核对':'Sampling & Order Guidance',value:isZh?'支持先选参考款核对实物样衣、面料克重与具体尺码表，再确认大货排期':'Request a sample check or confirm style-specific measurement charts and fabric specs before bulk production.'},
+ ];
+}
+
+function relevantGuidesFor(primaryCat,product,lang){
+ const isZh=lang==='zh';
+ const slug=primaryCat?.slug||'';
+ const nameLower=(product?.nameEn||'').toLowerCase();
+ const list=[];
+ if(slug.includes('blank')||nameLower.includes('blank')||nameLower.includes('diy')){
+  list.push({href:'/guides/blank-dog-clothes-customization',label:isZh?'空白宠物服装印花与刺绣定制指南':'Blank Dog Clothes Customization Guide'});
+  list.push({href:'/guides/blank-dog-hoodies-dtf-htv-printing-guide',label:isZh?'空白狗卫衣 DTF 与热转印适配指南':'DTF & HTV Printing Guide for Blank Dog Hoodies'});
+ }
+ if(slug.includes('porch-goose')||nameLower.includes('goose')){
+  list.push({href:'/guides/porch-goose-outfits-wholesale-guide',label:isZh?'门廊鹅服饰批发选购指南':'Porch Goose Outfits Wholesale Guide'});
+ }
+ if(slug.includes('wedding')||slug.includes('formal')||nameLower.includes('wedding')||nameLower.includes('dress')){
+  list.push({href:'/guides/wholesale-dog-wedding-dresses-guide',label:isZh?'宠物婚纱与礼服批发指南':'Wholesale Dog Wedding Dresses Guide'});
+ }
+ list.push({href:'/guides/pet-apparel-sizing-guide',label:isZh?'全犬种宠物服装尺码标准表':'Full Dog Breed Sizing Chart & Fit Guide'});
+ list.push({href:'/guides/private-label-oem-pet-apparel',label:isZh?'品牌贴牌与 OEM / ODM 定制指南':'Private Label & OEM / ODM Guide'});
+ return list.slice(0,6);
+}
+
 export function ProductPage({code,initialProduct=null,initialRelatedProducts=[],categories=[],t,lang,user,add,notify,quotationRules}){
  const [product,setProduct]=useState(()=>initialProduct?.code===code?initialProduct:null);
  const [related,setRelated]=useState(()=>initialProduct?.code===code?initialRelatedProducts:[]);
@@ -109,9 +160,28 @@ export function ProductPage({code,initialProduct=null,initialRelatedProducts=[],
     </div>
    </div>
 
+   <section className="section product-b2b-specs" aria-labelledby="b2b-specs-title">
+    <div className="section-heading">
+     <h2 id="b2b-specs-title">{lang==='zh'?'批发采购与 OEM 定制规格':'Wholesale & OEM / ODM Specifications'}</h2>
+     <a href="/oem-odm">{lang==='zh'?'查看 OEM / ODM 服务':'OEM / ODM Services'}</a>
+    </div>
+    <dl className="product-specs-grid">
+     {buildB2bSpecs(product,primaryCat,lang).map(row=><div className="product-spec-item" key={row.label}>
+      <dt>{row.label}</dt>
+      <dd>{row.value}</dd>
+     </div>)}
+    </dl>
+    <div className="product-guide-links">
+     <span className="eyebrow">{lang==='zh'?'相关采购与尺码指南':'RELEVANT WHOLESALE GUIDES'}</span>
+     <div className="product-guide-list">
+      {relevantGuidesFor(primaryCat,product,lang).map(g=><a className="text-link" key={g.href} href={g.href}>{g.label}</a>)}
+     </div>
+    </div>
+   </section>
+
    {related.length>0&&<section className="section product-related" aria-labelledby="related-styles-title">
     <div className="section-heading">
-     <h2 id="related-styles-title">{t('Related styles')}</h2>
+     <h2 id="related-styles-title">{lang==='zh'?'更多推荐款式 — You May Also Like':`${t('Related styles')} — You May Also Like`}</h2>
      <a href={primaryCat?`/collection/${primaryCat.slug}`:routeHref('collection')}>{t('View Collection')}</a>
     </div>
     <div className="product-grid product-related-grid">

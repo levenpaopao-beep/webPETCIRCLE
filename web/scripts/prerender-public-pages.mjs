@@ -3,7 +3,6 @@ import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {createServer} from 'vite';
 import {categoryById} from '../src/category-seo.js';
 import {GUIDES} from '../src/guides-data.js';
 import {pageMetaFor, publicOrigin, publicPages, structuredDataFor} from '../src/public-routes.js';
@@ -103,7 +102,7 @@ const activeCategories = catalog.categories.filter(c => c.publishedCount > 0 && 
 function relatedForProduct(prod) {
   const catId = (prod.categoryIds || []).find(id => catalog.byCategory[id]);
   const pool = catId ? catalog.byCategory[catId]?.products || [] : catalog.collectionProducts?.products || [];
-  return pool.filter(item => item.code !== prod.code).slice(0, 4);
+  return pool.filter(item => item.code !== prod.code).slice(0, 6);
 }
 
 const targets = [
@@ -136,7 +135,7 @@ const targets = [
 const bundlePath = path.join(root, 'render-rank30.cjs');
 const server = existsSync(bundlePath)
   ? null
-  : await createServer({
+  : await (await import('vite')).createServer({
       root,
       server: {middlewareMode: true, hmr: false, watch: null, warmup: {clientFiles: []}},
     });
