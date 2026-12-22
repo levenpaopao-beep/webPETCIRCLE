@@ -723,6 +723,249 @@ export const GUIDES = [
       {href: '/guides/start-pet-apparel-brand-500-pcs-private-label', labelEn: '500 Pcs Private Label Blueprint', labelZh: '500 件贴牌启动全流程'},
     ],
   },
+  {
+    slug: 'porch-goose-outfits-seasonal-wholesale-guide',
+    title: 'Porch Goose Outfits Wholesale | Seasonal Buying & 23-Inch Sizing Guide',
+    description: 'Plan wholesale porch goose outfits for 23-inch cement and plastic geese. Compare seasonal collections, measurement requirements, private label options and OEM minimum orders.',
+    eyebrowEn: 'PORCH GOOSE CLUSTER',
+    eyebrowZh: '门廊鹅服饰集群｜季节采购与尺寸标准',
+    h1En: 'Porch Goose Outfits Wholesale Guide for Seasonal Collections',
+    h1Zh: '门廊鹅服饰批发与节日系列采购指南',
+    introEn: 'Seasonal porch goose outfits give garden centers, gift shops and home décor retailers a way to refresh their displays throughout the year. PETCIRCLE, operated by Kunshan Jiayuan Garment & Clothing Co., Ltd., was established in 2009 in Kunshan, China. This guide helps wholesale buyers plan holiday assortments, check fit for 23-inch decorative geese and select an appropriate purchasing model.',
+    introZh: '门廊鹅服饰适合园艺中心、礼品店和家居装饰零售商，方便全年随节日更新陈列。PETCIRCLE 由 Kunshan Jiayuan Garment & Clothing Co., Ltd. 运营，企业于2009年在中国昆山成立。本指南帮助批发采购商规划节日系列、核对23英寸装饰鹅的服装尺寸，并选择合适的采购方式。',
+    ogImage: '/home/christmas-pets-v2.jpg',
+    dateModified: '2026-12-22',
+    sections: [
+      {
+        headingEn: 'Seasonal Buying Calendar for Porch Goose Outfits',
+        headingZh: '门廊鹅服饰全年节日采购日历',
+        bodyEn: 'Build the assortment around the retail display date for each holiday. The suggested sourcing windows below allow buyers to start discussing designs, samples and packaging ahead of the selling season. Confirm production and freight schedules separately before committing to a launch date.',
+        bodyZh: '建议以各节日的零售陈列日期为基准，倒排选品、打样和包装确认时间。下表列出建议启动采购沟通的月份，方便买家提前安排各季系列。确定上市日期前，还需单独核实生产周期和运输时间。',
+        table: {
+          headersEn: ['Season', 'Suggested sourcing window', 'Design direction', 'Key sample check'],
+          headersZh: ['节日季节', '建议启动采购时间', '设计方向', '样品检查重点'],
+          rows: [
+            ['Valentine’s Day', 'September–October of the previous year', 'Heart prints, red dresses and bow sets', 'Bow placement and neckline fit'],
+            ['Easter', 'November–December of the previous year', 'Bunny ears, pastel dresses and floral prints', 'Headpiece attachment and ear shape'],
+            ['Summer', 'February–March', 'Tropical shirts, sun hats and nautical sets', 'Lightweight fabric and hat retention'],
+            ['Halloween', 'May–June', 'Pumpkin costumes, witch hats and capes', 'Cape length and accessory balance'],
+            ['Christmas', 'July–August', 'Santa suits, plaid dresses and festive scarves', 'Layering allowance and trim attachment']
+          ],
+          rowsZh: [
+            ['情人节', '上一年9月至10月', '爱心印花、红色连衣裙及蝴蝶结套装', '蝴蝶结位置及领口贴合度'],
+            ['复活节', '上一年11月至12月', '兔耳头饰、浅色连衣裙及花卉印花', '头饰固定方式及兔耳造型'],
+            ['夏季', '2月至3月', '热带印花衬衫、遮阳帽及海军风套装', '面料轻薄度及帽子固定效果'],
+            ['万圣节', '5月至6月', '南瓜服、女巫帽及披风', '披风长度及配饰平衡性'],
+            ['圣诞节', '7月至8月', '圣诞老人套装、格纹裙及节日围巾', '叠穿余量及装饰辅料牢固度']
+          ]
+        }
+      },
+      {
+        headingEn: 'How to Specify 23-Inch Goose Sizing and Wholesale MOQs',
+        headingZh: '如何确认23英寸装饰鹅服装尺寸与起订量',
+        bodyEn: 'A 23-inch height designation, approximately 58.4 cm, does not establish a universal garment size. Cement and plastic goose molds can differ in neck circumference, chest girth, back length and head shape. Measure the neck at the intended collar position, the widest part of the body and the distance from the neck base to the intended hem. Supply front and side photographs with a measuring tape visible. For sets with hats, include head circumference and bill clearance. Check the sample on each target mold before approving bulk production. PETCIRCLE purchasing tiers start at 100 pcs per style for wholesale, 500 pcs for private label and 2,000 pcs for custom OEM. Confirm color allocation, packaging and accessory requirements when requesting a quotation.',
+        bodyZh: '23英寸约为58.4厘米，仅代表装饰鹅的标称高度，不能直接作为统一服装尺码。水泥鹅与塑料鹅因模具不同，颈围、胸围、背长和头部造型都可能存在差异。建议测量实际领口位置的颈围、身体最宽处的围度，以及颈根至预期衣摆的长度，并提供带软尺的正面和侧面照片。带帽套装还需确认头围及鹅嘴所需空间。大货确认前，应在各目标鹅模上进行试穿。PETCIRCLE 批发每款100件起订，贴牌生产500件起订，OEM专属开发2,000件起订。询价时请一并确认颜色分配、包装及配饰要求。'
+      }
+    ],
+    faqs: [
+      {
+        qEn: 'Will one outfit fit every 23-inch cement and plastic porch goose?',
+        qZh: '同一套衣服能适配所有23英寸水泥鹅和塑料鹅吗？',
+        aEn: 'Fit depends on the mold dimensions. Compare neck circumference, body girth, back length and head measurements before selecting a pattern. Adjustable closures can accommodate some variation, subject to sample testing.',
+        aZh: '具体适配情况取决于鹅模尺寸。选版前需要对比颈围、身体围度、背长及头部尺寸。可调节的开合结构能够兼容一定范围的差异，实际效果需通过样品试穿确认。'
+      },
+      {
+        qEn: 'When should retailers order Christmas porch goose outfits?',
+        qZh: '零售商应该什么时候采购圣诞节门廊鹅服饰？',
+        aEn: 'July and August are suggested starting points for Christmas sourcing discussions. Work backward from the required warehouse arrival date and allow time for sample approval, manufacturing, transportation and customs clearance.',
+        aZh: '建议在7月至8月启动圣诞系列采购沟通。采购商可从目标到仓日期倒排时间，为样品确认、生产、运输和清关预留充足周期。'
+      },
+      {
+        qEn: 'What is the minimum order for wholesale and branded porch goose outfits?',
+        qZh: '门廊鹅服饰批发和品牌贴牌的最低起订量是多少？',
+        aEn: 'Wholesale starts at 100 pcs per style, private label at 500 pcs and custom OEM development at 2,000 pcs. Confirm whether individual colors and accessory combinations have separate minimums before placing an order.',
+        aZh: '常规批发每款100件起订，品牌贴牌500件起订，OEM专属开发2,000件起订。下单前需确认不同颜色及配饰组合是否另有起订要求。'
+      }
+    ],
+    relatedLinks: [
+      {
+        href: '/collection/porch-goose-outfits',
+        labelEn: 'Explore Porch Goose Outfits',
+        labelZh: '浏览门廊鹅服饰系列'
+      },
+      {
+        href: '/guides/porch-goose-outfits-wholesale-guide',
+        labelEn: 'Porch Goose Outfits Wholesale Buying Guide',
+        labelZh: '门廊鹅服饰批发采购指南'
+      },
+      {
+        href: '/oem-odm',
+        labelEn: 'OEM & ODM Manufacturing Services',
+        labelZh: 'OEM与ODM生产服务'
+      }
+    ]
+  },
+  {
+    slug: 'dog-wedding-dress-tuxedo-wholesale-sizing-moq',
+    title: 'Wholesale Dog Wedding Dresses & Pet Tuxedo Manufacturer Guide',
+    description: 'Source wholesale dog wedding dresses and tuxedos with practical guidance on lace, tulle, satin, ring-bearer dog sizing, garment grading and OEM minimum orders.',
+    eyebrowEn: 'FORMAL PET WEAR CLUSTER',
+    eyebrowZh: '宠物礼服集群｜婚纱与燕尾服批发指南',
+    h1En: 'Wholesale Dog Wedding Dresses and Tuxedos: Sizing, Fabrics and MOQs',
+    h1Zh: '宠物婚纱与燕尾服批发指南：尺码、面料与起订量',
+    introEn: 'Wedding boutiques, pet retailers and private label brands need formal dog apparel that photographs well and allows comfortable movement during ceremonies. PETCIRCLE, operated by Kunshan Jiayuan Garment & Clothing Co., Ltd., was established in 2009 in Kunshan, China. This guide helps buyers evaluate wholesale dog wedding dresses and prepare specifications when selecting a pet tuxedo manufacturer.',
+    introZh: '婚礼精品店、宠物零售商和自有品牌采购宠物礼服时，需要兼顾上镜效果与婚礼现场的活动舒适度。PETCIRCLE 由 Kunshan Jiayuan Garment & Clothing Co., Ltd. 运营，企业于2009年在中国昆山成立。本指南帮助买家评估宠物婚纱批发产品，并在选择宠物燕尾服生产商时明确开发规格。'
+    ,
+    ogImage: '/home/christmas-pets-v2.jpg',
+    dateModified: '2026-12-22',
+    sections: [
+      {
+        headingEn: 'Lace, Tulle and Satin Construction for Formal Dog Apparel',
+        headingZh: '宠物礼服的蕾丝、薄纱与缎面结构',
+        bodyEn: 'Formalwear specifications should describe how each fabric is used, including the lining, seam finish, skirt layers and decorative attachments. Review both the exterior appearance and the surfaces that touch the dog. A sample photographed from the front, side and back helps buyers assess the silhouette and placement of decorative details.',
+        bodyZh: '礼服开发规格应明确各类面料的使用部位，包括里布、缝口处理、裙摆层数及装饰件固定方式。验样时同时检查外观和接触宠物身体的内侧结构。建议提供正面、侧面及背面样品照片，方便采购商评估整体轮廓与装饰位置。',
+        table: {
+          headersEn: ['Material or component', 'Typical application', 'Construction specification', 'Sample approval check'],
+          headersZh: ['面料或部件', '常见应用', '工艺规格', '样品确认重点'],
+          rows: [
+            ['Lace', 'Wedding bodices and decorative overlays', 'Soft backing and enclosed or bound edges', 'Surface softness and snag resistance'],
+            ['Tulle', 'Layered skirts and short veils', 'Specified layer count, fullness and hem length', 'Skirt volume and clearance while walking'],
+            ['Satin', 'Dress bodices, tuxedo lapels and waistbands', 'Stable lining and controlled seam tension', 'Seam puckering and surface appearance'],
+            ['Suit fabric', 'Tuxedo jackets and formal vests', 'Shaped panels with sufficient chest ease', 'Shoulder movement and front-leg clearance'],
+            ['Bow ties and trims', 'Ring-bearer outfits and matching sets', 'Secure stitching and defined attachment points', 'Attachment strength and neck clearance']
+          ],
+          rowsZh: [
+            ['蕾丝', '婚纱上身及外层装饰', '柔软底衬，边缘包边或内收处理', '表面柔软度及抗勾丝表现'],
+            ['薄纱', '多层裙摆及短头纱', '明确层数、蓬松度及下摆长度', '裙摆立体感及行走空间'],
+            ['缎面', '婚纱上身、燕尾服翻领及腰封', '稳定里布并控制缝线张力', '缝口起皱及表面光泽表现'],
+            ['西装面料', '燕尾服外套及礼服马甲', '立体分片并预留适当胸围松量', '肩部活动及前腿空间'],
+            ['领结及装饰件', '戒童犬礼服及配套套装', '牢固缝制并明确固定位置', '连接牢固度及颈部活动空间']
+          ]
+        }
+      },
+      {
+        headingEn: 'Chest and Back Length Grading for Ring-Bearer Dogs',
+        headingZh: '戒童犬礼服的胸围与背长放码方法',
+        bodyEn: 'Measure chest girth around the widest part of the rib cage behind the front legs. Measure back length from the base of the neck to the base of the tail while the dog stands naturally. Record neck circumference separately. Develop the size chart with distinct body measurements and finished garment measurements so buyers can review the intended ease. Grade chest width and back length independently, especially for broad-chested or long-bodied dogs. Check walking, sitting and turning in representative sizes, including the smallest and largest planned sizes. For wedding dresses, specify skirt length separately from bodice length. For tuxedos, verify lapel position, armhole clearance and jacket length. PETCIRCLE wholesale orders start at 100 pcs per style, private label at 500 pcs and custom OEM at 2,000 pcs. Confirm the size breakdown and material requirements during quotation.',
+        bodyZh: '胸围应测量前腿后方胸腔最宽处的围度。犬只自然站立时，从颈根量至尾根作为背长，颈围另行记录。尺码表应分别列出宠物净体尺寸和成衣尺寸，方便采购商核对预留松量。胸宽与背长需要分别放码，尤其要考虑宽胸犬及长身犬的体型差异。建议选择具有代表性的尺码进行行走、坐下和转身测试，并覆盖计划生产的最小码与最大码。婚纱需单独标注裙摆长度和上身长度，燕尾服则需检查翻领位置、袖窿空间及外套长度。PETCIRCLE 批发每款100件起订，品牌贴牌500件起订，OEM专属开发2,000件起订。报价阶段需确认尺码配比及面辅料要求。'
+      }
+    ],
+    faqs: [
+      {
+        qEn: 'Which measurements are most important for wholesale dog wedding dresses?',
+        qZh: '批发宠物婚纱时最重要的尺寸有哪些？',
+        aEn: 'Start with chest girth, back length and neck circumference. For layered wedding dresses, also specify bodice length, skirt drop and the position of the waistband. These measurements help control fit and skirt proportions across sizes.',
+        aZh: '首先确认胸围、背长和颈围。多层婚纱还需标注上身长度、裙摆垂长及腰线位置，以便控制不同尺码的合身度和裙摆比例。'
+      },
+      {
+        qEn: 'What should buyers ask a pet tuxedo manufacturer to include in a sample?',
+        qZh: '向宠物燕尾服生产商打样时应提出哪些要求？',
+        aEn: 'Request a sample with the proposed shell fabric, lining, lapels, bow tie, closures and finished seams. Ask for a measurement chart and check whether the dog can walk, sit and turn without tension around the chest or front legs.',
+        aZh: '建议样品采用拟定的大身面料、里布、翻领、领结、开合辅料及完整缝制工艺。同时索取成衣尺寸表，检查犬只行走、坐下及转身时胸部和前腿是否受到牵拉。'
+      },
+      {
+        qEn: 'Can wedding dresses and tuxedos share the same minimum order?',
+        qZh: '宠物婚纱和燕尾服可以合并计算起订量吗？',
+        aEn: 'The standard wholesale minimum is 100 pcs per style. Private label starts at 500 pcs and custom OEM at 2,000 pcs. Dresses and tuxedos generally require different patterns and materials, so request written confirmation before combining quantities across designs.',
+        aZh: '常规批发每款100件起订，品牌贴牌500件起订，OEM专属开发2,000件起订。婚纱与燕尾服通常使用不同的纸样及面料，跨款合并数量需在下单前取得书面确认。'
+      }
+    ],
+    relatedLinks: [
+      {
+        href: '/collection/dog-wedding-formal-wear',
+        labelEn: 'Explore Dog Wedding and Formal Wear',
+        labelZh: '浏览宠物婚纱与礼服系列'
+      },
+      {
+        href: '/guides/wholesale-dog-wedding-dresses-guide',
+        labelEn: 'Wholesale Dog Wedding Dresses Buying Guide',
+        labelZh: '宠物婚纱批发采购指南'
+      },
+      {
+        href: '/guides/pet-apparel-sizing-guide',
+        labelEn: 'Pet Apparel Measurement and Sizing Guide',
+        labelZh: '宠物服装测量与尺码指南'
+      }
+    ]
+  },
+  {
+    slug: 'dog-knitwear-sweater-yarn-gauge-oem-guide',
+    title: 'Wholesale Dog Knitwear Sweaters | Yarn, Gauge & Jacquard OEM Guide',
+    description: 'Compare acrylic, cotton-blend and wool-blend dog sweaters, 7GG, 9GG and 12GG knitting gauges, computerized jacquard development and wholesale OEM minimum orders.',
+    eyebrowEn: 'DOG KNITWEAR CLUSTER',
+    eyebrowZh: '宠物针织毛衣集群｜纱线克重与针数OEM指南',
+    h1En: 'Wholesale Dog Knitwear Sweaters: Yarn, Gauge and Jacquard OEM Guide',
+    h1Zh: '宠物针织毛衣批发指南：纱线、针数与提花OEM开发',
+    introEn: 'For buyers sourcing wholesale dog knitwear sweaters, yarn composition, knitting gauge and finished garment weight influence product feel, appearance and cost. PETCIRCLE, operated by Kunshan Jiayuan Garment & Clothing Co., Ltd., was established in 2009 in Kunshan, China. This guide helps retailers and private label brands compare yarn options and prepare a specification for computerized jacquard sweater development.',
+    introZh: '采购宠物针织毛衣时，纱线成分、机器针数及成衣克重都会影响产品手感、外观和成本。PETCIRCLE 由 Kunshan Jiayuan Garment & Clothing Co., Ltd. 运营，企业于2009年在中国昆山成立。本指南帮助零售商和自有品牌比较不同纱线方案，并制定电脑提花毛衣的开发规格。',
+    ogImage: '/home/christmas-pets-v2.jpg',
+    dateModified: '2026-12-22',
+    sections: [
+      {
+        headingEn: 'Acrylic vs Cotton-Blend vs Wool-Blend Dog Sweaters',
+        headingZh: '腈纶、棉混纺与羊毛混纺宠物毛衣对比',
+        bodyEn: 'Choose yarn according to the intended retail price, climate, care requirements and desired texture. Request the exact fiber percentages, yarn count, number of plies and a knitted swatch for each proposed option. Compare swatches after the agreed washing process to evaluate dimensional stability, surface appearance and hand feel.',
+        bodyZh: '建议根据目标零售价、销售地区气候、洗护要求及预期手感选择纱线。每种备选方案均应明确纤维成分比例、纱支及股数，并提供针织小样。按照约定的洗涤方式处理后，对比尺寸稳定性、表面状态及手感。',
+        table: {
+          headersEn: ['Yarn option', 'Typical characteristics', 'Suggested retail positioning', 'Key development checks'],
+          headersZh: ['纱线方案', '常见特性', '建议零售定位', '开发检查重点'],
+          rows: [
+            ['Acrylic', 'Lightweight, wool-like appearance and broad color choice', 'Everyday sweaters and seasonal novelty designs', 'Pilling, static and shape retention'],
+            ['Cotton blend', 'Soft touch and moisture absorption depending on composition', 'Transitional collections and lighter everyday knitwear', 'Wash shrinkage, drying time and stretch recovery'],
+            ['Wool blend', 'Warmth and natural loft depending on wool content', 'Premium autumn and winter collections', 'Skin-contact comfort, felting and care requirements']
+          ],
+          rowsZh: [
+            ['腈纶', '重量较轻，具有仿毛外观，颜色选择丰富', '日常毛衣及节日趣味系列', '起球、静电及保形性'],
+            ['棉混纺', '手感柔软，吸湿表现随成分比例变化', '换季系列及轻薄日常针织产品', '洗后缩水、晾干时间及弹性恢复'],
+            ['羊毛混纺', '具有保暖性和天然蓬松感，表现取决于羊毛含量', '中高端秋冬系列', '贴肤舒适度、毡化及洗护要求']
+          ]
+        }
+      },
+      {
+        headingEn: '7GG, 9GG and 12GG Knitting Gauge for Computerized Jacquard OEM',
+        headingZh: '7针、9针与12针电脑提花毛衣OEM开发',
+        bodyEn: 'Knitting gauge describes the nominal number of machine needles per inch. A 7GG machine generally suits chunkier textures and bold motifs, 9GG offers a balance between texture and pattern detail, and 12GG supports finer stitches and more detailed graphics when paired with suitable yarn. Finished weight also depends on yarn count, stitch structure, stitch length and garment size. Specify a target weight in grams for an agreed reference size, together with a tolerance and washing condition. For computerized jacquard OEM development, provide artwork, color references, motif dimensions and placement instructions. Approve a knitted swatch before reviewing the complete garment. Check pattern alignment across sizes, reverse-side floats, neckline recovery and leg openings. PETCIRCLE wholesale starts at 100 pcs per style, private label at 500 pcs and custom OEM at 2,000 pcs. Confirm yarn dye-lot requirements, color minimums and size allocation during quotation.',
+        bodyZh: '针织机针数表示每英寸的标称机针数量。7针通常适合粗犷肌理和大面积图案，9针兼顾织物质感与图案细节，12针搭配合适纱线可呈现更细密的针目和更精细的图案。成衣克重还受纱支、组织结构、线圈长度及服装尺码影响。建议选定基准尺码，以克为单位明确目标单件重量，并约定允许偏差及洗涤条件。电脑提花OEM开发需提供设计稿、颜色参考、图案尺寸及定位要求。先确认针织小样，再检查整件样衣，重点核对各尺码的图案位置、反面浮线、领口回弹及腿部开口。PETCIRCLE 批发每款100件起订，品牌贴牌500件起订，OEM专属开发2,000件起订。报价时需确认纱线染批要求、单色起订量及尺码配比。'
+      }
+    ],
+    faqs: [
+      {
+        qEn: 'Is 7GG always warmer than 12GG for dog sweaters?',
+        qZh: '7针宠物毛衣一定比12针更保暖吗？',
+        aEn: 'No. Gauge indicates machine needle spacing. Warmth also depends on fiber composition, yarn thickness, fabric structure, density and garment coverage. Compare finished samples made to the proposed specifications before deciding.',
+        aZh: '不一定。针数反映针织机的机针间距，保暖性还取决于纤维成分、纱线粗细、织物组织、密度及服装覆盖面积。建议根据拟定规格制作成衣样品后再比较。'
+      },
+      {
+        qEn: 'How should buyers specify dog sweater weight for an OEM quotation?',
+        qZh: '宠物毛衣OEM询价时应该如何规定克重？',
+        aEn: 'Identify a reference size and provide its finished measurements, target garment weight in grams, acceptable tolerance and washing condition. Include yarn composition and knitting gauge so suppliers can evaluate the complete specification.',
+        aZh: '选定一个基准尺码，提供成衣尺寸、目标单件克重、允许偏差及洗涤条件。同时注明纱线成分和机器针数，方便供应商根据完整规格评估报价。'
+      },
+      {
+        qEn: 'What is the MOQ for computerized jacquard dog sweaters?',
+        qZh: '电脑提花宠物毛衣的起订量是多少？',
+        aEn: 'Wholesale starts at 100 pcs per style and private label at 500 pcs. Custom OEM development, including original jacquard artwork, starts at 2,000 pcs. Confirm yarn colors, artwork complexity and any separate dyeing minimums before production approval.',
+        aZh: '常规批发每款100件起订，品牌贴牌500件起订。包含原创提花图案在内的OEM专属开发2,000件起订。确认生产前需核对纱线颜色、图案复杂程度及是否存在单独的染纱起订要求。'
+      }
+    ],
+    relatedLinks: [
+      {
+        href: '/collection/dog-knitwear-sweaters',
+        labelEn: 'Explore Dog Knitwear and Sweaters',
+        labelZh: '浏览宠物针织毛衣系列'
+      },
+      {
+        href: '/guides/dog-denim-knitwear-oem-guide',
+        labelEn: 'Dog Denim and Knitwear OEM Guide',
+        labelZh: '宠物牛仔与针织服装OEM指南'
+      },
+      {
+        href: '/oem-odm',
+        labelEn: 'OEM & ODM Product Development',
+        labelZh: 'OEM与ODM产品开发服务'
+      }
+    ]
+  }
 ];
 
 const BY_SLUG = new Map(GUIDES.map(item => [item.slug, item]));
