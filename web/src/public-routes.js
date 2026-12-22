@@ -1,5 +1,6 @@
 import {categoryById, categoryBySlug} from './category-seo.js';
 import {guideBySlug} from './guides-data.js';
+import {videoForGuide, videoObjectJsonLd} from './youtube-data.js';
 
 export const topicSlugs=["blank-dog-clothes", "dog-hoodies-sweatshirts", "valentines-dog-clothes", "dog-wedding-formal-wear", "dog-knitwear-sweaters", "dog-coats-vests", "dog-overalls-jumpsuits", "christmas-dog-clothes", "halloween-dog-costumes"];
 export const publicOrigin = 'https://www.petcirclevip.com';
@@ -252,6 +253,8 @@ export function structuredDataFor(route = 'home', context = []) {
 
   if (meta.guide) {
     const g = meta.guide;
+    const guideVideo = videoForGuide(g.slug);
+    const guideVideoLd = guideVideo ? [videoObjectJsonLd(guideVideo, pageUrl)] : [];
     return [
       organization,
       {
@@ -278,6 +281,7 @@ export function structuredDataFor(route = 'home', context = []) {
           },
         })),
       },
+      ...guideVideoLd,
       breadcrumbList([
         ['Home', `${publicOrigin}/`],
         ['Wholesale Guides', `${publicOrigin}/guides/${g.slug}`],

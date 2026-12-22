@@ -1,5 +1,6 @@
 import { renderPublicPage } from './render-public-page.jsx';
 import { publicOrigin } from '../src/public-routes.js';
+import { videoForTopic, videoObjectJsonLd } from '../src/youtube-data.js';
 import { readFileSync } from 'node:fs';
 const shell = readFileSync('web/shell.html', 'utf8');
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
@@ -60,7 +61,11 @@ function render(data) {
       )
       .join('') +
     '<script type="application/ld+json">' +
-    JSON.stringify([list, crumbs]).replaceAll('<', '\\u003c') +
+    JSON.stringify([
+      list,
+      crumbs,
+      ...(videoForTopic(slug) ? [videoObjectJsonLd(videoForTopic(slug), url)] : []),
+    ]).replaceAll('<', '\\u003c') +
     '</script>';
   const body = renderPublicPage('topic/' + path, { products: data });
   return shell
