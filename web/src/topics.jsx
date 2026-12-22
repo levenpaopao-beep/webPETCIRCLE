@@ -4,6 +4,7 @@ import { ProductCard } from './pages';
 import { guideBySlug } from './guides-data';
 import { whatsappHref, directContactAttrs } from './direct-contact';
 import { publicOrigin } from './public-routes';
+import { YouTubeFacade, videoForTopic } from './youtube-embeds';
 
 export function TopicLinks({ lang, guide, initial }) {
   const [index, set] = useState(initial || {});
@@ -128,6 +129,7 @@ export function Topic(props) {
       {l[4]}
     </a>
   );
+  const topicVideo = videoForTopic(slug);
   const sizes = [...new Set(data.featured.flatMap((p) => p.variants.map((v) => v.size)))];
   return (
     <div className="topic">
@@ -186,6 +188,11 @@ export function Topic(props) {
           ))}
         </nav>
       </section>
+      {topicVideo && (
+        <section className="section">
+          <YouTubeFacade video={topicVideo} lang={lang} />
+        </section>
+      )}
       <div className="topic-custom">
         <div className="section topic-actions">
           <div>

@@ -221,7 +221,26 @@ textarea{font:inherit;width:100%;resize:vertical;border:1px solid var(--input-li
 .guide-table{width:100%;border-collapse:collapse;background:var(--white);font-size:var(--font-sm)}
 .guide-table th,.guide-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .guide-table th{background:var(--paper);color:var(--ink);font-weight:600}
-@media(max-width:760px){.home-b2b-grid,.product-specs-grid{grid-template-columns:1fr}}
+.guide-mid-cta{margin:8px 0;padding:22px 24px;border:1px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.guide-mid-cta h2{margin:6px 0 8px;font-size:var(--font-group);font-weight:500;line-height:1.4;color:var(--ink)}
+.guide-mid-cta p{margin:0;font-size:var(--font-sm);line-height:1.65;color:var(--muted)}
+.guide-mid-cta-actions{display:flex;flex-wrap:wrap;gap:10px;flex:none}
+.guide-mid-cta-actions .btn{gap:7px;white-space:nowrap}
+.guide-mid-cta-actions .btn.is-whatsapp{background:var(--whatsapp);border-color:var(--whatsapp);color:var(--white)}
+.guide-mid-cta-actions .btn.is-whatsapp:hover{background:var(--whatsapp-hover);border-color:var(--whatsapp-hover)}
+.yt-embed-section{margin:32px 0;padding:24px;border:1px solid var(--line);background:var(--paper)}
+.yt-embed-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.yt-embed-head h2{margin:6px 0 6px;font-size:var(--font-group);font-weight:500;line-height:1.4;color:var(--ink)}
+.yt-embed-head p{margin:0;font-size:var(--font-sm);line-height:1.6;color:var(--muted)}
+.yt-watch-link{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
+.yt-facade-frame{position:relative;width:100%;max-width:760px;aspect-ratio:16/9;background:var(--navy);border:1px solid var(--line);overflow:hidden}
+.yt-facade-frame.is-short{max-width:360px;aspect-ratio:9/16}
+.yt-facade-btn{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:var(--navy);cursor:pointer}
+.yt-facade-btn img,.yt-facade-player{display:block;width:100%;height:100%;object-fit:cover;border:0}
+.yt-facade-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;min-height:var(--control-main);padding:10px 20px;background:color-mix(in srgb,var(--navy) 88%,transparent);color:var(--white);border:1px solid color-mix(in srgb,var(--white) 45%,transparent);border-radius:2px;font-size:var(--font-md);font-weight:500;white-space:nowrap;transition:background .18s ease}
+.yt-facade-btn:hover .yt-facade-play,.yt-facade-btn:focus-visible .yt-facade-play{background:var(--navy)}
+.yt-facade-btn:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+@media(max-width:760px){.home-b2b-grid,.product-specs-grid{grid-template-columns:1fr}.guide-mid-cta,.yt-embed-head{flex-direction:column;align-items:flex-start}.guide-mid-cta-actions{width:100%}.guide-mid-cta-actions .btn{flex:1 1 160px}}
 
 
 
