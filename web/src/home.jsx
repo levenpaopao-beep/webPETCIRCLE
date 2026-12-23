@@ -47,6 +47,10 @@ export function HomePage({t,lang,go,setProduct,notify,user,initialSections}){
     <a href="/collection/halloween-dog-costumes">{lang==='zh'?'万圣节宠物变身装':'Halloween Dog Costumes'}</a>
     <a href="/guides/pet-apparel-sizing-guide">{lang==='zh'?'全犬种宠物服装尺码标准':'Pet Apparel Sizing Chart'}</a>
     <a href="/guides/blank-dog-clothes-customization">{lang==='zh'?'空白狗衣印花刺绣指南':'Blank Dog Clothes Customization'}</a>
+    <a href="/guides/blank-dog-hoodies-dtf-htv-printing-guide">{lang==='zh'?'空白狗卫衣 DTF/热转印工艺':'DTF & HTV Printing on Blank Dog Hoodies'}</a>
+    <a href="/guides/cotton-vs-fleece-blank-dog-clothes">{lang==='zh'?'全棉与抓绒空白狗衣面料对比':'Cotton vs. Fleece Blank Dog Apparel'}</a>
+    <a href="/guides/start-pet-apparel-brand-500-pcs-private-label">{lang==='zh'?'500 件起宠物服装贴牌建牌指南':'500-Piece Private Label Pet Brand Guide'}</a>
+    <a href="/guides/blank-dog-apparel-size-ratio-wholesale-ordering">{lang==='zh'?'XS–5XL 宠物服装批发尺码配比':'XS–5XL Wholesale Size Ratio Ordering'}</a>
     <a href="/oem-odm">{lang==='zh'?'工厂 OEM / ODM 贴牌合作':'OEM / ODM Pet Clothing Factory'}</a>
    </div>
   </section>

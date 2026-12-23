@@ -30,6 +30,19 @@ export function GuidePage({slug, t, lang, topicIndex}) {
         <span className="eyebrow">{isZh ? guide.eyebrowZh : guide.eyebrowEn}</span>
         <h1>{guideTitle}</h1>
         <p className="guide-intro">{isZh ? guide.introZh : guide.introEn}</p>
+        {guide.relatedLinks?.length > 0 && (
+          <div className="guide-link-list" aria-label={t('Related collections')}>
+            {guide.relatedLinks
+              .filter(link => link.href.startsWith('/collection/') || link.href.includes('blank-dog-'))
+              .slice(0, 4)
+              .map(link => (
+                <a key={link.href} className="text-link" href={link.href}>
+                  {isZh ? link.labelZh : link.labelEn}
+                  <ArrowRight size={16}/>
+                </a>
+              ))}
+          </div>
+        )}
       </header>
 
       <div className="guide-sections">

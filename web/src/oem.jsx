@@ -32,6 +32,25 @@ export function OEM({t}){return <>
   <section className="oem-section" id="oem-examples"><div className="section-heading"><div><span className="eyebrow">{t("ILLUSTRATIVE CONCEPTS · NOT CLIENT PROJECTS")}</span><h2>{t("Different brands. Different possibilities.")}</h2></div></div><div className="oem-examples oem-example-text-only">{examples.map((x,i)=><article className="oem-example" key={i}><div className="oem-example-copy"><span className="eyebrow">{t("CONCEPT")} 0{i+1}</span><h3>{t(...x.title)}</h3><dl>{[[['需求','The brief'],x.brief],[['定制思路','The approach'],x.plan],[['可沟通的交付内容','Proposed scope'],x.deliver]].map(([label,value])=><div key={label[1]}><dt>{t(...label)}</dt><dd>{t(...value)}</dd></div>)}</dl><div className="oem-tags">{x.tags.map(tag=><span key={tag[1]}>{t(...tag)}</span>)}</div></div></article>)}</div></section>
   <section className="oem-dialogue oem-section"><div><span className="eyebrow">{t("ILLUSTRATIVE EXCHANGE · NOT A CLIENT CONVERSATION")}</span><h2>{t("You don’t need a finished design to start.")}</h2><p>{t("Tell us who you sell to, how the product will be worn and the look you have in mind. We’ll work through the questions with you, one decision at a time.")}</p><a className="text-link" href="#/contact">{t("Discuss your design")}<Envelope size={19}/></a></div><figure className="oem-conversation" aria-label={t("Illustrative customization exchange")}><figcaption>{t("BRIEF → PROPOSAL → REVIEW | ILLUSTRATION")}</figcaption>{conversation.map(([z,e,zp,ep],i)=><div className={'oem-message '+(i===1?'reply':'')} key={e}><strong>{t(z,e)}</strong><p>{t(zp,ep)}</p></div>)}</figure></section>
   <section className="oem-section process"><div className="section-heading"><div><span className="eyebrow">{t("FROM APPROVAL TO DISPATCH")}</span><h2>{t("Care in every stage.")}</h2></div></div><div className="oem-workflow">{workflow.map(([file,z,e,zp,ep],i)=><article key={file}><span className="eyebrow">0{i+1}</span><h3>{t(z,e)}</h3><p>{t(zp,ep)}</p></article>)}</div><p>{t("Materials, construction, packaging, sampling fees, custom sizing and timing are confirmed for your specific project.")}</p></section>
+  <section className="oem-section">
+   <div className="section-heading">
+    <div>
+     <span className="eyebrow">{t("重点品类与贴牌指南", "COLLECTIONS & SOURCING GUIDES")}</span>
+     <h2>{t("按品类与工艺快速查看批发专题", "Explore wholesale collections and customization guides")}</h2>
+    </div>
+   </div>
+   <div className="home-b2b-grid">
+    <a href="/collection/blank-dog-clothes">{t("空白宠物坯衣批发", "Blank Dog Clothes Wholesale")}</a>
+    <a href="/collection/porch-goose-outfits">{t("门廊鹅服饰批发", "Porch Goose Outfits Wholesale")}</a>
+    <a href="/collection/dog-wedding-formal-wear">{t("宠物婚纱礼服批发", "Wholesale Dog Wedding Dresses")}</a>
+    <a href="/collection/dog-knitwear-sweaters">{t("宠物针织毛衣批发", "Wholesale Dog Knitwear Sweaters")}</a>
+    <a href="/guides/pet-apparel-sizing-guide">{t("全犬种宠物服装尺码标准", "Pet Apparel Sizing Chart")}</a>
+    <a href="/guides/blank-dog-hoodies-dtf-htv-printing-guide">{t("空白狗卫衣 DTF/热转印工艺", "DTF & HTV Printing on Blank Dog Hoodies")}</a>
+    <a href="/guides/cotton-vs-fleece-blank-dog-clothes">{t("全棉与抓绒空白狗衣面料对比", "Cotton vs. Fleece Blank Dog Apparel")}</a>
+    <a href="/guides/start-pet-apparel-brand-500-pcs-private-label">{t("500 件起宠物服装贴牌建牌指南", "500-Piece Private Label Pet Brand Guide")}</a>
+    <a href="/guides/blank-dog-apparel-size-ratio-wholesale-ordering">{t("XS–5XL 宠物服装批发尺码配比", "XS–5XL Wholesale Size Ratio Ordering")}</a>
+   </div>
+  </section>
   <FactoryVideoSection t={t} variant="oem"/>
  </div>
  <section className="contact-band oem-contact"><span className="eyebrow">{t("LET’S MAKE IT SPECIFIC")}</span><h2>{t("Let’s discuss your next collection.")}</h2><p>{t("Share a reference or sample, an estimated quantity and your market or launch window. Still exploring? We can start there too.")}</p><div className="contact-cta"><a className="btn" href="#/contact"><WhatsappLogo size={20}/>{t("Contact us")}</a><a className="btn secondary" href="#/contact"><Envelope size={20}/>{t("Leave your details")}</a></div><a className="text-link" href="#/contact">{t("WeChat & other contact details")}<ArrowRight size={18}/></a></section>

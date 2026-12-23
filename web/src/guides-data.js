@@ -160,6 +160,11 @@ export const GUIDES = [
       },
     ],
     relatedLinks: [
+      {href: '/collection/blank-dog-clothes', labelEn: 'Blank Dog Clothes Wholesale Collection', labelZh: '空白狗衣坯衣批发系列'},
+      {href: '/guides/blank-dog-apparel-size-ratio-wholesale-ordering', labelEn: 'XS–5XL Wholesale Size Ratio Ordering Guide', labelZh: 'XS–5XL 批发尺码配比下单指南'},
+      {href: '/guides/blank-dog-hoodies-dtf-htv-printing-guide', labelEn: 'DTF & HTV Printing on Blank Dog Hoodies', labelZh: '空白狗卫衣 DTF/热转印工艺指南'},
+      {href: '/guides/cotton-vs-fleece-blank-dog-clothes', labelEn: 'Cotton vs. Fleece Blank Dog Apparel Guide', labelZh: '全棉与抓绒空白狗衣面料对比'},
+      {href: '/guides/start-pet-apparel-brand-500-pcs-private-label', labelEn: '500-Piece Private Label Pet Brand Guide', labelZh: '500 件起宠物服装贴牌建牌指南'},
       {href: '/collection/dog-knitwear-sweaters', labelEn: 'Wholesale Dog Knitwear & Sweaters', labelZh: '宠物毛衣批发系列'},
       {href: '/collection/dog-coats-vests', labelEn: 'Wholesale Dog Coats & Vests', labelZh: '宠物外套与马甲系列'},
       {href: '/collection/dog-overalls-jumpsuits', labelEn: 'Four-Legged Outfits & Overalls', labelZh: '四脚衣与背带裤系列'},
