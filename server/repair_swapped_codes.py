@@ -96,11 +96,13 @@ def swap_product_pair(
             shutil.copy2(photo_a, backup_dir / f"pre-swap-{stamp}-{photo_a.name}")
             shutil.copy2(photo_b, backup_dir / f"pre-swap-{stamp}-{photo_b.name}")
 
+        skus_for_a = [v["sku"] for v in vars_b]
+        skus_for_b = [v["sku"] for v in vars_a]
         c.execute("BEGIN IMMEDIATE")
         c.execute("UPDATE products SET name_zh=? WHERE code=?", (new_name_a, code_a))
         c.execute("UPDATE products SET name_zh=? WHERE code=?", (new_name_b, code_b))
-        c.execute("UPDATE variants SET code=? WHERE sku LIKE ?", (code_a, f"{code_a}-%"))
-        c.execute("UPDATE variants SET code=? WHERE sku LIKE ?", (code_b, f"{code_b}-%"))
+        c.executemany("UPDATE variants SET code=? WHERE code=? AND sku=?", [(code_a, code_b, s) for s in skus_for_a])
+        c.executemany("UPDATE variants SET code=? WHERE code=? AND sku=?", [(code_b, code_a, s) for s in skus_for_b])
         c.commit()
 
         if swap_images:

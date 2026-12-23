@@ -194,8 +194,8 @@ export function TopicAdmin({ categories }) {
             />
             {' 启用'}
           </label>
-          <a target="_blank" rel="noreferrer" href={'/collection/' + slug}>
-            {'/collection/' + slug}
+          <a target="_blank" rel="noreferrer" href={'/topics/' + slug}>
+            {'/topics/' + slug}
           </a>
         </div>
         <p>

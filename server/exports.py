@@ -23,7 +23,13 @@ def export_notes(q,text):
         notes.append(text['legacyNote'])
     return notes
 
-def export_quote(q,kind,state,language=None):
+def export_quote(q,kind,state,language=None,c=None,user=None):
+    if c is not None and not (user and user['role']=='admin'):
+        from server import catalog_policy
+        for line in q.get('lines',[]):
+            p=c.execute('SELECT * FROM products WHERE code=?',(line['code'],)).fetchone()
+            if p and catalog_policy.private(p['source_category']) and not catalog_policy.can_view(p,user):
+                raise PermissionError('报价单包含无权查看的VIP定制款，无法导出')
     # 仅在下载副本中切换语言，不改历史快照或金额。
     q={**q,'language':normalize_language(language if language is not None else q.get('language'))}
     text=document_messages(q['language'])

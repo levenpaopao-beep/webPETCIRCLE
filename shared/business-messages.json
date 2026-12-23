@@ -58,5 +58,16 @@
   "请选择有效排序": "Please select a valid sort order.",
   "验证码不正确或已失效，请检查或重新获取": "The code is incorrect or has expired. Check it or request a new code.",
   "验证码发送较频繁，请稍后再试": "Too many code requests. Please try again later.",
-  "验证码暂时无法发送，请稍后重试或联系我们": "We could not send the verification code. Please try again later or contact us."
+  "验证码暂时无法发送，请稍后重试或联系我们": "We could not send the verification code. Please try again later or contact us.",
+  "访问过于频繁，请稍后再试": "Too many requests. Please try again later.",
+  "尝试次数过多，请重新登录后再试": "Too many attempts. Please sign in again and try again.",
+  "图片不存在": "Image not found.",
+  "图片待完善": "The product image is not available yet.",
+  "未找到报价单": "Quotation not found.",
+  "报价单包含无权查看的VIP定制款，无法导出": "This quotation contains VIP custom styles you do not have access to and cannot be exported.",
+  "图片暂不可查看": "This image is currently unavailable.",
+  "未找到留言": "Message not found.",
+  "未找到图片": "Image not found.",
+  "提交资料不完整，请检查后重试": "The submitted information is incomplete. Please check and try again.",
+  "暂时无法完成，请稍后重试或联系我们": "Unable to complete the request right now. Please try again later or contact us."
 }

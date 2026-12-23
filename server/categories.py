@@ -131,8 +131,9 @@ def resolve_mapped_categories(c,source_category):
         ordered=[r[0] for r in c.execute(f'SELECT id FROM categories WHERE active=1 AND id IN ({placeholders}) ORDER BY position,id',unique)]
     return ordered,unmapped
 
-def sync_product_categories_from_erp(c,code,source_category):
+def sync_product_categories_from_erp(c,code,source_category,only_if_empty=False):
     mapped,unmapped=resolve_mapped_categories(c,source_category)
+    if only_if_empty and category_ids(c,code):return unmapped
     if mapped:set_product_categories(c,code,mapped,mode='replace')
     return unmapped
 

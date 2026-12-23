@@ -10,6 +10,7 @@ import {routeHref} from './public-routes';
 import {MinimumRule} from './quotation-rules';
 
 function priceRangeText(p,t){
+ if(p?.priceHidden)return t('注册/登录后查看价格','Sign in to view price');
  const prices=(p?.variants||[]).map(v=>v.price).filter(v=>typeof v==='number'&&Number.isFinite(v));
  if(!prices.length)return t('Contact for pricing');
  const min=Math.min(...prices),max=Math.max(...prices);

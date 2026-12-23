@@ -31,7 +31,7 @@ def paths(c, inv):
     for slug, raw in c.execute("select slug,config from topics"):
         cfg = json.loads(raw)
         if cfg["enabled"] and select(slug, inv, cfg):
-            yield "/collection/" + slug
+            yield "/topics/" + slug
 
 
 def sitemap(c, base=None, inv=None):
@@ -109,7 +109,7 @@ def refresh(c, fail=False, stage=dist, expected=None):
         raise ValueError("空专题")
     for data, html in zip(pages, render(pages), strict=True):
         path = (
-            "/collection/"
+            "/topics/"
             + data["slug"]
             + ("/page/" + str(data["number"]) if data["number"] > 1 else "")
         )

@@ -12,10 +12,10 @@ def numeric(value):
     except (TypeError,ValueError):return None
 
 def is_sku_deleted(value):
-    return str(value).strip().lower() in {'1','1.0','true','是','y','yes'} if value is not None else False
+    return value is not None and str(value).strip().lower() in {'1','1.0','true','是','y','yes'}
 
 def is_sku_active(value):
-    return str(value).strip().lower() in {'0','0.0','false','否','n','no'} if value is not None else False
+    return True if value is None else str(value).strip().lower() in {'','0','0.0','false','否','n','no'}
 
 def index_rows(rows,key):
     out={};conflicts=set()
@@ -76,6 +76,24 @@ def sync_week(now):
     if now.weekday()==6 and now.hour<4:sunday-=timedelta(days=7)
     return (sunday-timedelta(days=6)).isoformat()
 
+def resolve_source(source=None):
+    if source:return Path(source)
+    env=os.environ.get('PETCIRCLE_WORKBENCH') or os.environ.get('PETCIRCLE_SOURCE')
+    if env:return Path(env)
+    for candidate in (Path('/Users/levenwong/Documents/全托日常运营工作台/dailywork'),Path(__file__).resolve().parents[2]/'工作台'):
+        if candidate.exists():return candidate
+    return Path('/Users/levenwong/Documents/全托日常运营工作台/dailywork')
+
+def _bundle_file(source,raw_path,expected_sha=None):
+    p=Path(raw_path)
+    if not p.is_absolute():p=(source/p)
+    p=p.resolve()
+    if source.resolve() not in p.parents or p.is_symlink() or not p.is_file():
+        raise ValueError('工作台发布快照路径异常，等待重试')
+    if expected_sha and hashlib.sha256(p.read_bytes()).hexdigest()!=expected_sha:
+        raise ValueError('工作台发布快照校验失败，等待重试')
+    return p
+
 def published_inputs(source,now):
     publication=source/'基础数据库/daily_data_publish_state.json'
     manifest_path=source/'基础数据库/data_source_manifest.json'
@@ -89,7 +107,30 @@ def published_inputs(source,now):
     sales=Path(item.get('path','')).resolve()
     if source.resolve() not in sales.parents or not sales.is_file() or item.get('sha256_list')!=[hashlib.sha256(sales.read_bytes()).hexdigest()]:
         raise ValueError('工作台销量发布文件待核对，等待重试')
-    return {p:hashlib.sha256(p.read_bytes()).hexdigest() for p in (publication,manifest_path,sales)}
+    hashes={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in (publication,manifest_path,sales)}
+    bundle_paths={}
+    wb=state.get('website_bundle')
+    if isinstance(wb,str) and len(wb)==64 and all(ch in '0123456789abcdef' for ch in wb):
+        receipt_path=source/'基础数据库/官网批次'/wb
+        receipt_bytes=receipt_path.read_bytes()
+        if hashlib.sha256(receipt_bytes).hexdigest()!=wb:raise ValueError('工作台官网快照摘要不符，等待重试')
+        bundle=json.loads(receipt_bytes)
+        if bundle.get('version')!=state.get('version_id') or bundle.get('date')!=state.get('date'):
+            raise ValueError('工作台官网快照版本不符，等待重试')
+        hashes[receipt_path]=wb
+        for key in ('snapshot','quotation','master','physical','settings'):
+            entry=bundle.get(key)
+            if isinstance(entry,dict) and entry.get('path'):
+                bundle_paths[key]=_bundle_file(source,entry['path'],entry.get('sha') or entry.get('sha256'))
+            elif isinstance(entry,str) and entry:
+                bundle_paths[key]=_bundle_file(source,entry)
+    elif isinstance(wb,str) and wb.strip():
+        wb_dir=Path(wb) if Path(wb).is_absolute() else (source/wb)
+        wb_dir=wb_dir.resolve()
+        if source.resolve() in wb_dir.parents and wb_dir.is_dir():
+            for key,rel in (('snapshot','erp_quotation_snapshot.json'),('master','erp产品基础信息表_接口同步_最新.xlsx'),('physical','erp排单成衣库存_接口同步_最新.xlsx'),('settings','settings.json')):
+                if (wb_dir/rel).is_file():bundle_paths[key]=wb_dir/rel
+    return hashes,bundle_paths
 
 def load_inputs(source,now=None):
     from server.catalog_metrics import read_workbench
@@ -97,13 +138,13 @@ def load_inputs(source,now=None):
     now=now or datetime.now(ZoneInfo('Asia/Shanghai'));source=Path(source)
     def read(path):return json.loads(path.read_text())
     hashes={}
-    snap_path=source/'基础数据库/客户报价/erp_quotation_snapshot.json';snapshot=read(snap_path)
+    published_hashes,bundle_paths=published_inputs(source,now)
+    snap_path=bundle_paths.get('snapshot') or bundle_paths.get('quotation') or (source/'基础数据库/客户报价/erp_quotation_snapshot.json');snapshot=read(snap_path)
     if snapshot.get('status')!='success' or snapshot.get('completeness')!='complete' or snapshot.get('incomplete_count')!=0 or not snapshot.get('rows'):raise ValueError('ERP资料尚未完整，保留上次官网资料')
     stamp=datetime.fromisoformat(snapshot['synced_at']).replace(tzinfo=ZoneInfo('Asia/Shanghai'))
     if stamp.date()!=now.date():raise ValueError('本日ERP资料尚未发布，等待重试')
-    published_hashes=published_inputs(source,now)
     if snapshot.get('unresolved_skus') or snapshot.get('unresolved_product_skus'):raise ValueError('ERP资料存在冲突，等待核对')
-    paths={'master':source/'erp数据源/erp产品基础信息表_接口同步_最新.xlsx','physical':source/'erp数据源/erp排单成衣库存_接口同步_最新.xlsx'}
+    paths={'master':bundle_paths.get('master') or (source/'erp数据源/erp产品基础信息表_接口同步_最新.xlsx'),'physical':bundle_paths.get('physical') or (source/'erp数据源/erp排单成衣库存_接口同步_最新.xlsx')}
     # 先后导出的表可跨午夜，但必须属于同次凌晨发布批次（前后两小时内）。
     for p in paths.values():
         if abs(p.stat().st_mtime-stamp.timestamp())>7200:raise ValueError('ERP库存或档案批次不一致，等待完整导入')
@@ -116,7 +157,7 @@ def load_inputs(source,now=None):
     stock,conflicts=aggregate_physical_stock(physical)
     homes=outbound(source);metrics=read_workbench(source)
     if homes.get('sourceDate')!=now.date().isoformat():raise ValueError('当日出库排名资料尚未发布，等待重试')
-    settings=read(source/'基础数据库/客户报价/settings.json')
+    settings=read(bundle_paths.get('settings') or (source/'基础数据库/客户报价/settings.json'))
     if any(hashlib.sha256(p.read_bytes()).hexdigest()!=digest for p,digest in hashes.items()):raise ValueError('源资料导入中，等待重试')
     return snapshot,list(master_index.values()),stock,conflicts,homes,metrics,settings,hashlib.sha256(snap_path.read_bytes()).hexdigest()
 
@@ -144,7 +185,7 @@ def apply(app,c,inputs):
         permitted=app.is_finished_category(source_category)
         c.execute('UPDATE products SET source_category=?,present=?,published=CASE WHEN ? AND present=1 THEN published ELSE 0 END WHERE code=?',(source_category,int(permitted),int(permitted),code))
         if permitted:
-            unmapped_categories.update(app.categories_sync(c,code,source_category))
+            unmapped_categories.update(app.categories_sync(c,code,source_category,only_if_empty=True))
     for code,rows in products.items():
         if not re.fullmatch(r'[A-Za-z0-9_.-]{1,100}',code):continue
         active=[r for r in archive.get(code,[]) if is_sku_active(r.get('SKU已删除'))]
@@ -159,10 +200,16 @@ def apply(app,c,inputs):
         )
         new_source_category='/'.join(new_categories) or str(first.get('category') or '').strip()
         if not app.is_finished_category(new_source_category):continue
+        name_zh=str(first.get('name_cn') or code)
+        name_en=str(first.get('name_en') or '')
+        url=str(first.get('image_url') or '')
+        if url.startswith('//'):url='https:'+url
         if code not in existing:
-            c.execute('INSERT INTO products(code,name_zh,name_en,source_category,category) VALUES(?,?,?,?,?)',(code,first.get('name_cn') or code,first.get('name_en') or '',new_source_category,''))
-            unmapped_categories.update(app.categories_sync(c,code,new_source_category))
+            c.execute('INSERT INTO products(code,name_zh,name_en,source_category,category,image_url) VALUES(?,?,?,?,?,?)',(code,name_zh,name_en,new_source_category,'',url))
+            unmapped_categories.update(app.categories_sync(c,code,new_source_category,only_if_empty=True))
             report['newDrafts'].append(code)
+        else:
+            c.execute('UPDATE products SET name_zh=?,name_en=?,image_url=? WHERE code=?',(name_zh,name_en,url,code))
         # 保留图片选择、目录位置、上架选择及已确认商品文案；分类随 ERP 映射自动同步。
         conflicts_detail=[]
         for r in rows:
@@ -235,12 +282,13 @@ def dispatch(source,state):
     return result
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--source',required=True);p.add_argument('--state',required=True);p.add_argument('--dispatch',action='store_true');p.add_argument('--weekly',action='store_true');p.add_argument('--dry-run',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--source',default=None);p.add_argument('--state',required=True);p.add_argument('--dispatch',action='store_true');p.add_argument('--weekly',action='store_true');p.add_argument('--dry-run',action='store_true');a=p.parse_args()
+    source=resolve_source(a.source)
     def full():
-        return dispatch(a.source,a.state) if a.dispatch else run(a.source,a.state,a.weekly,a.dry_run)
+        return dispatch(source,a.state) if a.dispatch else run(source,a.state,a.weekly,a.dry_run)
     if (a.dispatch or a.weekly) and not a.dry_run:
         from server.ranking import scheduled
-        report=scheduled(a.source,a.state,full)
+        report=scheduled(source,a.state,full)
     else:
         report=full()
     print(json.dumps(report,ensure_ascii=False))

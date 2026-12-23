@@ -97,3 +97,24 @@ class SecurityTests(unittest.TestCase):
   for connection in [app.connect(),security.connect(app.STATE)]:
    with connection as c:self.assertEqual(c.execute('SELECT 1').fetchone()[0],1)
    with self.assertRaises(sqlite3.ProgrammingError):connection.execute('SELECT 1')
+
+ def test_privileged_counters_exempt_from_public_eviction(self):
+  security.consume(app.STATE,[('login_failures','victim@example.com',8,900,True),('login_ip','198.51.100.10',30,300,True),('email_code_global','register',1000,86400,True)])
+  now=time.time()
+  with security.connect(app.STATE) as c:
+   c.executemany('INSERT INTO counters(kind,subject,start,count,expires) VALUES(?,?,?,?,?)',[('visit_page',f'v-{i}',now,1,now+300) for i in range(20000)])
+  ok,retry=security.consume(app.STATE,[('visit_page','overflow-visitor',180,60,True)])
+  self.assertTrue(ok);self.assertEqual(retry,0)
+  ok_login,retry_login=security.consume(app.STATE,[('login_failures','new-victim@example.com',8,900,True)])
+  self.assertTrue(ok_login);self.assertEqual(retry_login,0)
+  with security.connect(app.STATE) as c:
+   for kind,subject in [('login_failures','victim@example.com'),('login_ip','198.51.100.10'),('email_code_global','register')]:
+    self.assertIsNotNone(c.execute('SELECT count FROM counters WHERE kind=? AND subject=?',(kind,security.identity(app.STATE,subject))).fetchone())
+
+ def test_register_email_code_ip_not_double_deducted(self):
+  client=fixtures.test_helpers.SiteTests.client()
+  with patch.dict(app.os.environ,{'RESEND_API_KEY':'test-key','PETCIRCLE_EMAIL_FROM':'noreply@example.com'}),patch('server.email_verification.send_email'):
+   self.request(client,'/register/email-code',{'email':'once@example.com','language':'en'})
+  with security.connect(app.STATE) as c:
+   row=c.execute('SELECT count FROM counters WHERE kind=? AND subject=?',('email_code_ip',security.identity(app.STATE,'127.0.0.1'))).fetchone()
+   self.assertEqual(row[0],1)

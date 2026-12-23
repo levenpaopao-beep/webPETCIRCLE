@@ -8,19 +8,12 @@ def serve(self,path):
         if path=="/index.html":path="/"
         with app.connect() as c:
             c.execute("begin")
-            version = topics.version(c)
-            row = c.execute(
-                "select body from topic_html where path=? and version=?", (path, version)
-            ).fetchone()
-            if row:
-                return self.send_bytes(
-                    row[0], "application/xml" if path == "/sitemap.xml" else "text/html; charset=utf-8"
-                )
             if path.startswith("/product/") and not app.catalog_policy.can_view(
                 c.execute("select * from products where code=?", (path[9:],)).fetchone(), self.user(c)
             ):
                 return self.reply({}, 404)
-            if path.startswith("/collection/") and path.split("/")[2] in topics.defs:
+            is_topic = path.startswith("/topics/") and len(path.split("/")) >= 3 and path.split("/")[2] in topics.defs
+            if is_topic:
                 parts = path.split("/")
                 if not (
                     len(parts) == 3
@@ -29,6 +22,19 @@ def serve(self,path):
                     and re.fullmatch("[1-9][0-9]{0,2}", parts[4])
                 ):
                     return self.reply({}, 404)
+                cfg, _ = topics.config(c, parts[2])
+                if not cfg.get("enabled"):
+                    return self.reply({}, 404)
+            version = topics.version(c)
+            row = c.execute(
+                "select body from topic_html where path=? and version=?", (path, version)
+            ).fetchone()
+            if row:
+                return self.send_bytes(
+                    row[0], "application/xml" if path == "/sitemap.xml" else "text/html; charset=utf-8"
+                )
+            if is_topic:
+                parts = path.split("/")
                 data = topics.page(c, parts[2], int(parts[4]) if len(parts) == 5 else 1)
                 if not data:
                     return self.reply({}, 404)

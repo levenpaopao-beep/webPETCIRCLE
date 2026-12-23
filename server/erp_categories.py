@@ -48,13 +48,14 @@ def refresh(c, source):
                 if any(x['category_level']!=i+1 for i,x in enumerate(chain)):return False
                 normalized.append((r['id'],r['parent_id'],r['category_name'],r['category_level'],r['sort_code'],' / '.join(x['category_name'] for x in chain)))
             grouped=defaultdict(set)
+            from server.weekly_sync import is_sku_active
             workbook=load_workbook(paths[1],read_only=True,data_only=True)
             try:
                 iterator=workbook.active.iter_rows(values_only=True);headers=next(iterator)
                 if 'ERP分类编号' not in headers:return False
                 for values in iterator:
                     row=dict(zip(headers,values))
-                    if str(row.get('SKU已删除') or '0') not in ['0','0.0','False']:continue
+                    if not is_sku_active(row.get('SKU已删除')):continue
                     code=str(row.get('货品编码') or '').strip()
                     ident=str(row.get('ERP分类编号') or '').strip()
                     if code:grouped[code].add(ident)

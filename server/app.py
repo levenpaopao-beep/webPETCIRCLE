@@ -79,7 +79,14 @@ def workbench_admin(username):
     if not path:return None
     try:
         accounts=json.loads(Path(path).read_text())['accounts']
-        return next((a for a in accounts if a.get('username')==username and a.get('role') in {'admin','owner','production'} and a.get('enabled') is not False and a.get('password_salt') and a.get('password_hash')),None)
+        for a in accounts:
+            if a.get('username')!=username or a.get('role') not in {'admin','owner','production'} or a.get('enabled') is False or not a.get('password_salt') or not a.get('password_hash'):
+                continue
+            modules=a.get('modules')
+            if modules is not None and a.get('role')!='admin' and 'system_admin' not in modules and 'website' not in modules:
+                continue
+            return a
+        return None
     except (OSError,ValueError,KeyError,TypeError):return None
 
 def enable_workbench_admins(usernames):
@@ -147,6 +154,10 @@ def init():
 
         admin_mfa.init(c,STATE)
         erp_categories.schema(c)
+        from server import topics
+        topics_path=ROOT/'baseline/topics.json'
+        slugs=list(json.loads(topics_path.read_text())) if topics_path.is_file() else []
+        topics.init(c,slugs)
 
     os.chmod(DB,0o600)
     security.secret(STATE)
@@ -183,7 +194,7 @@ def sync(snapshot_path=None, settings_path=None):
             assigned_cat=next((r[0] for r in c.execute('SELECT m.category_id FROM erp_category_map m JOIN categories t ON t.id=m.category_id WHERE m.source_name=? AND t.active=1',(cat,))),'')
             if catalog_policy.private(cat):assigned_cat=catalog_policy.ensure_custom_category(c)
             c.execute('INSERT INTO products(code,name_zh,name_en,source_category,category,photo,present) VALUES(?,?,?,?,?,?,1) ON CONFLICT(code) DO UPDATE SET name_zh=excluded.name_zh,name_en=excluded.name_en,source_category=excluded.source_category,photo=CASE WHEN EXISTS(SELECT 1 FROM product_content WHERE code=excluded.code) THEN products.photo ELSE excluded.photo END,published=CASE WHEN products.present=1 THEN products.published ELSE 0 END,present=1',(code,name,str(first.get('name_en') or ''),cat,assigned_cat,photo))
-            categories_sync(c,code,cat)
+            categories_sync(c,code,cat,only_if_empty=True)
             url=str(first.get('image_url') or '')
             if url.startswith('//'):url='https:'+url
             c.execute('UPDATE products SET image_url=? WHERE code=?',(url,code))
@@ -417,9 +428,19 @@ def quote_build(c,user,payload):
         out.append({'code':r['code'],'sku':r['sku'],'nameZh':r['name_zh'],'nameEn':product_name_en(r['code'],r['name_en']),'color':color_name_zh(r['color'],r['sku']),'colorEn':translate_color(r['color'] or '',r['sku']),'size':r['size'],'quantity':qty,'originalPrice':unit_price(r['price'],currency,0,s),'unitPrice':price,'amount':money(Decimal(str(price))*qty),'image':r['photo'],'unitWeightG':r['weight'],'cartonQty':r['carton_qty'],'cartonSize':r['carton_size']})
     return {'pricingRules':public_quotation_rules(c),'currency':currency,'lines':out,'quantity':sum(bycode.values()),'total':money(sum(Decimal(str(x['amount'])) for x in out)),'buyer':public_user(user),'createdAt':now(),'sourceTime':source[0] if source else '','language':normalize_language(payload.get('language')),'company':'Kunshan Jiayuan Garment & Clothing Co., Ltd.','companyZh':'昆山加元服装服饰有限公司','languageVersion':2,'packingNote':document_messages(payload.get('language'))['packing']}
 
-def quote_record(row):
+def quote_line_allowed(c,code,user):
+    if user and user['role']=='admin':return True
+    p=c.execute('SELECT * FROM products WHERE code=?',(code,)).fetchone()
+    if p and catalog_policy.private(p['source_category']):return catalog_policy.can_view(p,user)
+    return True
+
+def quote_record(row,c=None,user=None):
     d=json.loads(row['snapshot']);d.update(id=row['id'],number=row['number'],firstInquiry=bool(row['first_inquiry']),unread=bool(row['unread']),status=row['status'])
-    for l in d['lines']:l['image']='/api/quotes/'+str(row['id'])+'/image/'+l['code']
+    for l in d['lines']:
+        if c is not None and not quote_line_allowed(c,l['code'],user):
+            l['image']='';l['sku']='';l['color']='';l['colorEn']='';l['size']='';l['nameZh']='VIP定制款（权限已取消）';l['nameEn']='VIP Custom Style (Access Revoked)';l['restricted']=True
+        else:
+            l['image']='/api/quotes/'+str(row['id'])+'/image/'+l['code']
     return d
 
 def session_cookie_name():return '__Host-petcircle_session' if os.environ.get('PETCIRCLE_PUBLIC_ORIGIN') else 'petcircle_session'
@@ -568,7 +589,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self.reply({'ok':True},201)
                 if path=='/api/me':return self.reply({'user':public_user(user) if user else None})
                 if write and path=='/api/register/email-code':
-                    allowed,retry=security.consume(STATE,[('email_code_ip',self.client_ip(),20,600,True)])
+                    allowed,retry=security.consume(STATE,[('email_code_ip',self.client_ip(),20,3600,False)])
                     if not allowed:return self.reply({'error':'验证码发送较频繁，请稍后再试'},429,headers={'Retry-After':str(retry)})
                     email=email_verification.normalize_email(payload.get('email',''))
                     if c.execute('SELECT 1 FROM users WHERE email=?',(email,)).fetchone():raise ValueError('该邮箱已注册，请登录')
@@ -738,7 +759,7 @@ class Handler(BaseHTTPRequestHandler):
                     if not re.fullmatch(r'[a-zA-Z0-9-]{12,100}',key):raise ValueError('请刷新页面后重新提交')
                     c.execute('BEGIN IMMEDIATE')
                     old=c.execute('SELECT * FROM quotes WHERE user_id=? AND request_key=?',(user['id'],key)).fetchone()
-                    if old:return self.reply({'quote':quote_record(old)})
+                    if old:return self.reply({'quote':quote_record(old,c,user)})
                     quote=quote_build(c,user,payload)
                     for l in quote['lines']:
                         src=STATE/'images'/l['image'];digest=hashlib.sha256(src.read_bytes()).hexdigest()+'.jpg';dst=STATE/'quote-images'/digest
@@ -749,25 +770,27 @@ class Handler(BaseHTTPRequestHandler):
                     if any(line.get('topic') for line in payload['lines']):
                         from server import topics
                         topics.quote_hits(c,payload['lines'],num)
-                    return self.reply({'quote':quote_record(c.execute('SELECT * FROM quotes WHERE number=?',(num,)).fetchone())},201)
+                    return self.reply({'quote':quote_record(c.execute('SELECT * FROM quotes WHERE number=?',(num,)).fetchone(),c,user)},201)
                 if path=='/api/quotes' and not write:
                     user=self.user(c,True);rows=c.execute('SELECT * FROM quotes WHERE user_id=? ORDER BY id DESC',(user['id'],)).fetchall()
-                    return self.reply({'quotes':[quote_record(r) for r in rows]})
+                    return self.reply({'quotes':[quote_record(r,c,user) for r in rows]})
                 if path.startswith('/api/quotes/'):
                     user=self.user(c,True);parts=path.split('/');qid=int(parts[3]);r=c.execute('SELECT * FROM quotes WHERE id=?',(qid,)).fetchone()
                     if not r or (user['role']!='admin' and r['user_id']!=user['id']):return self.reply({'error':'未找到报价单'},404)
                     if len(parts)>4 and parts[4]=='image':
                         data=json.loads(r['snapshot']);line=next((l for l in data['lines'] if l['code']==parts[5]),None)
-                        if not line:return self.reply({'error':'图片不存在'},404)
+                        if not line or not quote_line_allowed(c,parts[5],user):return self.reply({'error':'图片不存在'},404)
                         return self.send_bytes((STATE/'quote-images'/line['image']).read_bytes(),'image/jpeg')
                     if len(parts)>4 and parts[4] in ['pdf','xlsx']:
                         from server.exports import export_quote
+                        snapshot=json.loads(r['snapshot'])
+                        if any(not quote_line_allowed(c,l['code'],user) for l in snapshot.get('lines',[])):return self.reply({'error':'报价单包含无权查看的VIP定制款，无法导出'},403)
                         if not EXPORT_SLOTS.acquire(blocking=False):return self.reply({'error':'尝试次数过多，请稍后再试'},429,headers={'Retry-After':'10'})
-                        try:data,ctype=export_quote(json.loads(r['snapshot']),parts[4],STATE,language=q.get('language',['en'])[0])
+                        try:data,ctype=export_quote(snapshot,parts[4],STATE,language=q.get('language',['en'])[0],c=c,user=user)
                         finally:EXPORT_SLOTS.release()
                         return self.send_bytes(data,ctype,headers={'Content-Disposition':f'attachment; filename="{r["number"]}.{parts[4]}"'})
                     if user['role']=='admin':c.execute('UPDATE quotes SET unread=0 WHERE id=?',(qid,));r=c.execute('SELECT * FROM quotes WHERE id=?',(qid,)).fetchone()
-                    return self.reply({'quote':quote_record(r)})
+                    return self.reply({'quote':quote_record(r,c,user)})
                 if path.startswith('/api/admin/'):
                     user=self.user(c,True,True)
                     if path=='/api/admin/visits/followups':
@@ -856,7 +879,7 @@ class Handler(BaseHTTPRequestHandler):
                             c.execute("UPDATE users SET currency=? WHERE id=? AND role='customer'",(currency,customer_id))
                         if 'isVip' not in payload and 'currency' not in payload:raise ValueError('请选择要修改的内容')
                         return self.reply({'ok':True})
-                    if path=='/api/admin/quotes' and not write:return self.reply({'quotes':[quote_record(r) for r in c.execute('SELECT * FROM quotes ORDER BY unread DESC,id DESC')]})
+                    if path=='/api/admin/quotes' and not write:return self.reply({'quotes':[quote_record(r,c,user) for r in c.execute('SELECT * FROM quotes ORDER BY unread DESC,id DESC')]})
                     if path=='/api/admin/quotes' and write:
                         if payload.get('status') not in ['pending','following','closed']:raise ValueError('请选择跟进状态')
                         c.execute('UPDATE quotes SET status=? WHERE id=?',(payload['status'],integer(payload.get('id'),1)));return self.reply({'ok':True})

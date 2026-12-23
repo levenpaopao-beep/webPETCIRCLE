@@ -44,7 +44,6 @@ export function routeFor(location = globalThis.location) {
   const path = location?.pathname?.replace(/\/$/, '') || '/';
   if (path.startsWith('/collection/')) {
     const slug = path.slice('/collection/'.length);
-    if(topicSlugs.includes(slug.split('/')[0]))return 'topic/'+slug;
     const cat = categoryBySlug(slug);
     if (cat) {
       const params = new URLSearchParams(location?.search || '');
@@ -53,6 +52,10 @@ export function routeFor(location = globalThis.location) {
       for (const [k, v] of params.entries()) next.append(k, v);
       return 'collection?' + next.toString();
     }
+  }
+  if (path.startsWith('/topics/')) {
+    const slug = path.slice('/topics/'.length);
+    if (topicSlugs.includes(slug.split('/')[0])) return 'topic/' + slug;
   }
   if (path.startsWith('/guides/')) {
     const slug = path.slice('/guides/'.length);
@@ -68,7 +71,7 @@ export function routeFor(location = globalThis.location) {
 export function routeHref(route) {
   const raw = String(route || '');
   const [name, search = ''] = raw.split('?');
-  if(name.startsWith('topic/'))return '/collection/'+name.slice(6);
+  if(name.startsWith('topic/'))return '/topics/'+name.slice(6);
   if (name.startsWith('guide/')) {
     const slug = name.slice('guide/'.length);
     if (guideBySlug(slug)) return `/guides/${slug}${search ? '?' + search : ''}`;
@@ -94,7 +97,11 @@ export function isPublicPath(pathname = '/') {
   const path = String(pathname || '/').replace(/\/$/, '') || '/';
   if (Object.values(publicPages).some(page => page.path === path)) return true;
   if (path.startsWith('/collection/')) {
-    return topicSlugs.includes(path.split('/')[2])||Boolean(categoryBySlug(path.slice('/collection/'.length)));
+    return Boolean(categoryBySlug(path.slice('/collection/'.length)));
+  }
+  if (path.startsWith('/topics/')) {
+    const parts = path.split('/');
+    return topicSlugs.includes(parts[2]) && (parts.length === 3 || (parts.length === 5 && parts[3] === 'page' && /^[1-9][0-9]{0,2}$/.test(parts[4])));
   }
   if (path.startsWith('/guides/')) {
     return Boolean(guideBySlug(path.slice('/guides/'.length)));

@@ -37,6 +37,8 @@ def audit(state,kind,identity_value='',actor=None,route=''):
   c.execute('INSERT INTO events(stamp,kind,subject,actor,route) VALUES(?,?,?,?,?)',(time.time(),kind,identity(state,identity_value),actor,route[:120]))
   c.execute('DELETE FROM events WHERE id <= (SELECT COALESCE(MAX(id),0)-10000 FROM events) OR stamp<?',(time.time()-30*86400,))
 
+PUBLIC_COUNTER_FILTER="kind NOT LIKE 'mfa_%' AND kind NOT LIKE 'admin_%' AND kind NOT IN ('login_failures','login_ip','email_code_global')"
+
 def consume(state,buckets):
  """一次检查并更新所有计数，避免多线程越过限制；重启后继续有效。"""
  stamp=time.time()
@@ -46,12 +48,12 @@ def consume(state,buckets):
   rows=[]
   for kind,value,limit,window,increment in buckets:
    subject=identity(state,value);row=c.execute('SELECT start,count FROM counters WHERE kind=? AND subject=?',(kind,subject)).fetchone()
-   is_privileged=kind.startswith(('mfa_','admin_'))
+   is_privileged=kind.startswith(('mfa_','admin_')) or kind in ('login_failures','login_ip','email_code_global')
    if not row and increment and not is_privileged:
-    public_count=c.execute("SELECT count(*) FROM counters WHERE kind NOT LIKE 'mfa_%' AND kind NOT LIKE 'admin_%'").fetchone()[0]
+    public_count=c.execute(f"SELECT count(*) FROM counters WHERE {PUBLIC_COUNTER_FILTER}").fetchone()[0]
     if public_count>=20000:
-     c.execute("DELETE FROM counters WHERE rowid IN (SELECT rowid FROM counters WHERE kind NOT LIKE 'mfa_%' AND kind NOT LIKE 'admin_%' ORDER BY expires ASC, count ASC LIMIT 1000)")
-     public_count=c.execute("SELECT count(*) FROM counters WHERE kind NOT LIKE 'mfa_%' AND kind NOT LIKE 'admin_%'").fetchone()[0]
+     c.execute(f"DELETE FROM counters WHERE rowid IN (SELECT rowid FROM counters WHERE {PUBLIC_COUNTER_FILTER} ORDER BY expires ASC, count ASC LIMIT 1000)")
+     public_count=c.execute(f"SELECT count(*) FROM counters WHERE {PUBLIC_COUNTER_FILTER}").fetchone()[0]
      if public_count>=20000:return False,60
    start,count=row if row and row[0]>stamp-window else (stamp,0)
    if count>=limit:return False,max(1,int(start+window-stamp)+1)

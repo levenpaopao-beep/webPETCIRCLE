@@ -18,7 +18,7 @@ export function TopicLinks({ lang, guide, initial }) {
       {Object.entries(index)
         .filter(([, d]) => !guide || d.guides.includes(guide))
         .map(([slug, d]) => (
-          <a key={slug} className="text-link" href={'/collection/' + slug}>
+          <a key={slug} className="text-link" href={'/topics/' + slug}>
             {lang === 'zh' ? d.h1Zh : d.h1}
           </a>
         ))}
@@ -98,7 +98,7 @@ export function Topic(props) {
   useEffect(() => {
     if (!data || preview) return;
     track(slug, 'view');
-    const url = publicOrigin + '/collection/' + route.slice(6);
+    const url = publicOrigin + '/topics/' + route.slice(6);
     document.title = (zh ? data.titleZh : data.title) + (n === '1' ? '' : ' · ' + l[12] + ' ' + n);
     const canonical = document.querySelector('link[rel=canonical]');
     if (canonical) canonical.href = url;
@@ -115,7 +115,7 @@ export function Topic(props) {
   }, [data, lang, preview]);
   if (!data) return <div className="page-shell">{data === false ? l[13] : l[14]}</div>;
   const heading = zh ? data.h1Zh : data.h1;
-  const url = '/collection/' + slug;
+  const url = '/topics/' + slug;
   const scroll = () => document.getElementById('topic-all')?.scrollIntoView({ block: 'start' });
   const cards = (items) => (
     <div className="product-grid topic-grid">
@@ -222,7 +222,7 @@ export function Topic(props) {
                 {guideBySlug(k)[zh ? 'h1Zh' : 'h1En']}
               </a>
             ))}
-            {slug === 'dog-hoodies-sweatshirts' && <a href="/collection/blank-dog-clothes">{l[15]}</a>}
+            {slug === 'dog-hoodies-sweatshirts' && <a href="/topics/blank-dog-clothes">{l[15]}</a>}
           </div>
         </div>
       </section>

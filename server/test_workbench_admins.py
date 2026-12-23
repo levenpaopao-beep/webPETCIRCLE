@@ -51,3 +51,14 @@ class WorkbenchAdminTests(unittest.TestCase):
   for name in ['店长','生产同事']:
    client=self.login(name);self.assertEqual(self.request(client,'/me')['user']['role'],'admin');self.request(client,'/admin/customers')
   self.accounts[-1]['enabled']=False;self.save();self.login('生产同事',status=400)
+ def test_modules_permission_check(self):
+  self.accounts.append({**self.accounts[0],'username':'无官网权限','role':'production','modules':['orders']})
+  self.accounts.append({**self.accounts[0],'username':'有官网权限','role':'production','modules':['website']})
+  self.accounts.append({**self.accounts[0],'username':'有系统管理权限','role':'owner','modules':['system_admin']})
+  self.save()
+  with self.assertRaises(ValueError):app.enable_workbench_admins(['无官网权限'])
+  app.enable_workbench_admins(['有官网权限','有系统管理权限'])
+  for name in ['有官网权限','有系统管理权限']:
+   client=self.login(name);self.assertEqual(self.request(client,'/me')['user']['role'],'admin')
+  self.accounts[-2]['modules']=['orders'];self.save()
+  self.login('有官网权限',status=400)

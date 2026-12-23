@@ -370,7 +370,7 @@ def manage(c, slug, actor, payload):
         )
         c.execute(
             "update topic_html set version=? where version=? and path not like ? and path not like '/guides/%' and path not in ('/sitemap.xml','/collection')",
-            (version(c), prev, "/collection/" + slug + "%"),
+            (version(c), prev, "/topics/" + slug + "%"),
         )
         c.execute(
             "insert into topic_log values(?,?,?,?,?)",

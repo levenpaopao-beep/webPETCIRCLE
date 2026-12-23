@@ -38,4 +38,9 @@ class TranslationQualityTests(unittest.TestCase):
    if isinstance(node,ast.Raise) and isinstance(node.exc,ast.Call) and node.exc.args and isinstance(node.exc.args[0],ast.Constant):
     text=node.exc.args[0].value
     if isinstance(text,str) and re.search('[\u3400-\u9fff]',text) and text not in messages:missing.append(text)
+   if isinstance(node,ast.Call) and isinstance(node.func,ast.Attribute) and node.func.attr=='reply' and node.args and isinstance(node.args[0],ast.Dict):
+    for key,value in zip(node.args[0].keys,node.args[0].values):
+     if isinstance(key,ast.Constant) and key.value=='error':
+      for sub in ast.walk(value):
+       if isinstance(sub,ast.Constant) and isinstance(sub.value,str) and re.search('[\u3400-\u9fff]',sub.value) and sub.value not in messages:missing.append(sub.value)
   self.assertEqual(missing,[])
