@@ -46,12 +46,14 @@ if (/-tidied[^"']*\.png/i.test(aboutHtml)) {
   throw new Error('about/index.html still references tidied .png');
 }
 
-const blankColHtml = await fs.readFile(path.join(stageDir, 'collection', 'blank-dog-clothes', 'index.html'), 'utf8');
-const blankLds = [...blankColHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
-const colPageLd = blankLds.find(x => x['@type'] === 'CollectionPage');
-const itemListLd = blankLds.find(x => x['@type'] === 'ItemList');
+const colUrl = locs.find(u => new URL(u).pathname.startsWith('/collection/')) || `${new URL(locs[0]).origin}/collection`;
+const colRel = new URL(colUrl).pathname.slice(1);
+const colHtml = await fs.readFile(path.join(stageDir, colRel, 'index.html'), 'utf8');
+const colLds = [...colHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+const colPageLd = colLds.find(x => x['@type'] === 'CollectionPage');
+const itemListLd = colLds.find(x => x['@type'] === 'ItemList');
 if (!colPageLd || !itemListLd || !Array.isArray(itemListLd.itemListElement) || !itemListLd.itemListElement.some(el => String(el.url || '').includes('/product/'))) {
-  throw new Error('collection/blank-dog-clothes/index.html missing CollectionPage or ItemList with /product/ URLs');
+  throw new Error(`${colRel}/index.html missing CollectionPage or ItemList with /product/ URLs`);
 }
 
 console.log(`verify-stage OK: ${locs.length} pages verified`);
