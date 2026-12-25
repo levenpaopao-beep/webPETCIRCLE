@@ -7,7 +7,7 @@ const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replace
 function render(data) {
   const { slug, number: n, products, h1, heroImages, desc } = data;
   const path = slug + (n === 1 ? '' : '/page/' + n);
-  const url = publicOrigin + '/collection/' + path;
+  const url = publicOrigin + '/topics/' + path;
   const title = data.title + (n === 1 ? '' : ' · Page ' + n);
   const image = publicOrigin + heroImages[0].image;
   const list = {
@@ -27,7 +27,7 @@ function render(data) {
     itemListElement: [
       ['Home', '/'],
       ['Collection', '/collection'],
-      [h1, '/collection/' + slug],
+      [h1, '/topics/' + slug],
     ].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: publicOrigin + href })),
   };
   const meta =

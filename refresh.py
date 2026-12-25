@@ -79,7 +79,7 @@ def refresh(c, fail=False, stage=dist, expected=None):
     old = dict(c.execute("select key,value from metadata where key='topic_counts'"))
     previous = json.loads(old.get("topic_counts", "{}"))
     for url in paths(c, inv):
-        slug = url[12:]
+        slug = url.removeprefix("/topics/")
         cfg, _ = config(c, slug)
         ids = select(slug, inv, cfg)
         if len(ids) < previous.get(slug, 0) * 0.7:
