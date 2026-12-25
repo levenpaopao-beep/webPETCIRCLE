@@ -1,7 +1,7 @@
 export const GUIDES = [
   {
     slug: 'private-label-oem-pet-apparel',
-    title: 'Private Label & OEM / ODM Pet Apparel Manufacturing Guide | PETCIRCLE',
+    title: 'Private Label & OEM Pet Apparel Guide | PETCIRCLE',
     description: 'Learn how PETCIRCLE supports private-label and custom OEM/ODM pet apparel orders—from existing styles (500 pcs MOQ) to custom sampling (2,000 pcs MOQ).',
     eyebrowEn: 'OEM / ODM MANUFACTURING GUIDE',
     eyebrowZh: 'OEM / ODM 贴牌定制指南',
@@ -173,13 +173,13 @@ export const GUIDES = [
   },
   {
     slug: 'blank-dog-clothes-customization',
-    title: 'Blank Dog Clothes Wholesale Guide for Printing & Embroidery | PETCIRCLE',
+    title: 'Blank Dog Clothes Wholesale & Printing | PETCIRCLE',
     description: 'Why blank dog hoodies, plain pet tees, and unbranded sweatshirts are ideal for screen printing, heat transfer, sublimation, and private-label embroidery.',
     eyebrowEn: 'BLANK APPAREL FOR CUSTOMIZATION',
     eyebrowZh: '光板定制与品牌印绣指南',
     h1En: 'Blank Dog Clothes Wholesale Guide for Printing & Embroidery',
     h1Zh: '光板宠物服饰批发：印花、烫画与刺绣定制指南',
-    introEn: 'Blank dog clothing gives e-commerce sellers, print-on-demand studios, and local pet brands maximum flexibility—allowing you to apply custom graphics, DTF transfers, screen prints, or embroidery onto factory-ready garments.',
+    introEn: 'PETCIRCLE supplies blank dog clothes wholesale directly from our Kunshan factory—giving e-commerce sellers, print-on-demand studios, and local pet brands maximum flexibility to apply custom graphics, DTF transfers, screen prints, or embroidery onto production-ready garments.',
     introZh: '光板宠物服饰非常适合跨境电商、印花工作室与本地宠物品牌，方便在成熟版型基础上灵活完成烫画、丝印、数码直喷或刺绣加工。',
     ogImage: '/home/hero-multi-pets-v2.jpg',
     dateModified: '2026-12-04',
@@ -231,7 +231,7 @@ export const GUIDES = [
   },
   {
     slug: 'holiday-pet-apparel-wholesale-timeline',
-    title: 'Christmas, Halloween & Valentine’s Pet Apparel Wholesale Planning Guide | PETCIRCLE',
+    title: 'Holiday Pet Apparel Wholesale Guide | PETCIRCLE',
     description: 'Plan seasonal B2B pet clothing purchasing for Halloween, Christmas, Valentine’s Day, and porch goose outfits—from range selection to sampling and production review.',
     eyebrowEn: 'SEASONAL MERCHANDISING GUIDE',
     eyebrowZh: '节日季批发备货与企划指南',
@@ -290,7 +290,7 @@ export const GUIDES = [
   },
   {
     slug: 'porch-goose-outfits-wholesale-guide',
-    title: 'Porch Goose Outfits Wholesale & Seasonal Sourcing Guide | PETCIRCLE',
+    title: 'Porch Goose Outfits Wholesale Guide | PETCIRCLE',
     description: 'B2B sourcing guide for US home, garden, and gift boutiques ordering seasonal porch goose outfits, lace dresses, and custom OEM designs from China.',
     eyebrowEn: 'SPECIALTY NICHE WHOLESALE GUIDE',
     eyebrowZh: '蓝海类目｜门廊鹅服饰批发指南',
@@ -339,6 +339,12 @@ export const GUIDES = [
         aEn: 'Spring floral/Easter capsules, autumn harvest themes, Halloween, and Christmas lead seasonal reorders, with boutiques typically placing orders 2–3 months ahead of each holiday.',
         aZh: '春季花卉/复活节、秋季格纹、万圣节和圣诞节是主力旺季，海外门店通常在节前 2–3 个月提前下单备货。',
       },
+      {
+        qEn: 'How should buyers structure a seasonal assortment for 23-inch porch geese?',
+        qZh: '门廊鹅服饰如何按四季节日组合备货配比？',
+        aEn: 'Most US boutiques pair 40% evergreen raincoats/everyday dresses with 60% rotating holiday outfits (Spring/Easter, Fall, Halloween, Christmas), ordering 100 pcs per style with mixed seasonal colors.',
+        aZh: '多数北美门店会按约 40% 四季日常款（雨衣/日常裙）搭配 60% 节日轮换款（春季复活节/秋季/万圣节/圣诞）下单，每款 100 件起可混色组合。',
+      },
     ],
     relatedLinks: [
       {href: '/collection/porch-goose-outfits', labelEn: 'Wholesale Porch Goose Outfits', labelZh: '门廊鹅服饰批发系列'},
@@ -348,7 +354,7 @@ export const GUIDES = [
   },
   {
     slug: 'wholesale-dog-wedding-dresses-guide',
-    title: 'Wholesale Dog Wedding Dresses & Formal Pet Wear Guide | PETCIRCLE',
+    title: 'Wholesale Dog Wedding Dresses Guide | PETCIRCLE',
     description: 'B2B buyer guide to sourcing dog wedding gowns, pet tuxedos, and bridal veils—lace workmanship, sizing from XXS to XXL, and private-label MOQs.',
     eyebrowEn: 'FORMAL & BRIDAL PET WEAR GUIDE',
     eyebrowZh: '高毛利类目｜宠物婚纱与礼服采购指南',
@@ -397,6 +403,12 @@ export const GUIDES = [
         aEn: 'You can use the Inquire on WhatsApp button on any product page or register a buyer account to generate an itemized PDF/Excel quotation.',
         aZh: '可在任意商品页直接点击“WhatsApp 询价此款”发款号问价，或注册买家账号在线勾选尺码一键导出 PDF/Excel 报价单。',
       },
+      {
+        qEn: 'How does PETCIRCLE pack tulle dog wedding dresses and handle private-label hangtags?',
+        qZh: '网纱宠物婚纱大货如何防压包装？贴牌吊牌周期多久？',
+        aEn: 'Delicate tulle and lace gowns are packed flat with protective polybags to preserve skirt volume in transit; private-label hangtags and neck labels start at 500 pcs per style.',
+        aZh: '多层网纱与蕾丝礼服均采用防压独立包装以保持裙摆蓬松度；换标及定制精品吊牌每款 500 件起支持。',
+      },
     ],
     relatedLinks: [
       {href: '/collection/dog-wedding-formal-wear', labelEn: 'Wedding Dresses & Formal Pet Wear', labelZh: '宠物婚纱与礼服系列'},
@@ -406,7 +418,7 @@ export const GUIDES = [
   },
   {
     slug: 'dog-denim-knitwear-oem-guide',
-    title: 'Wholesale Dog Denim Jackets & Knitted Sweaters OEM Guide | PETCIRCLE',
+    title: 'Wholesale Dog Denim & Knitwear OEM | PETCIRCLE',
     description: 'How PETCIRCLE manufactures washed dog denim jackets and computerized flat-knit dog sweaters in Kunshan, China—embroidery, jacquard patterns, and MOQs.',
     eyebrowEn: 'CORE EVERGREEN MANUFACTURING GUIDE',
     eyebrowZh: '常青主力｜宠物牛仔与毛衣 OEM 指南',
@@ -455,6 +467,12 @@ export const GUIDES = [
         aEn: 'Existing catalog styles start at 100 pieces per style with mixed sizes allowed.',
         aZh: '目录现有款式每款 100 件起订，同款内支持混码。',
       },
+      {
+        qEn: 'What yarn weights and knitting gauges are available for custom dog sweaters?',
+        qZh: '定制宠物针织毛衣支持哪些纱线克重与针距？打样需多久？',
+        aEn: 'Our computerized flat-knit lines run 5GG–12GG acrylic, cotton-acrylic blends, and core-spun yarns; confirm sample lead times and MOQ tiers (500 pcs private label / 2,000 pcs custom knit) on our OEM/ODM page.',
+        aZh: '我厂电脑横机产线覆盖 5 针至 12 针晴纶、棉晴混纺及包芯纱；贴牌 500 件起、全新提花打版 2,000 件起，具体打样周期可联系确认。',
+      },
     ],
     relatedLinks: [
       {href: '/collection/everyday-apparel', labelEn: 'Everyday Apparel & Denim', labelZh: '日常服饰与牛仔系列'},
@@ -464,13 +482,13 @@ export const GUIDES = [
   },
   {
     slug: 'blank-dog-hoodies-dtf-htv-printing-guide',
-    title: 'DTF, HTV & Embroidery Guide for Blank Dog Hoodies | PETCIRCLE',
+    title: 'Blank Dog Hoodies DTF & HTV Guide | PETCIRCLE',
     description: 'How print shops and pet brands choose blank dog hoodies and tees for DTF, HTV heat transfer, screen printing, and embroidery—fabric specs and back-panel sizing.',
     eyebrowEn: 'BLANK PET APPAREL CLUSTER',
     eyebrowZh: '空白坯衣集群｜印花与刺绣适配',
     h1En: 'DTF, HTV & Embroidery Guide for Blank Dog Hoodies & Tees',
     h1Zh: '空白狗卫衣与 T 恤的 DTF、热转印、丝印及刺绣工艺适配指南',
-    introEn: 'Not every pet garment can survive a heat press or multi-head embroidery hoop. Choosing the right blank dog hoodie or tee prevents scorching, shrinkage, and cracked transfers for custom print studios.',
+    introEn: 'Not every pet garment can survive a heat press or multi-head embroidery hoop. PETCIRCLE engineers blank dog clothes wholesale—including hoodies and tees—with stable fabrics that prevent scorching, shrinkage, and cracked transfers for custom print studios.',
     introZh: '并非所有宠物成衣都能耐受高温烫画或绷框机绣。选对专为印花和刺绣设计的空白狗卫衣与 T 恤，可有效避免烫焦、缩水或图案开裂。',
     ogImage: '/home/hero-multi-pets-v2.jpg',
     dateModified: '2026-12-21',
@@ -523,6 +541,12 @@ export const GUIDES = [
         aEn: 'Yes. You can order blank garments at 100 pcs/style or have our Kunshan workshop handle embroidery, screen printing, and custom packaging directly.',
         aZh: '可以。既可每款 100 件起直接采购空白坯衣，也可由我厂昆山刺绣与印花产线一站式完成成品交付。',
       },
+      {
+        qEn: 'What heat-press temperature prevents shrinkage on blank dog hoodies?',
+        qZh: '空白狗卫衣做 DTF 或 HTV 烫印时推荐什么温度防缩水？',
+        aEn: 'Pre-press CVC fleece at 145–155°C (295–310°F) for 3–5 seconds with medium pressure and a silicone cover sheet, then press DTF transfers for 10–12 seconds without scorching.',
+        aZh: '建议先用 145–155°C 中等压力预压 3–5 秒去湿平整，再加隔热垫片烫印 DTF 转印膜 10–12 秒，可有效避免缩水与压痕发亮。',
+      },
     ],
     relatedLinks: [
       {href: '/collection/blank-dog-clothes', labelEn: 'Shop Wholesale Blank Dog Clothes', labelZh: '浏览空白宠物坯衣批发目录'},
@@ -532,7 +556,7 @@ export const GUIDES = [
   },
   {
     slug: 'cotton-vs-fleece-blank-dog-clothes',
-    title: 'Cotton vs Fleece vs CVC Blank Dog Clothes: Wholesale Fabric Guide | PETCIRCLE',
+    title: 'Cotton vs Fleece Blank Dog Clothes | PETCIRCLE',
     description: 'Compare 100% cotton jersey, French terry, and brushed fleece for wholesale blank dog clothes—GSM weights, climate fit, shrinkage, and printability.',
     eyebrowEn: 'BLANK PET APPAREL CLUSTER',
     eyebrowZh: '空白坯衣集群｜面料选型对比',
@@ -598,7 +622,7 @@ export const GUIDES = [
   },
   {
     slug: 'start-pet-apparel-brand-500-pcs-private-label',
-    title: 'How to Launch a Private Label Pet Apparel Brand at 500 Pcs MOQ | PETCIRCLE',
+    title: 'Private Label Pet Apparel 500 MOQ Guide | PETCIRCLE',
     description: 'Step-by-step factory guide for launching a private-label pet clothing line at 500 pcs per style—woven neck labels, hangtags, custom polybags, and sizing mix.',
     eyebrowEn: 'BLANK PET APPAREL CLUSTER',
     eyebrowZh: '空白坯衣集群｜500件贴牌启动',
@@ -664,7 +688,7 @@ export const GUIDES = [
   },
   {
     slug: 'blank-dog-apparel-size-ratio-wholesale-ordering',
-    title: 'Wholesale Dog Clothes Size Ratio Guide: How to Split XS–3XL Orders | PETCIRCLE',
+    title: 'Wholesale Dog Clothes Size Ratio Guide | PETCIRCLE',
     description: 'Practical size breakdown strategy for wholesale blank dog hoodies and shirts—how pet boutiques and print shops allocate quantities across XS, S, M, L, XL, and 2XL.',
     eyebrowEn: 'BLANK PET APPAREL CLUSTER',
     eyebrowZh: '空白坯衣集群｜首单配码策略',
@@ -730,7 +754,7 @@ export const GUIDES = [
   },
   {
     slug: 'porch-goose-outfits-seasonal-wholesale-guide',
-    title: 'Porch Goose Outfits Wholesale | Seasonal Buying & 23-Inch Sizing Guide',
+    title: 'Porch Goose Outfits 23-Inch Buying Guide | PETCIRCLE',
     description: 'Plan wholesale porch goose outfits for 23-inch cement and plastic geese. Compare seasonal collections, measurement requirements, private label options and OEM minimum orders.',
     eyebrowEn: 'PORCH GOOSE CLUSTER',
     eyebrowZh: '门廊鹅服饰集群｜季节采购与尺寸标准',
@@ -812,7 +836,7 @@ export const GUIDES = [
   },
   {
     slug: 'dog-wedding-dress-tuxedo-wholesale-sizing-moq',
-    title: 'Wholesale Dog Wedding Dresses & Pet Tuxedo Manufacturer Guide',
+    title: 'Wholesale Dog Wedding Dresses & Tuxedos | PETCIRCLE',
     description: 'Source wholesale dog wedding dresses and tuxedos with practical guidance on lace, tulle, satin, ring-bearer dog sizing, garment grading and OEM minimum orders.',
     eyebrowEn: 'FORMAL PET WEAR CLUSTER',
     eyebrowZh: '宠物礼服集群｜婚纱与燕尾服批发指南',
@@ -895,7 +919,7 @@ export const GUIDES = [
   },
   {
     slug: 'dog-knitwear-sweater-yarn-gauge-oem-guide',
-    title: 'Wholesale Dog Knitwear Sweaters | Yarn, Gauge & Jacquard OEM Guide',
+    title: 'Wholesale Dog Knitwear & Jacquard OEM | PETCIRCLE',
     description: 'Compare acrylic, cotton-blend and wool-blend dog sweaters, 7GG, 9GG and 12GG knitting gauges, computerized jacquard development and wholesale OEM minimum orders.',
     eyebrowEn: 'DOG KNITWEAR CLUSTER',
     eyebrowZh: '宠物针织毛衣集群｜纱线克重与针数OEM指南',

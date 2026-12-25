@@ -38,14 +38,18 @@ function buildB2bSpecs(product,primaryCat,lang){
   craftEn='Sized for standard 23-inch concrete or plastic lawn/porch geese; weather-friendly fabric options for seasonal retail rotation.';
   craftZh='适配欧美标准 23 英寸庭院门廊鹅摆件；支持四季节日主题面料与混批组合。';
  }
- return [
-  {label:isZh?'款号 / 类目':'Style Code / Category',value:`${product.code} · ${(isZh?primaryCat?.zh:primaryCat?.en)||(isZh?'宠物服装':'Pet Apparel')}`},
-  {label:isZh?'可选尺码':'Available Sizes',value:sizes.length?sizes.join(', '):(isZh?'按款式常规全码':'Standard pet apparel sizing')},
-  {label:isZh?'可选配色':'Color Options',value:colors.length?colors.join(', '):(isZh?'多色可选':'Assorted wholesale colors')},
-  {label:isZh?'批发与定制起订量':'Wholesale & OEM MOQ',value:isZh?'现货目录每款 100 件起（可混码）；现有款贴牌 500 件起；全新开发 2,000 件起':'Catalog wholesale: 100 pcs/style (mix sizes) · Private label: 500 pcs · Custom OEM: 2,000 pcs'},
-  {label:isZh?'定制与工艺适配':'Customization & Craft',value:isZh?craftZh:craftEn},
-  {label:isZh?'打样与选品核对':'Sampling & Order Guidance',value:isZh?'支持先选参考款核对实物样衣、面料克重与具体尺码表，再确认大货排期':'Request a sample check or confirm style-specific measurement charts and fabric specs before bulk production.'},
- ];
+ return {
+  uniqueSpecs: [
+   {label:isZh?'款号 / 类目':'Style Code / Category',value:`${product.code} · ${(isZh?primaryCat?.zh:primaryCat?.en)||(isZh?'宠物服装':'Pet Apparel')}`},
+   {label:isZh?'可选尺码':'Available Sizes',value:sizes.length?sizes.join(', '):(isZh?'按款式常规全码':'Standard pet apparel sizing')},
+   {label:isZh?'可选配色':'Color Options',value:colors.length?colors.join(', '):(isZh?'多色可选':'Assorted wholesale colors')},
+   {label:isZh?'定制与工艺适配':'Customization & Craft',value:isZh?craftZh:craftEn},
+  ],
+  commonTerms: [
+   {label:isZh?'批发与定制起订量':'Wholesale & OEM MOQ',value:isZh?'现货目录每款 100 件起（可混码）；现有款贴牌 500 件起；全新开发 2,000 件起':'Catalog wholesale: 100 pcs/style (mix sizes) · Private label: 500 pcs · Custom OEM: 2,000 pcs'},
+   {label:isZh?'打样与选品核对':'Sampling & Order Guidance',value:isZh?'支持先选参考款核对实物样衣、面料克重与具体尺码表，再确认大货排期':'Request a sample check or confirm style-specific measurement charts and fabric specs before bulk production.'},
+  ],
+ };
 }
 
 function relevantGuidesFor(primaryCat,product,lang){
@@ -111,6 +115,8 @@ export function ProductPage({code,initialProduct=null,initialRelatedProducts=[],
  const rules=product.quotationRules||quotationRules;
  const hasSalesBadge=Number.isSafeInteger(product.soldCount)&&product.soldCount>=0&&(product.soldCount===0||product.soldCount>10000);
 
+ const b2bSpecs=buildB2bSpecs(product,primaryCat,lang);
+
  return <>
   <div className="page-shell product-landing">
    <nav className="page-breadcrumb" aria-label={t('Breadcrumb')}>
@@ -167,11 +173,20 @@ export function ProductPage({code,initialProduct=null,initialRelatedProducts=[],
      <a href="/oem-odm">{lang==='zh'?'查看 OEM / ODM 服务':'OEM / ODM Services'}</a>
     </div>
     <dl className="product-specs-grid">
-     {buildB2bSpecs(product,primaryCat,lang).map(row=><div className="product-spec-item" key={row.label}>
+     {b2bSpecs.uniqueSpecs.map(row=><div className="product-spec-item" key={row.label}>
       <dt>{row.label}</dt>
       <dd>{row.value}</dd>
      </div>)}
     </dl>
+    <details className="size-guide product-common-terms">
+     <summary>{lang==='zh'?'批发起订量与打样说明（100 / 500 / 2,000 件阶梯）':'Wholesale MOQ & Sampling Terms (100 / 500 / 2,000 pcs)'}</summary>
+     <dl className="product-specs-grid product-common-terms-grid">
+      {b2bSpecs.commonTerms.map(row=><div className="product-spec-item" key={row.label}>
+       <dt>{row.label}</dt>
+       <dd>{row.value}</dd>
+      </div>)}
+     </dl>
+    </details>
     <div className="product-guide-links">
      <span className="eyebrow">{lang==='zh'?'相关采购与尺码指南':'RELEVANT WHOLESALE GUIDES'}</span>
      <div className="product-guide-list">

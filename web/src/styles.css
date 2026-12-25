@@ -214,6 +214,8 @@ textarea{font:inherit;width:100%;resize:vertical;border:1px solid var(--input-li
 .product-spec-item{padding:14px 16px;border:1px solid var(--line);background:var(--paper)}
 .product-spec-item dt{font-size:var(--font-xs);color:var(--muted);margin-bottom:4px}
 .product-spec-item dd{margin:0;font-size:var(--font-md);color:var(--ink);line-height:1.55}
+.product-common-terms{margin:0 0 22px}
+.product-common-terms-grid{margin:14px 0 0}
 .product-guide-links{padding-top:18px;border-top:1px solid var(--line)}
 .product-guide-list{display:flex;flex-wrap:wrap;gap:10px 24px}
 .guide-bullets{margin:12px 0 0;padding-left:20px;line-height:1.7}

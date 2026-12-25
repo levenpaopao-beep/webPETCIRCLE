@@ -16,7 +16,7 @@ for (const url of locs) {
   const rel = new URL(url).pathname;
   const htmlPath = path.join(stageDir, rel === '/' ? 'index.html' : path.join(rel.slice(1), 'index.html'));
   const html = await fs.readFile(htmlPath, 'utf8');
-  if (!html.includes('/assets/index-HgT3F8jk.js') || !html.includes('/assets/index-kvgUlLbB.css')) {
+  if (!html.includes('/assets/index-B4jNKkZe.js') || !html.includes('/assets/index-B3bFhNs2.css')) {
     throw new Error(`${rel} missing expected JS/CSS asset links`);
   }
   for (const word of forbidden) {
@@ -44,6 +44,14 @@ for (const jpg of ['sample-sewing-tidied-v2.jpg', 'embroidery-tidied-v2.jpg', 'k
 }
 if (/-tidied[^"']*\.png/i.test(aboutHtml)) {
   throw new Error('about/index.html still references tidied .png');
+}
+
+const blankColHtml = await fs.readFile(path.join(stageDir, 'collection', 'blank-dog-clothes', 'index.html'), 'utf8');
+const blankLds = [...blankColHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+const colPageLd = blankLds.find(x => x['@type'] === 'CollectionPage');
+const itemListLd = blankLds.find(x => x['@type'] === 'ItemList');
+if (!colPageLd || !itemListLd || !Array.isArray(itemListLd.itemListElement) || !itemListLd.itemListElement.some(el => String(el.url || '').includes('/product/'))) {
+  throw new Error('collection/blank-dog-clothes/index.html missing CollectionPage or ItemList with /product/ URLs');
 }
 
 console.log(`verify-stage OK: ${locs.length} pages verified`);

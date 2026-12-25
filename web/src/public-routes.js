@@ -29,8 +29,8 @@ export const publicPages = {
   },
   oem: {
     path: '/oem-odm',
-    title: 'Custom Pet Apparel OEM / ODM & Private Label | PETCIRCLE',
-    description: 'Partner with PETCIRCLE for private-label and custom pet apparel OEM/ODM — from existing styles (500 pcs MOQ) to new custom development (2,000 pcs MOQ), sampling, and bulk production.',
+    title: 'Pet Apparel OEM, ODM & OBM Factory (500 MOQ) | PETCIRCLE',
+    description: 'Custom pet apparel OEM, ODM & OBM manufacturer in China. Private label existing styles from 500 pcs MOQ or custom pet t-shirts & hoodies from 2,000 pcs.',
     ogImage: '/oem/hero-leven-linen-approved-v1.png',
     ogImageAlt: 'PETCIRCLE custom pet apparel OEM and ODM sampling consultation',
   },
@@ -187,21 +187,26 @@ function breadcrumbList(items) {
 }
 
 function itemListSchema(items, pageUrl, listName) {
+  const slice = items.slice(0, 24);
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
+    '@id': `${pageUrl}#itemlist`,
     name: listName,
     url: pageUrl,
-    numberOfItems: items.length,
-    itemListElement: items.slice(0, 12).map((item, index) => {
+    numberOfItems: slice.length,
+    itemListElement: slice.map((item, index) => {
       const image = item?.image
         ? (String(item.image).startsWith('http') ? item.image : `${publicOrigin}${item.image}`)
         : null;
+      const itemUrl = item?.code
+        ? `${publicOrigin}/product/${encodeURIComponent(item.code)}`
+        : pageUrl;
       return {
         '@type': 'ListItem',
         position: index + 1,
         name: resolveProductNameEn(item, item?.code || `Style ${index + 1}`),
-        url: pageUrl,
+        url: itemUrl,
         ...(image ? {image} : {}),
       };
     }),
@@ -307,6 +312,8 @@ export function structuredDataFor(route = 'home', context = []) {
     const highPrice = prices.length ? Math.max(...prices) : null;
     const primaryCatId = (p?.categoryIds || []).find(id => categoryById(id));
     const primaryCat = primaryCatId ? categoryById(primaryCatId) : null;
+    const sizes = [...new Set((p?.variants || []).map(v => v.size).filter(Boolean))];
+    const colors = [...new Set((p?.variants || []).map(v => v.colorEn || v.color).filter(Boolean))];
     const crumbs = [
       ['Home', `${publicOrigin}/`],
       ['Collection', `${publicOrigin}/collection`],
@@ -323,6 +330,9 @@ export function structuredDataFor(route = 'home', context = []) {
         mpn: meta.productCode,
         description: meta.description,
         url: pageUrl,
+        ...(primaryCat ? {category: primaryCat.en} : {}),
+        ...(colors.length ? {color: colors.join(', ')} : {}),
+        ...(sizes.length ? {size: sizes.join(', ')} : {}),
         ...(images.length ? {image: images} : {}),
         brand: {'@type': 'Brand', name: 'PETCIRCLE'},
         manufacturer: {'@id': orgId},
@@ -342,6 +352,7 @@ export function structuredDataFor(route = 'home', context = []) {
   }
 
   if (meta.category) {
+    const hasItems = Array.isArray(items) && items.length > 0;
     const out = [
       organization,
       {
@@ -354,6 +365,7 @@ export function structuredDataFor(route = 'home', context = []) {
         inLanguage: 'en',
         isPartOf: {'@id': siteId},
         about: {'@id': orgId},
+        ...(hasItems ? {mainEntity: {'@id': `${pageUrl}#itemlist`}} : {}),
       },
       breadcrumbList([
         ['Home', `${publicOrigin}/`],
@@ -361,7 +373,7 @@ export function structuredDataFor(route = 'home', context = []) {
         [meta.category.en, pageUrl],
       ]),
     ];
-    if (Array.isArray(items) && items.length > 0) {
+    if (hasItems) {
       out.push(itemListSchema(items, pageUrl, `${meta.category.en} — PETCIRCLE`));
     }
     return out;
@@ -383,6 +395,7 @@ export function structuredDataFor(route = 'home', context = []) {
   }
 
   if (resolvedKey === 'collection') {
+    const hasItems = Array.isArray(items) && items.length > 0;
     const out = [
       organization,
       {
@@ -395,13 +408,14 @@ export function structuredDataFor(route = 'home', context = []) {
         inLanguage: 'en',
         isPartOf: {'@id': siteId},
         about: {'@id': orgId},
+        ...(hasItems ? {mainEntity: {'@id': `${pageUrl}#itemlist`}} : {}),
       },
       breadcrumbList([
         ['Home', `${publicOrigin}/`],
         ['Collection', pageUrl],
       ]),
     ];
-    if (Array.isArray(items) && items.length > 0) {
+    if (hasItems) {
       out.push(itemListSchema(items, pageUrl, 'Wholesale Pet Apparel Collection — PETCIRCLE'));
     }
     return out;
