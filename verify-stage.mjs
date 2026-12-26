@@ -46,14 +46,25 @@ if (/-tidied[^"']*\.png/i.test(aboutHtml)) {
   throw new Error('about/index.html still references tidied .png');
 }
 
-const colUrl = locs.find(u => new URL(u).pathname.startsWith('/collection/')) || `${new URL(locs[0]).origin}/collection`;
-const colRel = new URL(colUrl).pathname.slice(1);
-const colHtml = await fs.readFile(path.join(stageDir, colRel, 'index.html'), 'utf8');
-const colLds = [...colHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
-const colPageLd = colLds.find(x => x['@type'] === 'CollectionPage');
-const itemListLd = colLds.find(x => x['@type'] === 'ItemList');
-if (!colPageLd || !itemListLd || !Array.isArray(itemListLd.itemListElement) || !itemListLd.itemListElement.some(el => String(el.url || '').includes('/product/'))) {
-  throw new Error(`${colRel}/index.html missing CollectionPage or ItemList with /product/ URLs`);
+const colUrls = locs.filter(u => new URL(u).pathname.startsWith('/collection/'));
+if (colUrls.length === 0) {
+  throw new Error('sitemap.xml missing /collection/* URLs');
+}
+for (const colUrl of colUrls) {
+  const colRel = new URL(colUrl).pathname.slice(1);
+  const colHtml = await fs.readFile(path.join(stageDir, colRel, 'index.html'), 'utf8');
+  if (Buffer.byteLength(colHtml, 'utf8') < 10000) {
+    throw new Error(`${colRel}/index.html looks like an empty SPA shell (<10KB)`);
+  }
+  if (!colHtml.includes('/product/')) {
+    throw new Error(`${colRel}/index.html missing /product/ internal links`);
+  }
+  const colLds = [...colHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+  const colPageLd = colLds.find(x => x['@type'] === 'CollectionPage');
+  const itemListLd = colLds.find(x => x['@type'] === 'ItemList');
+  if (!colPageLd || !itemListLd || !Array.isArray(itemListLd.itemListElement) || !itemListLd.itemListElement.some(el => String(el.url || '').includes('/product/'))) {
+    throw new Error(`${colRel}/index.html missing CollectionPage or ItemList with /product/ URLs`);
+  }
 }
 
-console.log(`verify-stage OK: ${locs.length} pages verified`);
+console.log(`verify-stage OK: ${locs.length} pages verified (${colUrls.length} collection pages checked)`);

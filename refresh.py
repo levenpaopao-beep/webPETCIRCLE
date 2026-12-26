@@ -72,6 +72,8 @@ def refresh(c, fail=False, stage=dist, expected=None):
     diff = {}
     for u in base:
         html = (stage / u.lstrip("/") / "index.html").read_text()
+        if u.startswith("/collection/") and (len(html.encode("utf-8")) < 10000 or "/product/" not in html):
+            raise ValueError(f"分类/专题页空壳或缺少商品内链: {u}")
         codes = set(re.findall(r"/(?:api/products|product)/([a-zA-Z0-9_-]+)", html))
         if codes - inv.keys():
             raise ValueError("旧页面含失效商品，请先重新构建")
@@ -115,6 +117,8 @@ def refresh(c, fail=False, stage=dist, expected=None):
         )
         if html.count("<h1") != 1 or "ItemList" not in html or origin + path not in html:
             raise ValueError("页面校验失败")
+        if len(html.encode("utf-8")) < 10000 or "/product/" not in html:
+            raise ValueError(f"分类/专题页空壳或缺少商品内链: {path}")
         documents[path] = html.encode()
     documents["/sitemap.xml"] = sitemap(c, base, inv)
     if documents["/sitemap.xml"].count(b"<loc>") != len(base) + len(counts):
