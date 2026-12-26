@@ -16,7 +16,7 @@ for (const url of locs) {
   const rel = new URL(url).pathname;
   const htmlPath = path.join(stageDir, rel === '/' ? 'index.html' : path.join(rel.slice(1), 'index.html'));
   const html = await fs.readFile(htmlPath, 'utf8');
-  if (!html.includes('/assets/index-B4jNKkZe.js') || !html.includes('/assets/index-B3bFhNs2.css')) {
+  if (!html.includes('/assets/index-DIGP-fyb.js') || !html.includes('/assets/index-B3bFhNs2.css')) {
     throw new Error(`${rel} missing expected JS/CSS asset links`);
   }
   for (const word of forbidden) {

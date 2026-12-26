@@ -12,7 +12,7 @@ def serve(self,path):
                 c.execute("select * from products where code=?", (path[9:],)).fetchone(), self.user(c)
             ):
                 return self.reply({}, 404)
-            is_topic = path.startswith("/topics/") and len(path.split("/")) >= 3 and path.split("/")[2] in topics.defs
+            is_topic = path.startswith("/collection/") and len(path.split("/")) >= 3 and path.split("/")[2] in topics.defs
             if is_topic:
                 parts = path.split("/")
                 if not (

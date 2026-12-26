@@ -62,7 +62,7 @@ export function App({topicIndex,initialPublicRoute,initialCategories,initialSect
    }
   }
   const href=link?.getAttribute('href');
-  if(href?.startsWith('/topics/')&&(page.startsWith('topic/')||topicSlugs.includes(href.split('/')[2])))return;
+  if(href?.startsWith('/collection/')&&(page.startsWith('topic/')||topicSlugs.includes(href.split('/')[2])))return;
   if(page.startsWith('topic/')&&href?.startsWith('/'))return;
   if(href==='#/contact'&&page!=='admin'){
    e.preventDefault();e.stopPropagation();setMobile(false);setProduct(null);setAuth(null);setContactOpen(true);
