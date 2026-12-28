@@ -43,7 +43,7 @@ class DocumentsVersionDriftTests(unittest.TestCase):
         app.DB = app.STATE / "website.sqlite"
         app.init()
         with app.connect() as c:
-            topics.init(c)
+            topics.init(c, list(topics.defs))
             c.execute(
                 "INSERT INTO products(code,name_zh,name_en,source_category,category,published,present) "
                 "VALUES('PUB001','公开款','Public Blank Tee','光板','everyday-apparel',1,1)"
