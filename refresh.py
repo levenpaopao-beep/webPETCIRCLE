@@ -128,6 +128,7 @@ def refresh(c, fail=False, stage=dist, expected=None):
     if version(c) != v:
         raise ValueError("刷新期间资料已改变")
     c.execute("insert or replace into metadata values('topic_counts',?)", (json.dumps(counts),))
+    c.execute("delete from topic_html")
     c.executemany(
         "insert or replace into topic_html values(?,?,?)",
         [(u, b, version(c)) for u, b in documents.items()],

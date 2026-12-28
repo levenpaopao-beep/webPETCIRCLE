@@ -56,4 +56,7 @@ def serve(self,path):
                 from refresh import sitemap
 
                 return self.send_bytes(sitemap(c), "application/xml")
+            stale = c.execute("select body from topic_html where path=?", (path,)).fetchone()
+            if stale:
+                return self.send_bytes(stale[0], "text/html; charset=utf-8")
             return self.send_bytes((app.ROOT/"web/shell.html").read_bytes(),"text/html; charset=utf-8")
