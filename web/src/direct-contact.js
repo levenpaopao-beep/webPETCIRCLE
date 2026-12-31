@@ -77,6 +77,35 @@ export function whatsappHref({lang = 'en', product = null} = {}) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage({lang, product}))}`;
 }
 
+export function whatsappTextHref(text) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text || GENERAL_WHATSAPP.en)}`;
+}
+
+export function buildQuoteListText({cart = [], products = {}, lang = 'en'} = {}) {
+  const isZh = resolveLang(lang) === 'zh';
+  const grouped = new Map();
+  let total = 0;
+  for (const line of cart) {
+    const qty = Number(line.quantity) || 0;
+    if (qty <= 0) continue;
+    total += qty;
+    const p = products[line.code];
+    const v = p?.variants?.find(item => item.sku === line.sku);
+    const label = v ? `${isZh ? (v.color || v.colorEn || '') : (v.colorEn || v.color || '')}/${v.size || ''}`.replace(/^\/|\/$/g, '') : line.sku;
+    const entry = grouped.get(line.code) || {name: p ? resolveProductName(p, lang) : '', items: []};
+    entry.items.push(`${label} × ${qty}`);
+    grouped.set(line.code, entry);
+  }
+  const lines = [];
+  for (const [code, info] of grouped.entries()) {
+    lines.push(`- ${code}${info.name ? ` (${info.name})` : ''}: ${info.items.join(', ')}`);
+  }
+  if (!lines.length) return whatsappMessage({lang});
+  return isZh
+    ? `您好 PETCIRCLE，我想咨询以下选品清单的批发报价：\n${lines.join('\n')}\n合计：${total} 件`
+    : `Hi PETCIRCLE, I’d like a wholesale quote for these selected styles:\n${lines.join('\n')}\nTotal: ${total} pcs`;
+}
+
 export function emailDraft({lang = 'en', product = null} = {}) {
   const code = resolveLang(lang);
   return product?.code

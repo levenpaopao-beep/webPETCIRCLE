@@ -181,11 +181,13 @@ class VisitAnalysisFilterTest(unittest.TestCase):
         self.assertNotIn('198.51.100.99', cust_ips)
         self.assertNotIn('66.249.66.12', cust_ips)
 
-        # Verify topic page_event is accepted and labeled '专题页'
+        # Verify topic & contact click page_events are accepted
         visit_activity.record(self.tmp.name, '203.0.113.77', None, 'topic', 'browser-token')
+        visit_activity.record(self.tmp.name, '203.0.113.77', None, 'contact_whatsapp', 'browser-token')
+        visit_activity.record(self.tmp.name, '203.0.113.77', None, 'contact_inquiry', 'browser-token')
         with visit_records.readonly(Path(self.tmp.name) / 'visit-activity.sqlite') as ac:
-            row = ac.execute('SELECT page FROM page_events ORDER BY id DESC LIMIT 1').fetchone()
-            self.assertEqual(row['page'], '专题页')
+            rows = [r['page'] for r in ac.execute('SELECT page FROM page_events ORDER BY id DESC LIMIT 3').fetchall()]
+            self.assertEqual(rows, ['点击快速询价', '点击WhatsApp询价', '专题页'])
 
 
 if __name__ == '__main__':

@@ -4,16 +4,17 @@ import {Modal,Field} from './ui';
 import {api,englishError,date} from './lib';
 import {CONTACT_EMAIL,WHATSAPP_DISPLAY,emailDraft,emailHref,gmailComposeHref,whatsappHref,whatsappMessage} from './direct-contact';
 export const contactDetails=[['email','邮箱','Email','levenwong@foxmail.com',Envelope],['whatsapp','WhatsApp','WhatsApp','+852 8483 1068',WhatsappLogo],['wechat','微信','WeChat','levenwong',User],['phone','电话','Phone','+86 130 0324 6055',Phone]];
-export function DirectContactModal({mode,product,lang,source,t,close}){
+export function DirectContactModal({mode,product,customText='',customSource='',lang,source,t,close}){
  const [qrUrl,setQrUrl]=useState('');
  const [copied,setCopied]=useState(false);
  const [busy,setBusy]=useState(false);
  const [sent,setSent]=useState(false);
  const [error,setError]=useState('');
  const [key]=useState(()=>crypto.randomUUID());
- const waUrl=whatsappHref({lang,product});
- const waText=whatsappMessage({lang,product});
- const draft=emailDraft({lang,product});
+ const waText=customText||whatsappMessage({lang,product});
+ const waUrl=customText?`https://wa.me/${WHATSAPP_DISPLAY.replace(/\D/g,'')}?text=${encodeURIComponent(waText)}`:whatsappHref({lang,product});
+ const baseDraft=emailDraft({lang,product});
+ const draft=customText?{subject:baseDraft.subject,body:customText}:baseDraft;
  const mailtoUrl=emailHref({lang,product});
  const gmailUrl=gmailComposeHref({lang,product});
 
@@ -62,7 +63,7 @@ export function DirectContactModal({mode,product,lang,source,t,close}){
     <a className="btn secondary small" href={mailtoUrl}><Envelope size={16}/>{t("Open mail app")}</a>
    </div>
    <div className="direct-email-divider"><span>{t("Or send a quick message here")}</span></div>
-   {sent?<div className="message-success" role="status"><Check size={32}/><h3>{t("Message received")}</h3><p>{t("We’ll contact you using the details you provided.")}</p><button className="btn" onClick={close}>{t("Done")}</button></div>:<form className="form-stack" onSubmit={async e=>{e.preventDefault();if(busy)return;const fields=Object.fromEntries(new FormData(e.currentTarget));if(![fields.email,fields.phone,fields.wechat].some(v=>v.trim())){setError(t("Please provide at least one contact method"));return}setBusy(true);setError('');try{await api('/messages',{...fields,language:lang,source:product?.code?`email:${product.code}`:`email:${source}`,requestKey:key});setSent(true)}catch(err){setError(t(err.message,englishError(err.message)))}finally{setBusy(false)}}}>
+   {sent?<div className="message-success" role="status"><Check size={32}/><h3>{t("Message received")}</h3><p>{t("We’ll contact you using the details you provided.")}</p><button className="btn" onClick={close}>{t("Done")}</button></div>:<form className="form-stack" onSubmit={async e=>{e.preventDefault();if(busy)return;const fields=Object.fromEntries(new FormData(e.currentTarget));if(![fields.email,fields.phone,fields.wechat].some(v=>v.trim())){setError(t("Please provide at least one contact method"));return}setBusy(true);setError('');try{await api('/messages',{...fields,language:lang,source:customSource||(product?.code?`email:${product.code}`:`email:${source}`),requestKey:key});setSent(true)}catch(err){setError(t(err.message,englishError(err.message)))}finally{setBusy(false)}}}>
     <Field name="name" label={t("Name *")} autoComplete="name" required maxLength={100}/>
     <fieldset className="contact-fields"><legend>{t("Contact details (at least one)")}</legend><Field name="email" type="email" label={t("Email")} autoComplete="email" maxLength={254}/><Field name="phone" type="tel" label={t("Phone / WhatsApp")} autoComplete="tel" maxLength={100}/><Field name="wechat" label={t("WeChat")} maxLength={100}/></fieldset>
     <label className="field"><span>{t("Your message (optional)")}</span><textarea name="message" rows={3} maxLength={3000} defaultValue={draft.body}/></label>

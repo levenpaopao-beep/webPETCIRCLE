@@ -157,14 +157,14 @@ export function ProductPage({code,initialProduct=null,initialRelatedProducts=[],
       <p>{t('For regular styles only. Confirm the size chart for your selected style.')}</p>
       <a href={guide} target="_blank" rel="noreferrer"><img src={guide} alt={t('General size guide')}/></a>
      </details>
-     <QuickSelect p={{...product,quotationRules:rules}} t={t} lang={lang} add={add} notify={notify}/>
      <div className="detail-direct-contact">
       <span className="detail-direct-label">{t('Ask about this style')}</span>
       <div className="detail-direct-actions">
        <a className="detail-direct-btn is-whatsapp" href={whatsappHref({lang,product})} target="_blank" rel="noopener noreferrer" {...directContactAttrs('whatsapp',product,lang)}><WhatsappLogo size={17}/><span>{t('WhatsApp this style')}</span></a>
-       <a className="detail-direct-btn is-email" href={emailHref({lang,product})} {...directContactAttrs('email',product,lang)}><Envelope size={17}/><span>{t('Email this style')}</span></a>
+       <a className="detail-direct-btn is-email" href={emailHref({lang,product})} {...directContactAttrs('email',product,lang)}><Envelope size={17}/><span>{t('免注册快速询价','Quick Inquiry')}</span></a>
       </div>
      </div>
+     <QuickSelect p={{...product,quotationRules:rules}} t={t} lang={lang} add={add} notify={notify}/>
      <a className="detail-contact" href="#/contact">{t('Need help? Contact us')}</a>
     </div>
    </div>
