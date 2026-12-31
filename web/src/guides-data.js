@@ -173,16 +173,16 @@ export const GUIDES = [
   },
   {
     slug: 'blank-dog-clothes-customization',
-    title: 'Blank Dog Clothes Wholesale & Printing | PETCIRCLE',
-    description: 'Why blank dog hoodies, plain pet tees, and unbranded sweatshirts are ideal for screen printing, heat transfer, sublimation, and private-label embroidery.',
+    title: 'Blank Dog Clothes Wholesale China | Low MOQ 100 Pcs OEM | PETCIRCLE',
+    description: 'Factory guide to blank dog shirts, plain hoodies & pet tees from China: 100 pcs catalog MOQ, 500 pcs private label, DTF/HTV/embroidery specs & sizing.',
     eyebrowEn: 'BLANK APPAREL FOR CUSTOMIZATION',
     eyebrowZh: '光板定制与品牌印绣指南',
-    h1En: 'Blank Dog Clothes Wholesale Guide for Printing & Embroidery',
+    h1En: 'Blank Dog Clothes Wholesale & Low-MOQ OEM Manufacturer Guide (China)',
     h1Zh: '光板宠物服饰批发：印花、烫画与刺绣定制指南',
-    introEn: 'PETCIRCLE supplies blank dog clothes wholesale directly from our Kunshan factory—giving e-commerce sellers, print-on-demand studios, and local pet brands maximum flexibility to apply custom graphics, DTF transfers, screen prints, or embroidery onto production-ready garments.',
+    introEn: 'PETCIRCLE supplies blank dog clothes wholesale directly from our Kunshan, China factory—starting at 100 pcs per style for ready-to-ship catalog blanks, 500 pcs for private-label woven labels and packaging, and 2,000 pcs for custom OEM patterns—engineered for DTF, HTV, screen printing, and embroidery.',
     introZh: '光板宠物服饰非常适合跨境电商、印花工作室与本地宠物品牌，方便在成熟版型基础上灵活完成烫画、丝印、数码直喷或刺绣加工。',
     ogImage: '/home/hero-multi-pets-v2.jpg',
-    dateModified: '2026-12-04',
+    dateModified: '2026-12-31',
     sections: [
       {
         headingEn: '1. Clean Back Panels Built for Decoration',
@@ -482,8 +482,8 @@ export const GUIDES = [
   },
   {
     slug: 'blank-dog-hoodies-dtf-htv-printing-guide',
-    title: 'Blank Dog Hoodies DTF & HTV Guide | PETCIRCLE',
-    description: 'How print shops and pet brands choose blank dog hoodies and tees for DTF, HTV heat transfer, screen printing, and embroidery—fabric specs and back-panel sizing.',
+    title: 'Blank Dog Hoodies & Shirts for DTF / HTV | 100 Pcs MOQ | PETCIRCLE',
+    description: 'Choose blank dog shirts and CVC fleece hoodies (260–300 GSM) for DTF, HTV & embroidery—100 pcs wholesale MOQ, 500 pcs private label, clean back panels.',
     eyebrowEn: 'BLANK PET APPAREL CLUSTER',
     eyebrowZh: '空白坯衣集群｜印花与刺绣适配',
     h1En: 'DTF, HTV & Embroidery Guide for Blank Dog Hoodies & Tees',
@@ -491,7 +491,7 @@ export const GUIDES = [
     introEn: 'Not every pet garment can survive a heat press or multi-head embroidery hoop. PETCIRCLE engineers blank dog clothes wholesale—including hoodies and tees—with stable fabrics that prevent scorching, shrinkage, and cracked transfers for custom print studios.',
     introZh: '并非所有宠物成衣都能耐受高温烫画或绷框机绣。选对专为印花和刺绣设计的空白狗卫衣与 T 恤，可有效避免烫焦、缩水或图案开裂。',
     ogImage: '/home/hero-multi-pets-v2.jpg',
-    dateModified: '2026-12-21',
+    dateModified: '2026-12-31',
     sections: [
       {
         headingEn: '1. Print Compatibility Matrix for Blank Pet Apparel',

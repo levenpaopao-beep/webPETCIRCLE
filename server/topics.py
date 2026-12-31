@@ -15,8 +15,8 @@ guides = [
 ]
 copy = [
     (
-        "空白宠物衫与卫衣",
-        "为店铺或工作室挑选光板款。需要印花或刺绣，请提供图案和意向款号。",
+        "空白狗T恤与光板宠物卫衣",
+        "昆山工厂直供空白狗T恤、光板狗卫衣与打底衫，适配 DTF、热转印与刺绣工艺；目录款 100 件起批，500 件起支持定制领标、吊牌与品牌包装。",
         "Can I print on every style?",
         "Suitability depends on the garment and printing method. Share your artwork and preferred style for review.",
         "每款都能印花吗？",
@@ -113,19 +113,34 @@ def initial(slug):
     d = defs[slug]
     zh, body, q, a, z, b, i = copy[list(defs).index(slug)]
     en = d["title"].split(" |")[0].removeprefix("Wholesale ")
+    custom_en = {
+        "blank-dog-clothes": (
+            "Wholesale Blank Dog Shirts, Hoodies & Sweatshirts (100 Pcs MOQ)",
+            "Source blank dog shirts, plain dog hoodies, and unbranded cotton/fleece pet tees directly from our Kunshan, China factory—starting at 100 pcs per style for catalog wholesale and 500 pcs for private-label woven tags, hangtags, and custom polybags. Engineered with smooth back panels for DTF, HTV, screen printing, and embroidery.",
+        ),
+        "dog-knitwear-sweaters": (
+            "Wholesale Dog Sweaters, Knitwear & Dog Sweater Blanks",
+            "Order wholesale dog sweaters, cable-knit jumpers, and plain dog sweater blanks directly from our Kunshan flat-knitting factory. Catalog wholesale starts at 100 pcs per style (mixed sizes), private-label tags at 500 pcs, and custom jacquard OEM knitwear at 2,000 pcs.",
+        ),
+    }
+    en_h1, en_body = custom_en.get(
+        slug,
+        (
+            en,
+            d["desc"]
+            if i != 2 or zh.startswith("宠物")
+            else "Choose blank styles for your shop or studio. For printing or embroidery, ask us to review your artwork and preferred style.",
+        ),
+    )
     return dict(
         enabled=True,
         title=d["title"],
         titleZh=zh + "批发 | PETCIRCLE",
-        h1=en,
+        h1=en_h1,
         h1Zh=zh,
         desc=d["desc"],
         descZh=body,
-        body=(
-            d["desc"]
-            if i != 2 or zh.startswith("宠物")
-            else "Choose blank styles for your shop or studio. For printing or embroidery, ask us to review your artwork and preferred style."
-        ),
+        body=en_body,
         bodyZh=body,
         faq=[
             [q, a, z, b],
