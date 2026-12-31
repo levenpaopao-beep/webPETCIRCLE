@@ -2,8 +2,14 @@
 import json
 from pathlib import Path
 from server.visit_records import readonly,query_options,report as legacy_report,normalize_ip
+from server.visit_bots import LEGACY_BOT_IP_SQL,LEGACY_BOT_REASON
 
-BASE='''WITH identities AS (
+def _base_cte(has_tags):
+ ai_cond="EXISTS(SELECT 1 FROM traffic_tags t WHERE t.ip=i.ip AND t.kind='ai' AND t.stamp BETWEEN i.session_start AND i.session_end)" if has_tags else "0"
+ bot_cond=(f"EXISTS(SELECT 1 FROM traffic_tags t WHERE t.ip=i.ip AND t.kind='bot' AND t.stamp BETWEEN i.session_start AND i.session_end) OR {LEGACY_BOT_IP_SQL}") if has_tags else LEGACY_BOT_IP_SQL
+ ai_reason="(SELECT group_concat(DISTINCT label) FROM traffic_tags t WHERE t.ip=i.ip AND t.kind='ai' AND t.stamp BETWEEN i.session_start AND i.session_end)" if has_tags else "''"
+ bot_reason=(f"COALESCE((SELECT group_concat(DISTINCT label) FROM traffic_tags t WHERE t.ip=i.ip AND t.kind='bot' AND t.stamp BETWEEN i.session_start AND i.session_end),'{LEGACY_BOT_REASON}')") if has_tags else f"'{LEGACY_BOT_REASON}'"
+ return f'''WITH identities AS (
  SELECT s.id,s.ip,COALESCE(min(e.stamp),s.started) started,COALESCE(max(e.stamp),s.last_seen) last_seen,s.started session_start,s.last_seen session_end,v.country,COALESCE(e.actor,0) actor,
  COALESCE(e.role,'unknown') role,COALESCE(max(e.label),'') label,CASE WHEN e.role='guest' THEN e.browser ELSE '' END browser,count(e.id) page_count,
  sum(CASE WHEN e.page='商品详情' AND e.details LIKE '%"code"%' THEN 1 ELSE 0 END) product_count
@@ -15,17 +21,24 @@ BASE='''WITH identities AS (
  SELECT 1 FROM page_events g JOIN page_events a ON a.browser=g.browser AND a.role='admin'
  WHERE g.browser<>'' AND g.browser=i.browser AND g.ip=i.ip AND g.actor=0 AND g.stamp BETWEEN i.started AND i.last_seen)) OR EXISTS(SELECT 1 FROM own_ips o WHERE o.ip=i.ip) THEN 'own'
  WHEN EXISTS(SELECT 1 FROM signals x WHERE x.ip=i.ip AND x.stamp BETWEEN i.session_start AND i.session_end) THEN 'suspect'
+ WHEN {ai_cond} THEN 'ai'
+ WHEN {bot_cond} THEN 'bot'
  ELSE 'customer' END category,
- COALESCE((SELECT group_concat(DISTINCT reason) FROM signals x WHERE x.ip=i.ip AND x.stamp BETWEEN i.session_start AND i.session_end),'') reason
+ CASE WHEN EXISTS(SELECT 1 FROM signals x WHERE x.ip=i.ip AND x.stamp BETWEEN i.session_start AND i.session_end) THEN COALESCE((SELECT group_concat(DISTINCT reason) FROM signals x WHERE x.ip=i.ip AND x.stamp BETWEEN i.session_start AND i.session_end),'')
+ WHEN {ai_cond} THEN COALESCE({ai_reason},'')
+ WHEN {bot_cond} THEN COALESCE({bot_reason},'')
+ ELSE '' END reason
  FROM identities i
 ), numbered AS (
  SELECT *,row_number() OVER(PARTITION BY CASE WHEN actor>0 THEN 'account:'||actor ELSE 'ip:'||ip END ORDER BY started,id) ordinal
  FROM classified
 ) '''
 
+BASE=_base_cte(True)
+
 def report(path,q):
  options=query_options(q);category=q.get('category',['customer'])[0];view=q.get('view',['ip'])[0];has_pages=q.get('hasPages',[''])[0];has_products=q.get('hasProducts',[''])[0]
- if category not in ['customer','own','suspect'] or view not in ['ip','customer']:raise ValueError('请选择有效访问分类')
+ if category not in ['customer','ai','bot','own','suspect'] or view not in ['ip','customer']:raise ValueError('请选择有效访问分类')
  if has_pages not in ['','0','1']:raise ValueError('请选择有效的页面浏览筛选')
  if has_products not in ['','0','1']:raise ValueError('请选择有效的商品浏览筛选')
  # Keep compatibility with the existing private history, and report incomplete migration explicitly.
@@ -35,6 +48,7 @@ def report(path,q):
  with readonly(path) as c:
   if not c.execute("SELECT 1 FROM sqlite_master WHERE name='page_events'").fetchone():
    data.update(available=False);return data
+  base_sql=_base_cte(bool(c.execute("SELECT 1 FROM sqlite_master WHERE name='traffic_tags'").fetchone()))
   where=['category=?'];args=[category]
   for key,op in [('start','>='),('end','<')]:
    if options[key] is not None:where.append('started'+op+'?');args.append(options[key])
@@ -62,16 +76,16 @@ def report(path,q):
     where.append('role=?');args.append(role)
   clause=' WHERE '+' AND '.join(where)
   group="CASE WHEN actor>0 THEN 'account:'||actor ELSE 'ip:'||ip END" if view=='customer' else "ip||':'||actor||':'||role||':'||browser"
-  ips,visits=c.execute(BASE+'SELECT count(DISTINCT ip),count(DISTINCT id) FROM numbered'+clause,args).fetchone()
-  total=c.execute(BASE+'SELECT count(*) FROM (SELECT 1 FROM numbered'+clause+' GROUP BY '+group+')',args).fetchone()[0]
-  if detail:total=c.execute(BASE+'SELECT count(*) FROM numbered'+clause,args).fetchone()[0]
+  ips,visits=c.execute(base_sql+'SELECT count(DISTINCT ip),count(DISTINCT id) FROM numbered'+clause,args).fetchone()
+  total=c.execute(base_sql+'SELECT count(*) FROM (SELECT 1 FROM numbered'+clause+' GROUP BY '+group+')',args).fetchone()[0]
+  if detail:total=c.execute(base_sql+'SELECT count(*) FROM numbered'+clause,args).fetchone()[0]
   pages=max(1,(total+options['pageSize']-1)//options['pageSize']);page=min(options['page'],pages)
   data.update(total=total,pages=pages,page=page,summary={'ips':ips,'visits':visits})
   tail=[*args,options['pageSize'],(page-1)*options['pageSize']]
   event_visit=q.get('eventVisit',[''])[0]
   if event_visit:
    if not event_visit.isdigit():raise ValueError('请选择有效访问')
-   chosen=c.execute(BASE+'SELECT * FROM numbered'+clause+' AND id=?',[*args,int(event_visit)]).fetchone()
+   chosen=c.execute(base_sql+'SELECT * FROM numbered'+clause+' AND id=?',[*args,int(event_visit)]).fetchone()
    if not chosen:raise ValueError('未找到该访问记录')
    event_where=' WHERE ip=? AND actor=? AND role=? AND stamp BETWEEN ? AND ?'
    event_args=[chosen['ip'],chosen['actor'],chosen['role'],chosen['started'],chosen['last_seen']]
@@ -87,10 +101,10 @@ def report(path,q):
    data.update(total=total,pages=pages,page=page,events=events)
    return data
   if detail:
-   rows=[dict(r) for r in c.execute(BASE+'SELECT id,ip,actor,role,label,browser,ordinal,started firstSeen,last_seen lastSeen,country,reason FROM numbered'+clause+' ORDER BY started DESC,id DESC LIMIT ? OFFSET ?',tail)]
+   rows=[dict(r) for r in c.execute(base_sql+'SELECT id,ip,actor,role,label,browser,ordinal,started firstSeen,last_seen lastSeen,country,reason FROM numbered'+clause+' ORDER BY started DESC,id DESC LIMIT ? OFFSET ?',tail)]
    data['visits']=rows
   else:
-   visitors=[dict(r) for r in c.execute(BASE+'SELECT '+group+" recordKey,group_concat(DISTINCT ip) ip,actor,role,label,browser,max(ordinal) lifetimeOrdinal,min(started) firstSeen,max(last_seen) lastSeen,count(*) visitCount,group_concat(DISTINCT country) country,group_concat(DISTINCT reason) reason FROM numbered"+clause+' GROUP BY '+group+' ORDER BY lastSeen DESC,recordKey LIMIT ? OFFSET ?',tail)]
+   visitors=[dict(r) for r in c.execute(base_sql+'SELECT '+group+" recordKey,group_concat(DISTINCT ip) ip,actor,role,label,browser,max(ordinal) lifetimeOrdinal,min(started) firstSeen,max(last_seen) lastSeen,count(*) visitCount,group_concat(DISTINCT country) country,group_concat(DISTINCT reason) reason FROM numbered"+clause+' GROUP BY '+group+' ORDER BY lastSeen DESC,recordKey LIMIT ? OFFSET ?',tail)]
    attach_viewed_summary(c,visitors,view)
    data['visitors']=visitors
   return data

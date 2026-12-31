@@ -4,7 +4,7 @@ from pathlib import Path
 from server import security
 from server.visit_records import normalize_ip
 
-PAGES={'':'首页','home':'首页','products':'产品目录','collection':'产品目录','contact':'联系我们','product':'商品详情','about':'关于我们','oem':'贴牌定制','quote':'询价单','cart':'询价单','account':'客户账户','admin':'管理后台','notfound':'页面未找到'}
+PAGES={'':'首页','home':'首页','products':'产品目录','collection':'产品目录','topic':'专题页','contact':'联系我们','product':'商品详情','about':'关于我们','oem':'贴牌定制','quote':'询价单','cart':'询价单','account':'客户账户','admin':'管理后台','notfound':'页面未找到'}
 
 def connect(state):
  p=Path(state)/'visit-activity.sqlite'

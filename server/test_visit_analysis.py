@@ -142,6 +142,51 @@ class VisitAnalysisFilterTest(unittest.TestCase):
         self.assertEqual(au['viewedProducts'], [])
         self.assertEqual(au['viewedPages'], ['产品目录'])
 
+    def test_ai_and_bot_classification_from_ua_and_legacy_ip(self):
+        from server import visit_bots, visit_activity
+        self.assertEqual(visit_bots.classify_ua('Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'), None)
+        self.assertEqual(visit_bots.classify_ua('Claude-User/1.0')[0], 'ai')
+        self.assertEqual(visit_bots.classify_ua('OAI-SearchBot/1.0')[0], 'ai')
+        self.assertEqual(visit_bots.classify_ua('PerplexityBot/1.0')[0], 'ai')
+        self.assertEqual(visit_bots.classify_ua('meta-externalagent/1.1')[0], 'ai')
+        self.assertEqual(visit_bots.classify_ua('Applebot-Extended/0.1')[0], 'ai')
+        self.assertEqual(visit_bots.classify_ua('Googlebot/2.1')[0], 'bot')
+        self.assertEqual(visit_bots.classify_ua('Applebot/0.1')[0], 'bot')
+        self.assertEqual(visit_bots.classify_ua('curl/8.4.0')[0], 'bot')
+
+        # Collect from JSONL with ua field
+        log = Path(self.tmp.name) / 'website.jsonl'
+        log.write_text('\n'.join([
+            json.dumps({'time': '2026-12-31T10:00:00+08:00', 'ip': '198.51.100.88', 'host': 'www.petcirclevip.com', 'method': 'GET', 'uri': '/collection/dog-knitwear-sweaters', 'status': 200, 'ua': 'Claude-User/1.0'}),
+            json.dumps({'time': '2026-12-31T10:01:00+08:00', 'ip': '198.51.100.99', 'host': 'www.petcirclevip.com', 'method': 'GET', 'uri': '/product/330317603', 'status': 200, 'ua': 'Googlebot/2.1 (+http://www.google.com/bot.html)'}),
+            json.dumps({'time': '2026-12-31T10:02:00+08:00', 'ip': '66.249.66.12', 'host': 'www.petcirclevip.com', 'method': 'GET', 'uri': '/', 'status': 200}),
+            json.dumps({'time': '2026-12-31T10:03:00+08:00', 'ip': '203.0.113.77', 'host': 'www.petcirclevip.com', 'method': 'GET', 'uri': '/', 'status': 200, 'ua': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X)'}),
+        ]) + '\n', encoding='utf-8')
+        visit_records.collect(self.db, [log])
+
+        ai = visit_analysis.report(self.db, {'category': ['ai']})
+        self.assertEqual(ai['summary'], {'ips': 1, 'visits': 1})
+        self.assertEqual(ai['visitors'][0]['ip'], '198.51.100.88')
+        self.assertIn('Claude-User', ai['visitors'][0]['reason'])
+
+        bots = visit_analysis.report(self.db, {'category': ['bot']})
+        self.assertEqual(bots['summary'], {'ips': 2, 'visits': 2})
+        bot_ips = {r['ip'] for r in bots['visitors']}
+        self.assertEqual(bot_ips, {'198.51.100.99', '66.249.66.12'})
+
+        cust = visit_analysis.report(self.db, {'category': ['customer']})
+        cust_ips = {r['ip'] for r in cust['visitors']}
+        self.assertIn('203.0.113.77', cust_ips)
+        self.assertNotIn('198.51.100.88', cust_ips)
+        self.assertNotIn('198.51.100.99', cust_ips)
+        self.assertNotIn('66.249.66.12', cust_ips)
+
+        # Verify topic page_event is accepted and labeled '专题页'
+        visit_activity.record(self.tmp.name, '203.0.113.77', None, 'topic', 'browser-token')
+        with visit_records.readonly(Path(self.tmp.name) / 'visit-activity.sqlite') as ac:
+            row = ac.execute('SELECT page FROM page_events ORDER BY id DESC LIMIT 1').fetchone()
+            self.assertEqual(row['page'], '专题页')
+
 
 if __name__ == '__main__':
     unittest.main()

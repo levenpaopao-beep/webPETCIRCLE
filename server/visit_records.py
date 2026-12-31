@@ -3,7 +3,7 @@ import gzip,hashlib,ipaddress,json,os,sqlite3,time
 from datetime import datetime,timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from server import security
+from server import security, visit_bots
 
 GAP=1800
 HOSTS={'www.petcirclevip.com','petcirclevip.com'}
@@ -33,6 +33,8 @@ def initialize(path):
     CREATE TABLE IF NOT EXISTS page_events(id INTEGER PRIMARY KEY,stamp INTEGER,ip TEXT,actor INTEGER,role TEXT,label TEXT,page TEXT,browser TEXT NOT NULL DEFAULT '');
     CREATE INDEX IF NOT EXISTS page_event_ip_stamp ON page_events(ip,stamp);
     CREATE TABLE IF NOT EXISTS signals(ip TEXT,stamp INTEGER,reason TEXT,PRIMARY KEY(ip,stamp,reason));
+    CREATE TABLE IF NOT EXISTS traffic_tags(ip TEXT NOT NULL,stamp INTEGER NOT NULL,kind TEXT NOT NULL,label TEXT NOT NULL,PRIMARY KEY(ip,stamp,kind,label));
+    CREATE INDEX IF NOT EXISTS traffic_tag_ip_stamp ON traffic_tags(ip,stamp);
     CREATE TABLE IF NOT EXISTS own_ips(ip TEXT PRIMARY KEY,label TEXT);
     CREATE TABLE IF NOT EXISTS request_marks(fingerprint TEXT PRIMARY KEY,ip TEXT,stamp INTEGER);
     CREATE INDEX IF NOT EXISTS request_mark_time ON request_marks(stamp);
@@ -111,6 +113,9 @@ def collect(path,files,country_path=None):
                             c.execute('INSERT OR IGNORE INTO request_marks VALUES(?,?,?)',(hashlib.sha256(line+str(position).encode()).hexdigest(),ip,stamp))
                         if any(token in uri for token in ['/.env','/.git/','/wp-admin','/wp-login.php','/xmlrpc.php','/phpmyadmin']):
                             c.execute('INSERT OR IGNORE INTO signals VALUES(?,?,?)',(ip,stamp,'扫描敏感或不存在的管理入口'))
+                        tag=visit_bots.classify_ua(row.get('ua',''))
+                        if tag:
+                            c.execute('INSERT OR IGNORE INTO traffic_tags VALUES(?,?,?,?)',(ip,stamp,tag[0],tag[1]))
                 c.execute('INSERT OR REPLACE INTO cursors VALUES(?,?,?,?)',(stat.st_dev,stat.st_ino,position,prefix))
             c.execute("INSERT OR IGNORE INTO signals SELECT ip,min(stamp),'短时间内请求异常密集（每分钟至少120次，已排除静态资源）' FROM request_marks GROUP BY ip,CAST(stamp/60 AS INTEGER) HAVING count(*)>=120")
             c.execute('DELETE FROM request_marks WHERE stamp<?',(int(time.time())-30*86400,))
