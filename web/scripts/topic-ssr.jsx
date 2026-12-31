@@ -30,6 +30,25 @@ function render(data) {
       [h1, '/collection/' + slug],
     ].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: publicOrigin + href })),
   };
+  const collectionPage = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description: desc,
+    url,
+  };
+  const faqPage =
+    n === 1 && Array.isArray(data.faq) && data.faq.length
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: data.faq.map(([q, a]) => ({
+            '@type': 'Question',
+            name: q,
+            acceptedAnswer: { '@type': 'Answer', text: a },
+          })),
+        }
+      : null;
   const meta =
     '<title>' +
     escape(title) +
@@ -62,8 +81,10 @@ function render(data) {
       .join('') +
     '<script type="application/ld+json">' +
     JSON.stringify([
+      collectionPage,
       list,
       crumbs,
+      ...(faqPage ? [faqPage] : []),
       ...(videoForTopic(slug) ? [videoObjectJsonLd(videoForTopic(slug), url)] : []),
     ]).replaceAll('<', '\\u003c') +
     '</script>';

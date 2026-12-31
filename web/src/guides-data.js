@@ -173,7 +173,7 @@ export const GUIDES = [
   },
   {
     slug: 'blank-dog-clothes-customization',
-    title: 'Blank Dog Clothes Wholesale China | Low MOQ 100 Pcs OEM | PETCIRCLE',
+    title: 'Blank Dog Clothes Wholesale China (100 Pcs OEM) | PETCIRCLE',
     description: 'Factory guide to blank dog shirts, plain hoodies & pet tees from China: 100 pcs catalog MOQ, 500 pcs private label, DTF/HTV/embroidery specs & sizing.',
     eyebrowEn: 'BLANK APPAREL FOR CUSTOMIZATION',
     eyebrowZh: '光板定制与品牌印绣指南',
@@ -482,7 +482,7 @@ export const GUIDES = [
   },
   {
     slug: 'blank-dog-hoodies-dtf-htv-printing-guide',
-    title: 'Blank Dog Hoodies & Shirts for DTF / HTV | 100 Pcs MOQ | PETCIRCLE',
+    title: 'Blank Dog Hoodies & Shirts for DTF/HTV (100 MOQ) | PETCIRCLE',
     description: 'Choose blank dog shirts and CVC fleece hoodies (260–300 GSM) for DTF, HTV & embroidery—100 pcs wholesale MOQ, 500 pcs private label, clean back panels.',
     eyebrowEn: 'BLANK PET APPAREL CLUSTER',
     eyebrowZh: '空白坯衣集群｜印花与刺绣适配',
