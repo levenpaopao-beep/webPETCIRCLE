@@ -299,7 +299,7 @@ export const GUIDES = [
     introEn: 'Porch goose outfits have become a fast-growing seasonal category for US lawn, garden, gift, and pet boutiques. PETCIRCLE manufactures tailored porch goose dresses, raincoats, holiday costumes, and matching hats directly in Kunshan, China.',
     introZh: '庭院门廊鹅服饰（Porch Goose Outfits）是北美家居园艺与礼品门店的高毛利蓝海品类。PETCIRCLE 在昆山直接生产连衣裙、雨衣、节日换装及配套草帽/配饰，支持多款混批与贴牌定制。',
     ogImage: '/home/costumes-pets-v2.jpg',
-    dateModified: '2026-12-14',
+    dateModified: '2026-12-31',
     sections: [
       {
         headingEn: '1. Standard 23-Inch Porch Goose Fit & Construction',
@@ -348,8 +348,10 @@ export const GUIDES = [
     ],
     relatedLinks: [
       {href: '/collection/porch-goose-outfits', labelEn: 'Wholesale Porch Goose Outfits', labelZh: '门廊鹅服饰批发系列'},
+      {href: '/guides/waterproof-windproof-23-inch-porch-goose-outfits-guide', labelEn: 'Waterproof & Windproof 23-Inch Porch Goose Guide', labelZh: '23 寸防水防风门廊鹅工艺指南'},
+      {href: '/guides/23-inch-concrete-vs-plastic-porch-goose-fit-guide', labelEn: '23-Inch Concrete vs Plastic Goose Fit Guide', labelZh: '23 寸水泥鹅与塑料鹅版型对比'},
+      {href: '/guides/all-season-23-inch-porch-goose-wardrobe-bundle-guide', labelEn: 'All-Season 23-Inch Wardrobe Bundles', labelZh: '23 寸门廊鹅四季多件套批发方案'},
       {href: '/oem-odm', labelEn: 'OEM / ODM Custom Services', labelZh: 'OEM / ODM 定制服务'},
-      {href: '/collection', labelEn: 'Browse Full Wholesale Catalog', labelZh: '浏览全部批发款式'},
     ],
   },
   {
@@ -763,7 +765,7 @@ export const GUIDES = [
     introEn: 'Seasonal porch goose outfits give garden centers, gift shops and home décor retailers a way to refresh their displays throughout the year. PETCIRCLE, operated by Kunshan Jiayuan Garment & Clothing Co., Ltd., was established in 2009 in Kunshan, China. This guide helps wholesale buyers plan holiday assortments, check fit for 23-inch decorative geese and select an appropriate purchasing model.',
     introZh: '门廊鹅服饰适合园艺中心、礼品店和家居装饰零售商，方便全年随节日更新陈列。PETCIRCLE 由 Kunshan Jiayuan Garment & Clothing Co., Ltd. 运营，企业于2009年在中国昆山成立。本指南帮助批发采购商规划节日系列、核对23英寸装饰鹅的服装尺寸，并选择合适的采购方式。',
     ogImage: '/home/christmas-pets-v2.jpg',
-    dateModified: '2026-12-22',
+    dateModified: '2026-12-31',
     sections: [
       {
         headingEn: 'Seasonal Buying Calendar for Porch Goose Outfits',
@@ -828,6 +830,16 @@ export const GUIDES = [
         labelZh: '门廊鹅服饰批发采购指南'
       },
       {
+        href: '/guides/funny-themed-23-inch-porch-goose-outfits-oem-guide',
+        labelEn: 'Funny & Novelty 23-Inch Porch Goose Outfits',
+        labelZh: '搞笑主题 23 寸门廊鹅定制指南'
+      },
+      {
+        href: '/guides/all-season-23-inch-porch-goose-wardrobe-bundle-guide',
+        labelEn: 'All-Season 23-Inch Wardrobe Bundles',
+        labelZh: '23 寸门廊鹅四季多件套批发方案'
+      },
+      {
         href: '/oem-odm',
         labelEn: 'OEM & ODM Manufacturing Services',
         labelZh: 'OEM与ODM生产服务'
@@ -846,7 +858,7 @@ export const GUIDES = [
     introZh: '婚礼精品店、宠物零售商和自有品牌采购宠物礼服时，需要兼顾上镜效果与婚礼现场的活动舒适度。PETCIRCLE 由 Kunshan Jiayuan Garment & Clothing Co., Ltd. 运营，企业于2009年在中国昆山成立。本指南帮助买家评估宠物婚纱批发产品，并在选择宠物燕尾服生产商时明确开发规格。'
     ,
     ogImage: '/home/christmas-pets-v2.jpg',
-    dateModified: '2026-12-22',
+    dateModified: '2026-12-31',
     sections: [
       {
         headingEn: 'Lace, Tulle and Satin Construction for Formal Dog Apparel',
@@ -928,7 +940,7 @@ export const GUIDES = [
     introEn: 'For buyers sourcing wholesale dog knitwear sweaters, yarn composition, knitting gauge and finished garment weight influence product feel, appearance and cost. PETCIRCLE, operated by Kunshan Jiayuan Garment & Clothing Co., Ltd., was established in 2009 in Kunshan, China. This guide helps retailers and private label brands compare yarn options and prepare a specification for computerized jacquard sweater development.',
     introZh: '采购宠物针织毛衣时，纱线成分、机器针数及成衣克重都会影响产品手感、外观和成本。PETCIRCLE 由 Kunshan Jiayuan Garment & Clothing Co., Ltd. 运营，企业于2009年在中国昆山成立。本指南帮助零售商和自有品牌比较不同纱线方案，并制定电脑提花毛衣的开发规格。',
     ogImage: '/home/christmas-pets-v2.jpg',
-    dateModified: '2026-12-22',
+    dateModified: '2026-12-31',
     sections: [
       {
         headingEn: 'Acrylic vs Cotton-Blend vs Wool-Blend Dog Sweaters',
@@ -994,6 +1006,276 @@ export const GUIDES = [
         labelZh: 'OEM与ODM产品开发服务'
       }
     ]
+  },
+  {
+    slug: 'waterproof-windproof-23-inch-porch-goose-outfits-guide',
+    title: 'Waterproof 23-Inch Porch Goose Raincoats OEM | PETCIRCLE',
+    description: 'Source waterproof, windproof, fade-resistant 23-inch porch goose raincoats and outdoor lawn goose clothes from PETCIRCLE Kunshan factory. 100 pcs wholesale MOQ.',
+    eyebrowEn: 'OUTDOOR PERFORMANCE CLUSTER',
+    eyebrowZh: '门廊鹅服饰集群｜户外防水防风工艺',
+    h1En: 'Waterproof & Windproof 23-Inch Porch Goose Outfits Manufacturing Guide',
+    h1Zh: '23 寸门廊鹅防水雨衣与防风耐晒户外工艺采购指南',
+    introEn: 'Outdoor shoppers frequently complain that thin cotton or felt porch goose clothes soak up rain, fade in direct sun, and lose hats in gusty weather. PETCIRCLE manufactures weatherproof 23-inch porch goose raincoats and reinforced outdoor lawn goose costumes in Kunshan, China.',
+    introZh: '北美买家对户外门廊鹅服饰的高频痛点集中在“普通棉布或薄毡淋雨发霉褪色、帽子易被风吹跑”。PETCIRCLE 昆山工厂针对 23 英寸标准门廊鹅开发防水雨衣与防风加固工艺，支持批发与 OEM 定制。',
+    ogImage: '/home/costumes-pets-v2.jpg',
+    dateModified: '2026-12-31',
+    sections: [
+      {
+        headingEn: '1. Weather-Resistant Fabrics vs Standard Felt & Cotton',
+        headingZh: '1. 户外防雨耐晒面料与常规薄布对比',
+        bodyEn: 'Replacing basic cotton or craft felt with coated polyester, water-repellent oxford, or breathable PU rainwear fabric prevents mildew, reduces UV color fading, and keeps outfits crisp across wet spring and autumn porches.',
+        bodyZh: '采用涂层面料、防泼水涤纶牛津布或 PU 雨衣料替代普通棉布与毛毡，可有效防止雨后霉斑与日晒褪色，大幅降低门店售后差评率。',
+        table: {
+          headersEn: ['Material option', 'Rain & mildew resistance', 'UV fade resistance', 'Best-fit 23-inch styles'],
+          headersZh: ['面料方案', '防雨与防霉表现', '户外耐晒抗褪色', '适用 23 寸款式'],
+          rows: [
+            ['Waterproof PU / coated nylon', 'High — sheds rain and wipes clean', 'High — resists porch sun exposure', '23-inch porch goose raincoats & hooded slickers'],
+            ['Heavyweight outdoor polyester', 'Medium-High — quick-dry & low moisture hold', 'High — vibrant seasonal prints', 'All-season dresses, aprons & holiday capes'],
+            ['Untreated thin cotton / craft felt', 'Low — absorbs water and creases easily', 'Low — fades outdoors', 'Indoor display only (not recommended for porches)']
+          ],
+          rowsZh: [
+            ['防水 PU / 涂层尼龙', '高——雨珠滑落、一擦即净', '高——适合门廊长期日晒', '23 寸门廊鹅连帽雨衣与防雨外套'],
+            ['重磅户外防泼水涤纶', '中高——快干不积水不易发霉', '高——节日印花色彩持久', '四季连衣裙、园丁围裙与节日披风'],
+            ['未处理薄棉 / 普通毛毡', '低——易吸水变形且易起皱', '低——户外易晒褪色', '仅适合室内桌面展示（不建议户外）']
+          ]
+        }
+      },
+      {
+        headingEn: '2. Windproof Hem Elastics & Secure Hat Straps',
+        headingZh: '2. 底部防风收口与帽带加固结构',
+        bodyEn: 'To stop costumes from billowing and hats from blowing away, our 23-inch outdoor patterns combine weighted or elasticized lower hems with adjustable chin cords and hidden neck hook-and-loop tabs. Existing styles start at 100 pcs, private label at 500 pcs, and custom OEM tooling at 2,000 pcs.',
+        bodyZh: '为避免大风吹翻衣摆或吹丢草帽，我们的 23 寸户外版型标配底摆弹力收口、可调节帽绳与领口隐形魔术贴。常规款 100 件起批，贴牌 500 件起，专属 OEM 开发 2,000 件起。',
+      }
+    ],
+    faqs: [
+      {
+        qEn: 'Do PETCIRCLE 23-inch porch goose raincoats include matching hats?',
+        qZh: 'PETCIRCLE 的 23 寸门廊鹅雨衣是否包含配套防雨帽？',
+        aEn: 'Yes. We produce both hooded poncho raincoats and two-piece raincoat-plus-hat sets fitted with adjustable elastic chin straps for 23-inch lawn geese.',
+        aZh: '可以配套。我们可生产连帽雨披款，以及带可调节防风下巴松紧带的雨衣+渔夫帽两件套，均按 23 寸门廊鹅头围打版。',
+      },
+      {
+        qEn: 'How can buyers prevent mildew and fading on outdoor porch goose clothes?',
+        qZh: '采购商如何避免户外门廊鹅衣服发霉和晒褪色？',
+        aEn: 'Specify water-repellent 190T–300D polyester or PU-coated shell fabrics instead of untreated cotton, and request UV-stable sublimation or pigment printing.',
+        aZh: '下单时建议指定防泼水涤纶或 PU 涂层面料替代纯棉，并采用耐晒热升华或高牢度印花工艺。',
+      },
+      {
+        qEn: 'What is the wholesale MOQ for weatherproof porch goose outfits?',
+        qZh: '防水防风款门廊鹅服饰的批发起订量是多少？',
+        aEn: 'Catalog waterproof styles start at 100 pcs per style, private-label hangtags and polybags start at 500 pcs, and custom OEM silhouettes start at 2,000 pcs.',
+        aZh: '目录现有款每款 100 件起订，自有品牌吊牌与包装贴牌 500 件起订，专属开模/新版型开发 2,000 件起订。',
+      }
+    ],
+    relatedLinks: [
+      {href: '/collection/porch-goose-outfits', labelEn: 'Wholesale 23-Inch Porch Goose Outfits', labelZh: '23 寸门廊鹅服饰批发系列'},
+      {href: '/guides/23-inch-concrete-vs-plastic-porch-goose-fit-guide', labelEn: '23-Inch Concrete vs Plastic Goose Fit Guide', labelZh: '23 寸水泥鹅与塑料鹅版型对比'},
+      {href: '/guides/porch-goose-outfits-wholesale-guide', labelEn: 'Porch Goose Outfits Wholesale Guide', labelZh: '门廊鹅服饰批发总指南'},
+      {href: '/oem-odm', labelEn: 'OEM / ODM Custom Manufacturing', labelZh: 'OEM / ODM 定制服务'},
+    ],
+  },
+  {
+    slug: '23-inch-concrete-vs-plastic-porch-goose-fit-guide',
+    title: '23-Inch Concrete vs Plastic Goose Fit Guide | PETCIRCLE',
+    description: 'Compare 23-inch concrete vs plastic porch goose neck and body measurements. Easy-on velcro back and open-back cape patterns reduce returns for wholesale buyers.',
+    eyebrowEn: 'SIZING & FIT CLUSTER',
+    eyebrowZh: '门廊鹅服饰集群｜水泥鹅与塑料鹅版型',
+    h1En: '23-Inch Concrete vs Plastic Porch Goose Fit & Easy-On Pattern Guide',
+    h1Zh: '23 寸水泥鹅与塑料鹅尺寸差异及易穿脱打版指南',
+    introEn: 'Even when labeled 23 inches tall, vintage cement geese and modern hollow plastic lawn geese vary in neck thickness, head width, and chest girth. PETCIRCLE engineers adjustable velcro-back and open-back cape patterns so one wholesale SKU fits more customer statues cleanly.',
+    introZh: '同为 23 英寸标称高度，传统水泥鹅与现代空心塑料鹅在颈粗、头宽与胸围上仍有明显差异。PETCIRCLE 通过后开魔术贴与斗篷披风结构，帮助批发买家大幅提升一码通用率、减少尺码退货。',
+    ogImage: '/home/costumes-pets-v2.jpg',
+    dateModified: '2026-12-31',
+    sections: [
+      {
+        headingEn: '1. Concrete vs Plastic 23-Inch Goose Dimension Differences',
+        headingZh: '1. 23 寸水泥鹅与塑料鹅核心尺寸差异表',
+        bodyEn: 'Pullover dresses with narrow necklines often get stuck over thicker cement goose heads. Designing wider collars with rear hook-and-loop closures solves fit complaints without creating multiple size SKUs.',
+        bodyZh: '套头款窄领口经常卡在偏胖的水泥鹅头部。采用加宽领口配合后背魔术贴开襟，可在不增加 SKU 数量的前提下兼顾两类模具。',
+        table: {
+          headersEn: ['Statue type (23-inch)', 'Typical mold traits', 'Common buyer complaint', 'Recommended PETCIRCLE construction'],
+          headersZh: ['23 寸鹅雕像类型', '常见模具特征', '买家常见差评点', '推荐 PETCIRCLE 打版结构'],
+          rows: [
+            ['Concrete / Cement Porch Goose', 'Thicker neck, heavier shoulders, wider head', 'Pullover neck too tight to pass over head', 'Easy-on rear velcro placket or open-back cape'],
+            ['Hollow Plastic / Blow-Mold Goose', 'Slightly slimmer neck and smooth body', 'Loose dresses twist or slip off in wind', 'Elasticized waist band + adjustable neck tie'],
+            ['Resin / Metal Decorative Goose', 'Varied wing contour and bill angle', 'Fixed sleeves bind at wings', 'Sleeveless armhole drape or poncho silhouette']
+          ],
+          rowsZh: [
+            ['传统水泥 / 混凝土鹅', '颈部较粗、肩背厚实、头部偏宽', '套头领口过紧，套不过鹅头', '后背全开魔术贴门襟或露背斗篷款'],
+            ['空心塑料 / 吹塑鹅', '颈部偏细、表面光滑', '宽松裙装大风天容易打转滑落', '腰部松紧收口 + 可调节领口绑带'],
+            ['树脂 / 金属装饰鹅', '翅膀轮廓与鹅嘴角度差异大', '有袖款容易卡在翅膀根部', '无袖大袖窿垂坠或披风版型']
+          ]
+        }
+      },
+      {
+        headingEn: '2. Open-Back Capes, Ponchos & Adjustable Fasteners',
+        headingZh: '2. 露背斗篷与可调节开襟的降退货优势',
+        bodyEn: 'Open-back capes, wrap aprons, and split-back velcro dresses let pet and garden boutique shoppers dress rigid statues in seconds. Wholesale orders start at 100 pcs per style, with custom measurement grading available from 2,000 pcs.',
+        bodyZh: '露背斗篷、环绕式围裙与后开魔术贴连衣裙可让消费者几秒内完成穿脱。目录款 100 件起批，如需针对特定鹅模定制放码，2,000 件起接 OEM 开发。',
+      }
+    ],
+    faqs: [
+      {
+        qEn: 'Why do some 23-inch porch goose outfits fail to fit over cement goose heads?',
+        qZh: '为什么部分 23 寸门廊鹅衣服套不过水泥鹅的头？',
+        aEn: 'Closed pullover necklines without stretch or rear openings cannot clear wider concrete goose heads. Adding a rear hook-and-loop placket or tie collar resolves this issue.',
+        aZh: '无弹力且无后开襟的封闭式套头领口无法通过较宽的水泥鹅头部；增加后背魔术贴或系带开襟即可解决。',
+      },
+      {
+        qEn: 'Are open-back capes and ponchos good for wholesale porch goose lines?',
+        qZh: '露背斗篷和披风款式适合作为门廊鹅批发主力吗？',
+        aEn: 'Yes. Capes and ponchos tolerate wider chest and wing variations across concrete, plastic, and resin geese, lowering size-related returns.',
+        aZh: '非常适合。斗篷与披风对水泥、塑料及树脂鹅的胸围和翅膀差异包容度最高，能显著降低尺码退货率。',
+      },
+      {
+        qEn: 'Can PETCIRCLE adjust pattern specs to match our own goose mold?',
+        qZh: 'PETCIRCLE 能否按客户自有鹅模调整版型尺寸？',
+        aEn: 'Yes. Send front and side photos with tape measurements for neck, chest, and length; custom OEM patterns start at 2,000 pcs per style.',
+        aZh: '可以。提供带软尺的正面与侧面尺寸照片（颈围、胸围、背长），专属 OEM 改版 2,000 件起订。',
+      }
+    ],
+    relatedLinks: [
+      {href: '/collection/porch-goose-outfits', labelEn: 'Wholesale 23-Inch Porch Goose Outfits', labelZh: '23 寸门廊鹅服饰批发系列'},
+      {href: '/guides/waterproof-windproof-23-inch-porch-goose-outfits-guide', labelEn: 'Waterproof & Windproof 23-Inch Porch Goose Guide', labelZh: '23 寸防水防风门廊鹅工艺指南'},
+      {href: '/guides/porch-goose-outfits-wholesale-guide', labelEn: 'Porch Goose Outfits Wholesale Guide', labelZh: '门廊鹅服饰批发总指南'},
+      {href: '/oem-odm', labelEn: 'OEM / ODM Custom Manufacturing', labelZh: 'OEM / ODM 定制服务'},
+    ],
+  },
+  {
+    slug: 'funny-themed-23-inch-porch-goose-outfits-oem-guide',
+    title: 'Funny 23-Inch Porch Goose Outfits Wholesale | PETCIRCLE',
+    description: 'Wholesale funny 23-inch porch goose costumes—bathrobes with sunglasses, gardener overalls, western cowboy, and career themes. Generic compliant OEM in Kunshan.',
+    eyebrowEn: 'VIRAL & NOVELTY CLUSTER',
+    eyebrowZh: '门廊鹅服饰集群｜搞笑与职业主题爆款',
+    h1En: 'Funny & Career-Themed 23-Inch Porch Goose Outfits Wholesale Guide',
+    h1Zh: '搞笑日常与职业主题 23 寸门廊鹅服饰批发定制指南',
+    introEn: 'Beyond holiday staples, viral porch goose owners buy humorous everyday costumes—from spa bathrobes and mini sunglasses to gardener overalls, western cowboy hats, and generic sports or career outfits. PETCIRCLE supplies complete costume-plus-prop sets from 100 pcs MOQ.',
+    introZh: '除了传统节日款，北美社媒最易出圈的是搞笑日常与职业主题门廊鹅装扮（如浴袍墨镜、园丁背带裤草帽、西部牛仔及通用运动/职业装）。PETCIRCLE 支持成衣与配件整套出货，每款 100 件起批。',
+    ogImage: '/home/costumes-pets-v2.jpg',
+    dateModified: '2026-12-31',
+    sections: [
+      {
+        headingEn: '1. Evergreen Novelty Themes & Prop Bundles',
+        headingZh: '1. 高复购搞笑主题与配件打包组合',
+        bodyEn: 'Pairing apparel with lightweight props (straw hats, mini sunglasses, bandanas, aprons, or bow ties) boosts perceived retail value and social sharing without heavy shipping weight.',
+        bodyZh: '将主服装与轻量小配件（草帽、迷你墨镜、口水巾、围裙、领结）打包组合，可在几乎不增加物流体积重的前提下显著提升零售溢价与社交传播力。',
+        table: {
+          headersEn: ['Theme category', 'Core 23-inch pieces', 'Matching accessories', 'Compliant keyword positioning'],
+          headersZh: ['主题方向', '23 寸核心服饰', '配套轻量配件', '合规词根定位'],
+          rows: [
+            ['Spa & Funny Everyday', 'Fleece bathrobe or floral house dress', 'Mini sunglasses, headband or wig cap', 'Funny 23-inch porch goose bathrobe outfit'],
+            ['Garden & Outdoor Hobby', 'Denim or gingham gardener overalls', 'Straw sun hat & fabric pocket tool prop', 'Gardener 23-inch lawn goose overalls with hat'],
+            ['Western & Party', 'Fringed vest, bandana or ruffled tutu', 'Mini cowboy hat or party crown', 'Western cowboy 23-inch porch goose costume'],
+            ['Career & Sports Style', 'Generic jersey, chef apron or graduation gown', 'Matching cap, whistle prop or bow tie', 'Generic sports jersey / chef 23-inch goose outfit']
+          ],
+          rowsZh: [
+            ['搞笑居家风', '摇粒绒浴袍 / 复古碎花居家裙', '迷你墨镜、发带或搞笑假发套', 'Funny 23-inch porch goose bathrobe outfit'],
+            ['园艺户外风', '牛仔或格纹园丁背带裤', '迷你草帽、口袋小工具布艺装饰', 'Gardener 23-inch lawn goose overalls with hat'],
+            ['西部牛仔 / 派对', '流苏马甲、三角巾或生日蓬蓬裙', '迷你牛仔帽或派对小皇冠', 'Western cowboy 23-inch porch goose costume'],
+            ['通用职业 / 运动风', '通用球衣、烧烤大厨围裙或学士服', '配套鸭舌帽、大厨帽或领结', 'Generic sports jersey / chef 23-inch goose outfit']
+          ]
+        }
+      },
+      {
+        headingEn: '2. IP & Trademark Compliance for Wholesale Retailers',
+        headingZh: '2. 跨境与独立站合规避坑原则',
+        bodyEn: 'All PETCIRCLE novelty porch goose designs use original generic motifs—free from third-party statue brand names, pro sports team trademarks, or copyrighted movie characters—so retailers can market safely across online stores and boutiques.',
+        bodyZh: 'PETCIRCLE 所有趣味门廊鹅款式均采用原创通用主题设计，严禁使用第三方雕塑品牌词、具体职业球队商标或影视版权角色，保障独立站与零售门店长期合规销售。',
+      }
+    ],
+    faqs: [
+      {
+        qEn: 'Can PETCIRCLE supply costumes together with mini hats and sunglasses?',
+        qZh: 'PETCIRCLE 能否把服装和迷你草帽、墨镜一起打包供货？',
+        aEn: 'Yes. We assemble complete multi-piece sets—combining sewn garments with straw hats, bandanas, bow ties, or lightweight props—packed in one retail polybag.',
+        aZh: '可以。我们可以将缝制成衣与草帽、三角巾、领结等轻量配件组装成完整套组，统一装入单套零售包装袋出货。',
+      },
+      {
+        qEn: 'Are your sports and career goose outfits free of trademarked logos?',
+        qZh: '运动和职业主题的门廊鹅衣服是否避开了商标侵权风险？',
+        aEn: 'Yes. We manufacture generic color-blocked jerseys, chef aprons, and graduation sets without licensed team names or third-party logos, and support your own private label from 500 pcs.',
+        aZh: '是的。我们只做通用拼色球衣、大厨围裙与毕业服等无第三方商标的原创款，并支持 500 件起贴客户自有品牌标。',
+      },
+      {
+        qEn: 'What is the MOQ for custom funny porch goose prints?',
+        qZh: '定制专属搞笑印花或新主题的起订量是多少？',
+        aEn: 'Existing novelty catalog styles start at 100 pcs per style; private label starts at 500 pcs; and custom print or silhouette development starts at 2,000 pcs.',
+        aZh: '目录现有搞笑款每款 100 件起批，品牌贴牌 500 件起订，专属印花或新版型开发 2,000 件起订。',
+      }
+    ],
+    relatedLinks: [
+      {href: '/collection/porch-goose-outfits', labelEn: 'Wholesale 23-Inch Porch Goose Outfits', labelZh: '23 寸门廊鹅服饰批发系列'},
+      {href: '/guides/porch-goose-outfits-seasonal-wholesale-guide', labelEn: 'Seasonal Porch Goose Buying Calendar', labelZh: '门廊鹅全年节日采购日历'},
+      {href: '/guides/all-season-23-inch-porch-goose-wardrobe-bundle-guide', labelEn: 'All-Season 23-Inch Wardrobe Bundles', labelZh: '23 寸门廊鹅四季多件套批发方案'},
+      {href: '/oem-odm', labelEn: 'OEM / ODM Custom Services', labelZh: 'OEM / ODM 定制服务'},
+    ],
+  },
+  {
+    slug: 'all-season-23-inch-porch-goose-wardrobe-bundle-guide',
+    title: 'All-Season 23-Inch Porch Goose Bundles | PETCIRCLE',
+    description: 'Increase retail order value with 4-piece and 6-piece all-season 23-inch porch goose outfit bundles. Private-label packaging from 500 sets in Kunshan, China.',
+    eyebrowEn: 'BUNDLE & MERCHANDISING CLUSTER',
+    eyebrowZh: '门廊鹅服饰集群｜四季多件套高客单方案',
+    h1En: 'All-Season 23-Inch Porch Goose Wardrobe Bundle Wholesale Guide',
+    h1Zh: '23 寸门廊鹅四季换装多件套批发与礼盒贴牌指南',
+    introEn: 'Porch goose owners rarely stop at one costume. Bundling 4 or 6 seasonal 23-inch outfits into a single gift-ready wardrobe pack helps garden centers, gift shops, and online brands lift average order value while simplifying fulfillment.',
+    introZh: '门廊鹅爱好者极少只买一件衣服。将 4 套或 6 套不同季节的 23 寸服饰组合成“全年换装衣橱礼盒”，能帮园艺店、礼品店和独立站品牌显著拉高客单价并降低单件履约成本。',
+    ogImage: '/home/christmas-pets-v2.jpg',
+    dateModified: '2026-12-31',
+    sections: [
+      {
+        headingEn: '1. Proven 4-Pack & 6-Pack Seasonal Bundle Formulas',
+        headingZh: '1. 高转化 4 件套与 6 件套四季组合公式',
+        bodyEn: 'Combining one evergreen weatherproof piece with three to five peak holiday outfits gives shoppers year-round value in a single purchase.',
+        bodyZh: '用 1 款四季通用防雨/日常款搭配 3–5 款核心节日主题款，让买家一次下单覆盖全年门廊换装需求。',
+        table: {
+          headersEn: ['Bundle tier', 'Recommended 23-inch mix', 'Accessory inclusions', 'Target retail channel'],
+          headersZh: ['套组规格', '推荐 23 寸款式配比', '配套配饰', '适用零售渠道'],
+          rows: [
+            ['4-Season Starter Wardrobe (4 Outfits)', 'Spring Floral + Summer Beach + Fall Plaid + Christmas Santa', 'Matching straw hat, Santa hat & bows', 'Online D2C bundles & gift boutiques'],
+            ['6-Holiday Complete Pack (6 Outfits)', 'Valentine + St. Patrick + Easter + 4th of July + Halloween + Christmas', 'Coordinated hats, scarves & mini glasses', 'Garden centers & seasonal gift programs'],
+            ['Weatherproof + Holiday Duo (2 Outfits)', 'Waterproof 23-inch Raincoat + 1 Peak Holiday Costume', 'Chin-strap rain hat + festive scarf', 'Outdoor porch shoppers in rainy regions']
+          ],
+          rowsZh: [
+            ['四季基础衣橱（4 套装）', '春碎花 + 夏沙滩 + 秋格纹 + 圣诞老人', '配套草帽、圣诞帽与蝴蝶结', '独立站组合购与礼品精品店'],
+            ['六大节日全套（6 套装）', '情人节 + 圣帕特里克 + 复活节 + 独立日 + 万圣 + 圣诞', '多款配套帽子、围巾与小墨镜', '园艺中心与全年节日礼盒计划'],
+            ['防雨+节日双拼（2 套装）', '23 寸防水雨衣 + 1 款主推节日服', '防风下巴带雨帽 + 节日围巾', '多雨地区户外门廊主力客群']
+          ]
+        }
+      },
+      {
+        headingEn: '2. Private-Label Packaging & Wholesale Ordering Tiers',
+        headingZh: '2. 彩袋/礼盒私标包装与起订门槛',
+        bodyEn: 'PETCIRCLE packs multi-piece bundles flat or vacuum-free with protective tissue to reduce creasing. Catalog styles start at 100 pcs per style, custom branded insert cards and gift boxes start at 500 sets, and custom OEM designs start at 2,000 sets.',
+        bodyZh: 'PETCIRCLE 支持防折痕平铺包装或品牌彩袋/开窗礼盒组装，减少运输起皱。单款 100 件起批，定制品牌插卡与组合礼盒 500 套起订，专属 OEM 开发 2,000 套起订。',
+      }
+    ],
+    faqs: [
+      {
+        qEn: 'Can PETCIRCLE pre-assemble 4-pack or 6-pack porch goose bundles before shipping?',
+        qZh: 'PETCIRCLE 能否在出货前直接把 4 件套或 6 件套门廊鹅礼盒组装好？',
+        aEn: 'Yes. We pick, fold, and pack each multi-outfit bundle into a single barcoded polybag or custom gift box so sets arrive retail-ready.',
+        aZh: '可以。我们可以在昆山工厂按您的配比直接完成配货、折叠、贴条码与彩袋/礼盒封装，到仓即可直接售卖。',
+      },
+      {
+        qEn: 'How do you prevent heavy creasing in multi-outfit wholesale bundles?',
+        qZh: '多件套批发打包时如何避免衣服压出严重折痕？',
+        aEn: 'We use crisp outdoor polyester fabrics and flat-pack or lightly air-cushioned polybags instead of extreme vacuum compression unless requested.',
+        aZh: '我们优先采用挺括度高的户外涤纶面料，并默认采用平铺或轻压包装，避免过度真空抽气造成难恢复的死褶。',
+      },
+      {
+        qEn: 'What is the MOQ for private-label porch goose wardrobe bundles?',
+        qZh: '品牌贴牌多件套门廊鹅礼盒的起订量是多少？',
+        aEn: 'Custom hangtags, insert cards, and branded bundle packaging start at 500 sets, while catalog single styles start at 100 pcs per style.',
+        aZh: '定制吊牌、说明插卡及品牌组合包装 500 套起订；目录现有单款 100 件起批。',
+      }
+    ],
+    relatedLinks: [
+      {href: '/collection/porch-goose-outfits', labelEn: 'Wholesale 23-Inch Porch Goose Outfits', labelZh: '23 寸门廊鹅服饰批发系列'},
+      {href: '/guides/porch-goose-outfits-seasonal-wholesale-guide', labelEn: 'Seasonal Porch Goose Buying Calendar', labelZh: '门廊鹅全年节日采购日历'},
+      {href: '/guides/funny-themed-23-inch-porch-goose-outfits-oem-guide', labelEn: 'Funny & Novelty 23-Inch Porch Goose Outfits', labelZh: '搞笑主题 23 寸门廊鹅定制指南'},
+      {href: '/oem-odm', labelEn: 'OEM / ODM Custom Services', labelZh: 'OEM / ODM 定制服务'},
+    ],
   }
 ];
 

@@ -63,6 +63,8 @@ function relevantGuidesFor(primaryCat,product,lang){
  }
  if(slug.includes('porch-goose')||nameLower.includes('goose')){
   list.push({href:'/guides/porch-goose-outfits-wholesale-guide',label:isZh?'门廊鹅服饰批发选购指南':'Porch Goose Outfits Wholesale Guide'});
+  list.push({href:'/guides/waterproof-windproof-23-inch-porch-goose-outfits-guide',label:isZh?'23 寸防水防风门廊鹅工艺指南':'Waterproof 23-Inch Porch Goose Guide'});
+  list.push({href:'/guides/23-inch-concrete-vs-plastic-porch-goose-fit-guide',label:isZh?'23 寸水泥鹅与塑料鹅版型对比':'23-Inch Concrete vs Plastic Goose Fit Guide'});
  }
  if(slug.includes('wedding')||slug.includes('formal')||nameLower.includes('wedding')||nameLower.includes('dress')){
   list.push({href:'/guides/wholesale-dog-wedding-dresses-guide',label:isZh?'宠物婚纱与礼服批发指南':'Wholesale Dog Wedding Dresses Guide'});
