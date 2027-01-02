@@ -41,9 +41,10 @@ export function OEM({t}){return <>
    </div>
    <div className="home-b2b-grid">
     <a href="/collection/blank-dog-clothes">{t("空白宠物坯衣批发", "Blank Dog Clothes Wholesale")}</a>
-    <a href="/collection/porch-goose-outfits">{t("门廊鹅服饰批发", "Porch Goose Outfits Wholesale")}</a>
-    <a href="/collection/dog-wedding-formal-wear">{t("宠物婚纱礼服批发", "Wholesale Dog Wedding Dresses")}</a>
+    <a href="/collection/porch-goose-outfits">{t("23 寸门廊鹅服饰批发", "23-Inch Porch Goose Outfits Wholesale")}</a>
+    <a href="/collection/dog-overalls-jumpsuits">{t("宠物背带裤与四脚衣批发", "Wholesale Dog Overalls & Jumpsuits")}</a>
     <a href="/collection/dog-knitwear-sweaters">{t("宠物针织毛衣批发", "Wholesale Dog Knitwear Sweaters")}</a>
+    <a href="/collection/dog-wedding-formal-wear">{t("宠物婚纱礼服批发", "Wholesale Dog Wedding Dresses")}</a>
     <a href="/guides/pet-apparel-sizing-guide">{t("全犬种宠物服装尺码标准", "Pet Apparel Sizing Chart")}</a>
     <a href="/guides/blank-dog-hoodies-dtf-htv-printing-guide">{t("空白狗卫衣 DTF/热转印工艺", "DTF & HTV Printing on Blank Dog Hoodies")}</a>
     <a href="/guides/cotton-vs-fleece-blank-dog-clothes">{t("全棉与抓绒空白狗衣面料对比", "Cotton vs. Fleece Blank Dog Apparel")}</a>

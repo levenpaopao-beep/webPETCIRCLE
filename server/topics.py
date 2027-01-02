@@ -70,7 +70,7 @@ copy = [
     ),
     (
         "宠物四脚衣与背带裤",
-        "比较背带裤和四脚衣的剪裁，逐款核对尺码后加入询价单。",
+        "昆山工厂直供宠物背带裤、牛仔背带裤与四脚衣，目录款 100 件起混码批发，500 件起贴牌定制，支持 XS–5XL 全尺码与快速打样。",
         "Which measurements matter for jumpsuits?",
         "Compare back length, chest and leg openings for the chosen style.",
         "四脚衣需要核对哪些尺寸？",
@@ -121,6 +121,10 @@ def initial(slug):
         "dog-knitwear-sweaters": (
             "Wholesale Dog Sweaters, Knitwear & Dog Sweater Blanks",
             "Order wholesale dog sweaters, cable-knit jumpers, and plain dog sweater blanks directly from our Kunshan flat-knitting factory. Catalog wholesale starts at 100 pcs per style (mixed sizes), private-label tags at 500 pcs, and custom jacquard OEM knitwear at 2,000 pcs.",
+        ),
+        "dog-overalls-jumpsuits": (
+            "Wholesale Dog Overalls & 4-Legged Pet Jumpsuits (100 Pcs MOQ)",
+            "Source wholesale dog overalls, denim bib overalls, and four-legged dog jumpsuits directly from our Kunshan, China garment factory—starting at 100 pcs per style (mixed sizes XS–5XL), 500 pcs private label, and 2,000 pcs custom OEM/ODM with fast sampling.",
         ),
     }
     en_h1, en_body = custom_en.get(

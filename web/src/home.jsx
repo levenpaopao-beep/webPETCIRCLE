@@ -40,9 +40,10 @@ export function HomePage({t,lang,go,setProduct,notify,user,initialSections}){
    </div>
    <div className="home-b2b-grid">
     <a href="/collection/blank-dog-clothes">{lang==='zh'?'空白宠物坯衣批发':'Blank Dog Clothes Wholesale'}</a>
-    <a href="/collection/porch-goose-outfits">{lang==='zh'?'门廊鹅服饰批发':'Porch Goose Outfits Wholesale'}</a>
-    <a href="/collection/dog-wedding-formal-wear">{lang==='zh'?'宠物婚纱礼服批发':'Wholesale Dog Wedding Dresses'}</a>
+    <a href="/collection/porch-goose-outfits">{lang==='zh'?'23 寸门廊鹅服饰批发':'23-Inch Porch Goose Outfits Wholesale'}</a>
+    <a href="/collection/dog-overalls-jumpsuits">{lang==='zh'?'宠物背带裤与四脚衣批发':'Wholesale Dog Overalls & Jumpsuits'}</a>
     <a href="/collection/dog-knitwear-sweaters">{lang==='zh'?'宠物针织毛衣批发':'Wholesale Dog Knitwear Sweaters'}</a>
+    <a href="/collection/dog-wedding-formal-wear">{lang==='zh'?'宠物婚纱礼服批发':'Wholesale Dog Wedding Dresses'}</a>
     <a href="/collection/christmas-dog-clothes">{lang==='zh'?'圣诞宠物服装批发':'Christmas Dog Clothes Wholesale'}</a>
     <a href="/collection/halloween-dog-costumes">{lang==='zh'?'万圣节宠物变身装':'Halloween Dog Costumes'}</a>
     <a href="/guides/pet-apparel-sizing-guide">{lang==='zh'?'全犬种宠物服装尺码标准':'Pet Apparel Sizing Chart'}</a>
